@@ -149,3 +149,9 @@ All fonts are bundled as Latin subsets under the SIL Open Font License 1.1, whic
 Anton, Archivo Black, Bitter, Cardo, Crimson Text, DM Sans, Fira Sans, Gelasio, Inter, Montserrat, Poppins,
 and a subset of Lora (renamed "Courtyard Serif", as its reserved font name requires).
 Details and licence texts are in [`fonts/LICENSES.md`](fonts/LICENSES.md).
+
+## 30 landing-page designs
+
+Open `designs.html` to compare 30 realistic landing-page designs. A direct link to one looks like `designs.html#design-07`. All pictures are computer-made.
+
+![All 30 designs](previews/designs/all-30.jpg)
