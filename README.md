@@ -1,15 +1,67 @@
 # APS Fireworks
 
-A one-page 3D website for APS Fireworks, in **ten designs** to choose from.
-It is a plain static site: no build step, no libraries, nothing to install.
+The website for APS Fireworks. It is a plain static site: no build step, no libraries, nothing to install.
+
+- **`index.html`: the landing page.** A film of fireworks over a terrace, a fuse that burns as you scroll and
+  sets off each kind of firework, and an enquiry list that the visitor sends to the shop on WhatsApp.
+- **`themes.html`: the ten earlier designs**, kept for comparison (see further down).
+
+![Landing page on desktop](previews/landing.jpg)
+
+| Phone, first screen | Phone, main sections |
+|---|---|
+| ![Landing page on a phone](previews/landing-phone.jpg) | ![Sections of the landing page on a phone](previews/landing-full-phone.jpg) |
+
+## The landing page
+
+**Enquiry only.** Online sale of firecrackers is not allowed in India, so the page has no cart, prices,
+checkout or payment. Visitors build a list and send it as a WhatsApp message; the sale happens at the shop.
+Please keep it that way when editing.
+
+**The films and pictures are computer-made**, rendered for this site. They are not recordings, and the page
+says so. They show each kind of firework, not a particular product.
+
+### Edit it
+
+| To change | Edit |
+|---|---|
+| Phone, WhatsApp number, address, opening hours | `js/content.js`, the `contact` block. Used by both pages. While a value is empty the page shows a "to be added" line. |
+| What each firework is, what you see, how it is used; the safety rules | `js/content.js` (`range` and `safety`) |
+| Headline, buttons, how it works, questions, enquiry message, footer | `js/landing-content.js` |
+| Colours, type and layout | `css/landing.css` |
+| Films and pictures | `media/` (see below) |
+
+Until a WhatsApp number is filled in, the enquiry list offers **Copy list** instead of sending. Once
+`contact.whatsapp` has a number (with country code, for example `+91 98765 43210`) the **Send list on WhatsApp**
+button appears and opens a chat with the list already written.
+
+Garland crackers (ladi) are left off the landing page because joined crackers were banned in the Supreme Court's
+2018 ruling. The switch is `showGarland` at the top of `js/landing-content.js`; leave it `false` unless you are
+sure they may lawfully be shown.
+
+### Media
+
+| File | What |
+|---|---|
+| `media/hero-wide.mp4`, `hero-tall.mp4` (+ `.jpg` posters) | The hero film, 10 seconds, looping: 1600 x 680 for wide screens, 720 x 1024 for phones. Only one is loaded. |
+| `media/rocket.mp4`, `flowerpot.mp4`, `chakkar.mp4`, `sparkler.mp4`, `cake.mp4` (+ `.jpg` posters) | One film per firework, 720 x 720. Loaded only when scrolled near, played only when on screen. |
+| `media/*-object.jpg` | A close picture of each cracker. |
+| `media/tex-concrete.jpg`, `tex-kraft.jpg` | Background textures. |
+| `media/garland.*` | Only used if `showGarland` is turned on. |
+
+All videos are H.264 without sound. People who ask their device for reduced motion get still pictures and a play button.
+
+## The ten earlier designs
+
+A one-page 3D site in **ten designs** to choose from, now at `themes.html`.
 
 ![All ten designs](previews/all-themes.jpg)
 
 ## Compare the ten designs
 
-Open the site and use the bar at the bottom of the screen: the arrows step through the designs,
+Open `themes.html` and use the bar at the bottom of the screen: the arrows step through the designs,
 and tapping the name opens a picker with all ten. On a keyboard the left and right arrow keys do the same.
-Each design has its own address, so a link can be sent to someone else, for example `index.html#temple-night`.
+Each design has its own address, so a link can be sent to someone else, for example `themes.html#temple-night`.
 
 | | Design | Address ends with | Desktop | Phone |
 |---|---|---|---|---|
@@ -34,9 +86,9 @@ The desktop pictures are 1280 × 800. The phone pictures show a 390 × 844 scree
 4. Wait a minute or two. The page shows the site address, which will look like
    `https://<your-user-name>.github.io/aps-firwork/`.
 
-To look at it on your own computer instead, just open `index.html` in a browser.
+To look at it on your own computer instead, just open `index.html` (or `themes.html`) in a browser.
 
-## Change the text and contact details
+## Change the text and contact details (both pages)
 
 Everything the site says is in one file: **`js/content.js`**. Open it in any text editor
 (GitHub's own pencil button works), change the text between the quotes, and save.
@@ -70,8 +122,10 @@ The other nine can stay, or be deleted along with their section in `css/style.cs
 
 | File | What it is |
 |---|---|
-| `index.html` | The page |
-| `css/style.css` | Base layout, then one section of styles per design |
+| `index.html` | The landing page |
+| `css/landing.css`, `js/landing.js`, `js/landing-content.js`, `media/` | Styles, logic, wording and films for the landing page |
+| `themes.html` | The ten earlier designs |
+| `css/style.css` | Ten designs: base layout, then one section of styles per design |
 | `js/content.js` | All text and contact details |
 | `js/engine.js` | The small WebGL engine: meshes, lighting, sky, glow sprites and the fireworks |
 | `js/models.js` | The six product models and a few shared shapes |

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APS Fireworks</title>
+<meta name="description" content="APS Fireworks sells rockets, flower pots, ground chakkars, sparklers, garland crackers and multi-shot cakes.">
+<meta name="theme-color" content="#FFD21F">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="cracker-label">
+<a class="skip" href="#range" data-go="range" id="skip">Skip to the range</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="head">
+  <a class="wordmark" href="#top" data-go="top" id="wordmark">APS Fireworks</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#range" data-go="range" id="nav-range">The range</a>
+    <a href="#safety" data-go="safety" id="nav-safety">Safety</a>
+    <a href="#contact" data-go="contact" id="nav-contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero__scene" id="hero-scene"></div>
+    <div class="hero__copy">
+      <h1 id="hero-h">APS Fireworks</h1>
+      <p class="hero__line" id="hero-line"></p>
+      <a class="btn" href="#range" data-go="range" id="hero-btn">See the range</a>
+      <p class="hero__hint" id="hero-hint"></p>
+    </div>
+  </section>
+
+  <section class="range" id="range" aria-labelledby="range-h" tabindex="-1">
+    <div class="range__head">
+      <h2 id="range-h">The range</h2>
+      <p id="range-intro"></p>
+    </div>
+    <div class="tabs" role="tablist" aria-labelledby="range-h" id="tabs"></div>
+    <div class="stagewrap">
+      <div class="stage" id="stage" role="img" tabindex="0" aria-describedby="stage-hint"></div>
+      <p class="stage__hint" id="stage-hint"></p>
+    </div>
+    <div class="panel" role="tabpanel" id="panel" tabindex="0">
+      <h3 id="panel-name"></h3>
+      <p class="panel__what" id="panel-what"></p>
+      <dl class="panel__facts">
+        <div><dt id="panel-effect-l"></dt><dd id="panel-effect"></dd></div>
+        <div><dt id="panel-use-l"></dt><dd id="panel-use"></dd></div>
+      </dl>
+      <a class="panel__ask" href="#contact" data-go="contact" id="panel-ask"></a>
+    </div>
+  </section>
+
+  <section class="safety" id="safety" aria-labelledby="safety-h" tabindex="-1">
+    <div class="safety__head">
+      <h2 id="safety-h">Use them safely</h2>
+      <p id="safety-intro"></p>
+    </div>
+    <ul class="rules" id="rules"></ul>
+    <p class="safety__note" id="safety-note"></p>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h" tabindex="-1">
+    <div class="contact__head">
+      <h2 id="contact-h">Contact</h2>
+      <p id="contact-intro"></p>
+    </div>
+    <dl class="contact__list" id="contact-list"></dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__name" id="foot-name">APS Fireworks</p>
+  <p id="foot-line"></p>
+  <p class="foot__note" id="foot-note"></p>
+</footer>
+
+<div class="switcher" role="group" aria-label="Design" id="switcher">
+  <button type="button" class="switcher__step" id="sw-prev"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh" id="sw-prev-l">Previous design</span></button>
+  <button type="button" class="switcher__name" id="sw-name" aria-haspopup="dialog" aria-controls="picker"><span class="switcher__count" id="sw-count"></span><span class="switcher__title" id="sw-title"></span></button>
+  <button type="button" class="switcher__step" id="sw-next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh" id="sw-next-l">Next design</span></button>
+</div>
+
+<dialog class="picker" id="picker" aria-labelledby="picker-h">
+  <div class="picker__head">
+    <h2 id="picker-h">Choose a design</h2>
+    <button type="button" class="picker__close" id="picker-close">Close</button>
+  </div>
+  <ul class="picker__grid" id="picker-grid"></ul>
+</dialog>
+
+<noscript><p class="noscript">APS Fireworks sells rockets, flower pots, ground chakkars, sparklers, garland crackers and multi-shot cakes. Turn on JavaScript to see the full page.</p></noscript>
+
+<script src="js/content.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/models.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

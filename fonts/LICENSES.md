@@ -10,6 +10,7 @@ The full licence text for each family, with its copyright line, is in `licenses/
 | anton.woff | Anton | 2020 The Anton Project Authors | [OFL 1.1](licenses/OFL-anton.txt) |
 | archivo-black.woff | Archivo Black | 2017 The Archivo Black Project Authors | [OFL 1.1](licenses/OFL-archivoblack.txt) |
 | bitter.woff | Bitter (variable, weights 400 to 900) | 2011 The Bitter Project Authors | [OFL 1.1](licenses/OFL-bitter.txt) |
+| bitter-extrabold.woff | Bitter, fixed at weight 800, Latin subset (landing page headings) | 2011 The Bitter Project Authors | [OFL 1.1](licenses/OFL-bitter.txt) |
 | cardo.woff, cardo-italic.woff | Cardo | 2002-2011 David J. Perry | [OFL 1.1](licenses/OFL-cardo.txt) |
 | crimson.woff, crimson-semibold.woff | Crimson Text | 2010 The Crimson Text Project Authors | [OFL 1.1](licenses/OFL-crimsontext.txt) |
 | dmsans.woff | DM Sans (variable, weights 300 to 700) | 2014 The DM Sans Project Authors | [OFL 1.1](licenses/OFL-dmsans.txt) |
