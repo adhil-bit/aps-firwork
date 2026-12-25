@@ -1,0 +1,23 @@
+/* REVIEW MARKS for layout-a/b/c: not part of any design. Blue, plain system type.
+   Shown while <html> has the class "rv". ?tags=off in the address hides the strip too. */
+.rv-strip{position:relative;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px 4px 10px;background:#fff;color:#0a2a8c;border-bottom:3px solid #1746d1;font:400 14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.rv-none .rv-strip{display:none}
+.rv-strip nav{display:flex;align-items:center;gap:4px}
+.rv-strip nav span{font-weight:600;margin-right:2px}
+.rv-strip a{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:2px solid #1746d1;border-radius:8px;color:#1746d1;font-weight:700;font-size:16px;text-decoration:none;background:#fff}
+.rv-strip a[aria-current]{background:#1746d1;color:#fff}
+.rv-strip a:focus-visible,.rv-switch input:focus-visible + i{outline:3px solid #0a2a8c;outline-offset:2px}
+.rv-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:600;text-align:right}
+.rv-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.rv-switch i{flex:none;width:46px;height:26px;border-radius:13px;background:#8a93a8;position:relative}
+.rv-switch i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.rv-switch input:checked + i{background:#1746d1}
+.rv-switch input:checked + i::after{left:23px}
+.rv-tag{display:none}
+:where(.rv [data-rv]){position:relative}
+.rv .rv-tag{display:inline-flex;align-items:center;gap:7px;position:absolute;z-index:20;top:0;left:0;padding:4px 10px 4px 4px;background:#1746d1;color:#fff;border-radius:0 0 8px 0;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-style:normal;letter-spacing:0;text-transform:none;pointer-events:none;white-space:nowrap;transform:none}
+.rv .rv-tag b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:5px;background:#fff;color:#1746d1;font-weight:700;font-size:15px}
+.rv [data-rv]{box-shadow:inset 0 3px 0 #1746d1}
+.rv [data-rv*="."]{box-shadow:none}
+.rv [data-rv*="."] > .rv-tag{background:#fff;color:#1746d1;border:2px solid #1746d1;border-top:0;border-left:0}
+.rv [data-rv*="."] > .rv-tag b{background:#1746d1;color:#fff}
