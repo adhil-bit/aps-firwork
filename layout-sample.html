@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" class="rv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APS Fireworks: layout sample</title>
+<meta name="description" content="APS Fireworks: see rockets, flower pots, ground chakkars, sparklers and multi-shot cakes, then send an enquiry list to the shop on WhatsApp. The sale is completed at the shop.">
+<meta name="theme-color" content="#05070d">
+<script>
+/* Review marks: on by default. Add ?tags=off to the address for the clean page with no review strip. */
+(function(){var q=location.search;if(/[?&]tags=off/.test(q)){document.documentElement.classList.remove('rv');document.documentElement.classList.add('rv-none');}})();
+</script>
+<link rel="stylesheet" href="css/layout-sample.css">
+<style>.rv-none .rv-strip{display:none}</style>
+</head>
+<body>
+<a class="skip" href="#fireworks">Skip to the fireworks</a>
+
+<!-- REVIEW STRIP: not part of the design -->
+<div class="rv-strip" id="rv-strip">
+  <p><b>Layout sample.</b> Reply with a section number to change it.</p>
+  <label class="rv-switch"><span>Show section numbers</span><input type="checkbox" id="rv-toggle" checked><i aria-hidden="true"></i></label>
+</div>
+
+<!-- 1 OPENING: menu bar + picture -->
+<header class="top">
+  <a class="top-name" href="#opening">APS Fireworks</a>
+  <button type="button" class="top-menu" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu<i aria-hidden="true"></i></button>
+  <nav class="top-nav" id="menu" aria-label="Sections">
+    <a href="#fireworks">Fireworks</a>
+    <a href="#how">How it works</a>
+    <a href="#safety">Safety</a>
+    <a href="#questions">Questions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="opening" data-rv="1|Opening" aria-labelledby="hero-h">
+  <div class="hero-pic">
+    <picture>
+      <source media="(min-width:760px)" srcset="media/designs/brocade-l.webp">
+      <img src="media/designs/willow-p.webp" alt="A gold willow firework drooping across a dark sky" decoding="async">
+    </picture>
+  </div>
+  <div class="hero-tx">
+    <h1 id="hero-h"><span>Choose your crackers here.</span> <span>Collect them at the shop.</span></h1>
+    <p class="hero-ln">See each kind of firework, add the ones you want to a list, and send the list to APS Fireworks on WhatsApp.</p>
+    <a class="btn" href="#fireworks">See the fireworks</a>
+  </div>
+</section>
+
+<!-- 2 THE FIVE AT A GLANCE -->
+<section class="glance" id="fireworks" data-rv="2|Fireworks list" aria-labelledby="glance-h">
+  <div class="wrap">
+    <h2 class="sec-h" id="glance-h">Five kinds of firework</h2>
+    <p class="sec-in">Tap one to see what it does.</p>
+    <ul class="five">
+      <li><a href="#rocket"><div class="five-ph"><img src="media/designs/t-n-rocket.webp" alt="" loading="lazy" decoding="async"></div><h3>Rockets</h3><p>Climb high, then break into a burst of colour.</p></a></li>
+      <li><a href="#flowerpot"><div class="five-ph"><img src="media/designs/t-n-pot.webp" alt="" loading="lazy" decoding="async"></div><h3>Flower pots</h3><p>A fountain of gold sparks, straight up from the ground.</p></a></li>
+      <li><a href="#chakkar"><div class="five-ph"><img src="media/designs/t-n-chak.webp" alt="" loading="lazy" decoding="async"></div><h3>Ground chakkars</h3><p>Spin on the floor in a ring of sparks.</p></a></li>
+      <li><a href="#sparkler"><div class="five-ph"><img src="media/designs/t-n-spark.webp" alt="" loading="lazy" decoding="async"></div><h3>Sparklers</h3><p>Hand-held wires that fizz with sparks.</p></a></li>
+      <li><a href="#cake"><div class="five-ph"><img src="media/designs/t-n-cake.webp" alt="" loading="lazy" decoding="async"></div><h3><span class="nb">Multi-shot</span> cakes</h3><p>One fuse, then shot after shot.</p></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 ONE BLOCK PER FIREWORK -->
+<section class="blocks" data-rv="3|Firework blocks" aria-labelledby="blocks-h">
+  <div class="blocks-head">
+    <h2 class="sec-h" id="blocks-h">Watch each one</h2>
+    <p class="sec-in">Add the ones you want to your enquiry list.</p>
+  </div>
+
+  <article class="fw" id="rocket" data-rv="3a|Rockets" data-id="rocket" data-name="Rockets">
+    <div class="fw-film">
+      <video muted loop playsinline preload="none" poster="media/rocket.jpg" src="media/rocket.mp4" aria-label="A rocket breaking into a round burst of coloured stars"></video>
+      <button type="button" class="fw-play">Play video</button>
+      <div class="fw-obj"><img src="media/rocket-object.jpg" alt="The cracker: a paper rocket on a long stick" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="fw-tx">
+      <p class="fw-n">1 of 5</p>
+      <h3>Rockets</h3>
+      <p class="fw-what">A paper tube on a long stick. It climbs fast and breaks open high in the air.</p>
+      <dl class="fw-dl">
+        <div><dt>What you see</dt><dd>A streak going up, then a round burst of coloured stars.</dd></div>
+        <div><dt>How it is used</dt><dd>Stood upright in a launch tube on open ground, well away from buildings, trees and wires.</dd></div>
+      </dl>
+      <button type="button" class="btn fw-add" aria-pressed="false">Add to enquiry</button>
+    </div>
+  </article>
+
+  <article class="fw" id="flowerpot" data-rv="3b|Flower pots" data-id="flowerpot" data-name="Flower pots">
+    <div class="fw-film">
+      <video muted loop playsinline preload="none" poster="media/flowerpot.jpg" src="media/flowerpot.mp4" aria-label="A flower pot throwing a fountain of sparks"></video>
+      <button type="button" class="fw-play">Play video</button>
+      <div class="fw-obj"><img src="media/flowerpot-object.jpg" alt="The cracker: a paper cone" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="fw-tx">
+      <p class="fw-n">2 of 5</p>
+      <h3>Flower pots</h3>
+      <p class="fw-what">A cone that stands on the ground. Also called anar.</p>
+      <dl class="fw-dl">
+        <div><dt>What you see</dt><dd>A fountain of sparks that rises from the tip and falls back like a flower opening.</dd></div>
+        <div><dt>How it is used</dt><dd>Set on flat, hard ground. Light the tip at arm’s length and step back.</dd></div>
+      </dl>
+      <button type="button" class="btn fw-add" aria-pressed="false">Add to enquiry</button>
+    </div>
+  </article>
+
+  <article class="fw" id="chakkar" data-rv="3c|Ground chakkars" data-id="chakkar" data-name="Ground chakkars">
+    <div class="fw-film">
+      <video muted loop playsinline preload="none" poster="media/chakkar.jpg" src="media/chakkar.mp4" aria-label="A ground chakkar spinning and throwing a wheel of sparks"></video>
+      <button type="button" class="fw-play">Play video</button>
+      <div class="fw-obj"><img src="media/chakkar-object.jpg" alt="The cracker: a flat paper coil" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="fw-tx">
+      <p class="fw-n">3 of 5</p>
+      <h3>Ground chakkars</h3>
+      <p class="fw-what">A flat coil that lies on the ground. Also called a ground spinner.</p>
+      <dl class="fw-dl">
+        <div><dt>What you see</dt><dd>It spins on the spot and throws a wheel of sparks across the floor.</dd></div>
+        <div><dt>How it is used</dt><dd>Laid flat on smooth, level ground with clear space all round it.</dd></div>
+      </dl>
+      <button type="button" class="btn fw-add" aria-pressed="false">Add to enquiry</button>
+    </div>
+  </article>
+
+  <article class="fw" id="sparkler" data-rv="3d|Sparklers" data-id="sparkler" data-name="Sparklers">
+    <div class="fw-film">
+      <video muted loop playsinline preload="none" poster="media/sparkler.jpg" src="media/sparkler.mp4" aria-label="A sparkler throwing a crackling ball of sparks"></video>
+      <button type="button" class="fw-play">Play video</button>
+      <div class="fw-obj"><img src="media/sparkler-object.jpg" alt="The cracker: a coated wire" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="fw-tx">
+      <p class="fw-n">4 of 5</p>
+      <h3>Sparklers</h3>
+      <p class="fw-what">A wire coated for most of its length, held by the bare end.</p>
+      <dl class="fw-dl">
+        <div><dt>What you see</dt><dd>A small crackling ball of sparks that works slowly down the wire.</dd></div>
+        <div><dt>How it is used</dt><dd>Held at arm’s length, one at a time. The wire stays hot afterwards, so it goes straight into water.</dd></div>
+      </dl>
+      <button type="button" class="btn fw-add" aria-pressed="false">Add to enquiry</button>
+    </div>
+  </article>
+
+  <article class="fw" id="cake" data-rv="3e|Multi-shot cakes" data-id="cake" data-name="Multi-shot cakes">
+    <div class="fw-film">
+      <video muted loop playsinline preload="none" poster="media/cake.jpg" src="media/cake.mp4" aria-label="A multi-shot cake sending one burst after another into the air"></video>
+      <button type="button" class="fw-play">Play video</button>
+      <div class="fw-obj"><img src="media/cake-object.jpg" alt="The cracker: a box of tubes" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="fw-tx">
+      <p class="fw-n">5 of 5</p>
+      <h3><span class="nb">Multi-shot</span> cakes</h3>
+      <p class="fw-what">A box of tubes joined to a single fuse.</p>
+      <dl class="fw-dl">
+        <div><dt>What you see</dt><dd>One shot after another into the air, each ending in its own burst.</dd></div>
+        <div><dt>How it is used</dt><dd>Placed flat on firm ground, the right way up, and lit once. Nobody leans over it.</dd></div>
+      </dl>
+      <button type="button" class="btn fw-add" aria-pressed="false">Add to enquiry</button>
+    </div>
+  </article>
+
+  <div class="blocks-end">
+    <p>That is all five. Open your list and send it to the shop.</p>
+    <button type="button" class="btn btn-line" data-open-list>Open enquiry list</button>
+  </div>
+</section>
+
+<!-- 4 HOW IT WORKS -->
+<section class="how" id="how" data-rv="4|How it works" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 class="sec-h" id="how-h">How it works</h2>
+    <ol class="steps">
+      <li><h3>Choose</h3><p>Watch the videos and add the fireworks you want to your enquiry list.</p></li>
+      <li><h3>Send on WhatsApp</h3><p>Send the list to the shop. The shop replies with what is in stock.</p></li>
+      <li><h3>Collect at the shop</h3><p>Come to the shop and see the fireworks. The sale is completed there, not on this website.</p></li>
+    </ol>
+    <p class="how-end"><button type="button" class="btn btn-ink" data-open-list>Open enquiry list</button></p>
+  </div>
+</section>
+
+<!-- 5 SAFETY (wording from js/content.js) -->
+<section class="safety" id="safety" data-rv="5|Safety" aria-labelledby="safety-h">
+  <div class="wrap">
+    <div>
+      <h2 class="sec-h" id="safety-h">Use them safely</h2>
+      <p class="sec-in">Fireworks burn very hot and can injure. These rules apply to everything we sell.</p>
+    </div>
+    <div>
+      <ul class="rules">
+        <li><h3>An adult lights it</h3><p>Children watch from a distance, with an adult beside them.</p></li>
+        <li><h3>Outdoors, with clear space</h3><p>Use open ground away from houses, vehicles, dry grass and overhead wires. Never light fireworks indoors.</p></li>
+        <li><h3>Water or sand within reach</h3><p>Keep a full bucket of water or sand next to you before you light anything.</p></li>
+        <li><h3>One at a time, at arm’s length</h3><p>Light a single firework with your arm stretched out, then step well back straight away.</p></li>
+        <li><h3>Never relight a dud</h3><p>If one does not go off, leave it alone for a while, then soak it in water. Do not try again.</p></li>
+        <li><h3>Cotton clothes, covered feet</h3><p>Wear close-fitting cotton and closed shoes. Loose or synthetic clothing catches fire easily.</p></li>
+        <li><h3>Hold nothing but a sparkler</h3><p>Never hold a lit firework in your hand, and never point or throw one at anybody.</p></li>
+        <li><h3>Children and pets stay back</h3><p>Keep small children and animals well away. Pets are calmer indoors.</p></li>
+        <li><h3>Follow local timings</h3><p>Use fireworks only during the hours and in the places your local authority allows.</p></li>
+      </ul>
+      <p class="safety-note">Read and follow the instructions printed on each pack.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 QUESTIONS -->
+<section class="faq" id="questions" data-rv="6|Questions" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 class="sec-h" id="faq-h">Questions</h2>
+    <div class="faq-list">
+      <details open><summary>Are fireworks sold on this website?</summary><p>No. This website only sends an enquiry. The sale is completed at the shop.</p></details>
+      <details><summary>What happens when I send my list?</summary><p>WhatsApp opens with your list written out as a message to the shop. The shop replies to you there or by phone.</p></details>
+      <details><summary>Why are there no prices here?</summary><p>This website does not list prices. Send your list and ask the shop what is in stock.</p></details>
+      <details><summary>Are the videos recordings?</summary><p>No. The videos and pictures are computer-made. They show how each kind of firework behaves, not a particular product, so ask at the shop.</p></details>
+      <details><summary>When and where may I use fireworks?</summary><p>Only during the hours and in the places your local authority allows. Check before you come to the shop.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 7 CONTACT -->
+<section class="contact" id="contact" data-rv="7|Contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div>
+      <h2 class="sec-h" id="contact-h">Find the shop</h2>
+      <p class="sec-in">Call or message to ask what is in stock.</p>
+      <div class="c-acts">
+        <button type="button" class="btn btn-ink" data-blank="Phone number to be added">Call the shop</button>
+        <button type="button" class="btn btn-line" data-blank="WhatsApp number to be added">Message on WhatsApp</button>
+      </div>
+      <p class="c-status" id="c-status" role="status" aria-live="polite"></p>
+      <dl class="c-list">
+        <div><dt>Phone</dt><dd class="blank">Phone number to be added</dd></div>
+        <div><dt>WhatsApp</dt><dd class="blank">WhatsApp number to be added</dd></div>
+        <div><dt>Shop address</dt><dd class="blank">Shop address to be added</dd></div>
+        <div><dt>Opening hours</dt><dd class="blank">Opening hours to be added</dd></div>
+      </dl>
+    </div>
+    <div class="map" role="img" aria-label="Space for the map. Map to be added.">
+      <p>Map to be added<span>Opens the shop in Maps when tapped</span></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 8 FOOTER -->
+<footer class="foot" data-rv="8|Footer">
+  <div class="wrap">
+    <p class="foot-name">APS Fireworks</p>
+    <p>Fireworks are sold for use by adults. Follow the instructions on every pack.</p>
+    <p>This website takes enquiries only. The sale is completed at the shop.</p>
+    <p class="foot-small">The videos and pictures on this website are computer-made. They show each kind of firework, not a particular product.</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#fireworks">Fireworks</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- FIXED ENQUIRY BAR -->
+<div class="listbar" id="listbar" data-rv="9|Enquiry bar">
+  <span class="listbar-note">Enquiry only. The sale is completed at the shop.</span>
+  <button type="button" class="btn listbar-btn" data-open-list aria-haspopup="dialog">Enquiry list <span class="listbar-n" id="list-n">0</span><span class="vh" id="list-n-word">kinds of firework on your list</span></button>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+  <div class="sheet-head">
+    <h2 id="sheet-h">Your enquiry list</h2>
+    <button type="button" class="sheet-close" id="sheet-close">Close</button>
+  </div>
+  <p class="sheet-empty" id="sheet-empty">Your list is empty. Tap “Add to enquiry” next to any firework.</p>
+  <ul class="sheet-items" id="sheet-items"></ul>
+  <p class="sheet-law">This sends an enquiry. Fireworks are not sold on this website. The shop confirms what is in stock, and the sale is completed at the shop.</p>
+  <div class="sheet-acts">
+    <button type="button" class="btn" id="sheet-send">Send list on WhatsApp</button>
+    <button type="button" class="btn btn-line" id="sheet-copy">Copy list</button>
+  </div>
+  <p class="sheet-status" id="sheet-status" role="status" aria-live="polite"></p>
+</dialog>
+
+<script>
+(function(){
+  'use strict';
+  var doc=document, root=doc.documentElement;
+  function $(s,c){return (c||doc).querySelector(s);}
+  function $$(s,c){return Array.prototype.slice.call((c||doc).querySelectorAll(s));}
+
+  /* ----- review marks (not part of the design) ----- */
+  $$('[data-rv]').forEach(function(el){
+    var p=el.getAttribute('data-rv').split('|'), t=doc.createElement('span');
+    t.className='rv-tag'; t.setAttribute('aria-hidden','true');
+    var b=doc.createElement('b'); b.textContent=p[0]; t.appendChild(b); t.appendChild(doc.createTextNode(p[1]));
+    el.insertBefore(t, el.firstChild);
+  });
+  var tog=$('#rv-toggle');
+  if(root.classList.contains('rv-none')) tog.checked=false;
+  tog.addEventListener('change',function(){root.classList.toggle('rv',tog.checked);});
+
+  /* ----- menu ----- */
+  var mb=$('#menu-btn'), menu=$('#menu');
+  function setMenu(open){menu.classList.toggle('is-open',open);mb.setAttribute('aria-expanded',open?'true':'false');}
+  mb.addEventListener('click',function(){setMenu(!menu.classList.contains('is-open'));});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  doc.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('is-open')){setMenu(false);mb.focus();}});
+
+  /* ----- videos: play while on screen, with a pause button ----- */
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('.fw-film').forEach(function(f){
+    var v=$('video',f), b=$('.fw-play',f); v._stopped=calm;
+    function label(){b.textContent=v.paused?'Play video':'Pause video';}
+    v.addEventListener('play',label); v.addEventListener('pause',label);
+    b.addEventListener('click',function(){
+      if(v.paused){v._stopped=false;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+      else{v._stopped=true;v.pause();}
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var v=e.target;
+        if(e.isIntersecting&&!v._stopped){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+        else if(!e.isIntersecting){v.pause();}
+      });
+    },{threshold:.5});
+    $$('.fw-film video').forEach(function(v){io.observe(v);});
+  }
+
+  /* ----- enquiry list: simple add and count (the full flow is on the landing page) ----- */
+  var KEY='aps-layout-sample-list', list=[];
+  try{list=JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(e){list=[];}
+  var names={}; $$('.fw').forEach(function(a){names[a.getAttribute('data-id')]=a.getAttribute('data-name');});
+  list=list.filter(function(id){return names[id];});
+  var sheet=$('#sheet'), items=$('#sheet-items'), status=$('#sheet-status');
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(list));}catch(e){}}
+  function draw(){
+    $('#list-n').textContent=list.length;
+    $('#list-n-word').textContent=list.length===1?'kind of firework on your list':'kinds of firework on your list';
+    $$('.fw').forEach(function(a){
+      var on=list.indexOf(a.getAttribute('data-id'))>-1, b=$('.fw-add',a);
+      b.setAttribute('aria-pressed',on?'true':'false');
+      b.textContent=on?'On your list. Tap to remove':'Add to enquiry';
+    });
+    items.textContent='';
+    list.forEach(function(id){
+      var li=doc.createElement('li'), s=doc.createElement('span'), r=doc.createElement('button');
+      s.textContent=names[id]; r.type='button'; r.textContent='Remove'; r.setAttribute('aria-label','Remove '+names[id]);
+      r.addEventListener('click',function(){list.splice(list.indexOf(id),1);save();draw();});
+      li.appendChild(s); li.appendChild(r); items.appendChild(li);
+    });
+    $('#sheet-empty').hidden=list.length>0;
+  }
+  $$('.fw-add').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.closest('.fw').getAttribute('data-id'), i=list.indexOf(id);
+      if(i>-1)list.splice(i,1);else list.push(id);
+      save();draw();
+    });
+  });
+  function message(){
+    return 'Enquiry for APS Fireworks\n'+list.map(function(id){return '- '+names[id];}).join('\n')+'\nPlease tell me what is in stock. I will collect from the shop.';
+  }
+  $$('[data-open-list]').forEach(function(b){
+    b.addEventListener('click',function(){status.textContent='';if(sheet.showModal)sheet.showModal();else sheet.setAttribute('open','');});
+  });
+  $('#sheet-close').addEventListener('click',function(){if(sheet.close)sheet.close();else sheet.removeAttribute('open');});
+  sheet.addEventListener('click',function(e){if(e.target===sheet&&sheet.close)sheet.close();});
+  $('#sheet-send').addEventListener('click',function(){status.textContent='WhatsApp number to be added. Copy your list for now.';});
+  $('#sheet-copy').addEventListener('click',function(){
+    if(!list.length){status.textContent='Your list is empty.';return;}
+    var done=function(){status.textContent='List copied';}, fail=function(){status.textContent='Could not copy the list.';};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(message()).then(done,fail);else fail();
+  });
+  $$('[data-blank]').forEach(function(b){b.addEventListener('click',function(){$('#c-status').textContent=b.getAttribute('data-blank');});});
+
+  /* keep the page clear of the fixed bar */
+  function pad(){root.style.setProperty('--list-h',$('#listbar').offsetHeight+'px');}
+  pad(); window.addEventListener('resize',pad);
+  draw();
+})();
+</script>
+</body>
+</html>
