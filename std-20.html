@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popperz – cracker shop enquiries</title>
+<meta name="description" content="Popperz cracker shop. Rockets, flower pots, ground chakkars, sparklers and multi-shot cakes. Send your list and collect at the shop.">
+<style>
+@font-face{font-family:Bitter;src:url(fonts/bitter-extrabold.woff) format("woff");font-weight:800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dmsans.woff) format("woff");font-weight:100 1000;font-display:swap}
+:root{--peach:#ffd9c2;--peach2:#fff0e6;--peach3:#f5bfa0;--ink:#0c0b0a;--soft:#3d2f27}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--peach);color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Bitter,Georgia,serif;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.1}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);line-height:1.2}
+h3{font-size:1.1rem;line-height:1.3;font-weight:700}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.dark :focus-visible,.dark:focus-visible{outline-color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--peach);color:#000;padding:12px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--peach2);font:700 16px/1.2 "DM Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#2a2420}
+.btn.peach{background:var(--peach);color:var(--ink);border-color:var(--peach)}
+.btn.peach:hover{background:#ffe7d8}
+.btn.ghost{background:transparent;color:var(--peach);border-color:var(--peach)}
+.btn.ghost:hover{background:#221c18}
+.btn[aria-pressed=true]{background:var(--peach);color:var(--ink)}
+.count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--ink);color:var(--peach);font-size:14px}
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--peach2)}
+.bar{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font:800 1.55rem/1 Bitter,Georgia,serif;text-decoration:none;margin-right:auto;color:var(--peach)}
+#nav{display:flex;gap:2px}
+#nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;text-decoration:none;font-weight:500;border-radius:8px}
+#nav a:hover{background:#2a2420}
+.menu{display:none;min-width:46px;min-height:44px;border:2px solid var(--peach);background:transparent;color:var(--peach);font:700 15px "DM Sans",sans-serif;padding:0 12px;border-radius:8px;cursor:pointer}
+.hero{background:var(--ink);color:var(--peach2);padding:44px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 430px;gap:48px;align-items:start}
+.hero h1{color:var(--peach)}
+.hero .line{font-size:1.15rem;margin:16px 0 24px;max-width:48ch;color:#f3dfd3}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.hero figure{margin:28px 0 0;border-radius:12px;overflow:hidden}
+.hero figure img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 60%}
+form{background:var(--peach);color:var(--ink);border-radius:12px;padding:24px;display:grid;gap:12px}
+form h2{font-size:1.45rem}
+label{font-weight:700;font-size:15px;display:grid;gap:5px}
+input,textarea{font:400 16px/1.4 "DM Sans",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:84px;resize:vertical}
+#picked{font-size:15px;color:var(--soft)}
+#form-status{background:var(--ink);color:var(--peach);border-radius:8px;padding:10px 14px;font-weight:700}
+section{padding:60px 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.head p{color:var(--soft);max-width:56ch}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tile{background:var(--ink);color:var(--peach2);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.tile img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.tile div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tile h3{color:var(--peach)}
+.tile p{font-size:15px;color:#ecd9cd}
+.tile .btn{margin-top:auto;padding:8px 12px;font-size:15px;width:100%}
+.tile .btn{background:var(--peach);color:var(--ink);border-color:var(--peach)}
+.tile .btn[aria-pressed=true]{background:transparent;color:var(--peach)}
+.tile p{margin-bottom:8px}
+.strip{background:var(--ink);color:var(--peach2);padding:44px 0}
+.steps{display:grid;grid-template-columns:auto repeat(3,1fr);gap:36px;align-items:start}
+.steps h2{color:var(--peach);max-width:8ch}
+.steps div{border-left:3px solid var(--peach);padding-left:16px}
+.steps h3{color:var(--peach)}
+.steps p{font-size:15px;color:#ecd9cd;margin-top:4px}
+.split{display:grid;grid-template-columns:400px 1fr;gap:44px;align-items:start}
+.frame{position:relative;border-radius:12px;overflow:hidden;background:#000}
+.frame video{width:100%;aspect-ratio:1;object-fit:cover}
+.play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:0;border-radius:8px;background:var(--peach);color:var(--ink);font:700 16px "DM Sans",sans-serif;cursor:pointer}
+.play[hidden]{display:none}
+.play svg{width:16px;height:16px}
+.cap{font-size:15px;color:var(--soft);margin-top:10px}
+.tips{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.tips li{background:var(--peach2);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--soft)}
+.tips b{display:block;color:var(--ink);font-size:16px}
+.note{margin-top:14px;font-weight:700}
+.pale{background:var(--peach2)}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+details{border-bottom:2px solid var(--ink)}
+details:first-of-type{border-top:2px solid var(--ink);margin-top:18px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 16px;color:var(--soft)}
+.about p{margin-top:12px;color:var(--soft)}
+.about img{margin-top:18px;border-radius:12px;width:100%;aspect-ratio:16/9;object-fit:cover}
+.info{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info div{background:var(--peach2);border-radius:10px;padding:14px 16px}
+.info dt{font-weight:700}
+.info dd{margin:2px 0 0;color:var(--soft)}
+.map{min-height:100%;min-height:210px;border-radius:12px;border:2px dashed var(--ink);display:grid;place-items:center;color:var(--soft);padding:20px;text-align:center}
+footer{background:var(--ink);color:var(--peach2);padding:48px 0 28px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:36px}
+footer h3{font-size:15px;margin-bottom:8px;color:var(--peach)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+footer li a:hover{text-decoration:underline}
+footer p,footer li{color:#ecd9cd;font-size:15px}
+footer .logo{display:inline-flex;margin-bottom:10px}
+.legal{border-top:1px solid #3a302a;margin-top:30px;padding-top:18px;font-size:14px}
+.sticky{display:none}
+.two.even{grid-template-columns:1fr 1fr;align-items:stretch}
+@media (max-width:1060px){
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .hero .wrap{grid-template-columns:1fr 380px;gap:32px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps h2{grid-column:1/-1;max-width:none}
+  .tips{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:300px 1fr}
+}
+@media (max-width:860px){
+  .menu{display:block}
+  #nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ink);flex-direction:column;padding:6px 20px 16px;border-top:1px solid #3a302a}
+  #nav.open{display:flex}
+  #nav a{min-height:48px;font-size:18px;padding:0}
+  .hero .wrap,.split,.two,.two.even{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  footer{padding-bottom:92px}
+  section{padding:44px 0}
+  .hero{padding:28px 0 40px}
+  .hero .wrap{gap:24px}
+  .hero figure{margin-top:20px}
+  .tiles{grid-template-columns:1fr 1fr;gap:12px}
+  .tile:last-child{grid-column:1/-1;flex-direction:row}
+  .tile:last-child img{width:44%;aspect-ratio:auto}
+  .tile div{padding:12px}
+  .steps,.tips,.info,.fg{grid-template-columns:1fr}
+  .steps{gap:20px}
+  .sticky{display:grid;grid-template-columns:1fr 1fr 1.25fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);border-top:2px solid var(--peach)}
+  .sticky a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;color:var(--peach2);text-decoration:none;font-weight:700;font-size:15px;border-left:1px solid #3a302a}
+  .sticky a:first-child{border-left:0}
+  .sticky a:last-child{background:var(--peach);color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="dark">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Popperz home">Popperz</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#top">Home</a><a href="#products">Products</a><a href="#safety">Safety</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn peach" href="#enquiry">Enquire <span class="count" data-count aria-label="items in your list">0</span></a>
+    <button class="menu" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<section class="hero dark" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Send us your cracker list. Collect it at the shop.</h1>
+      <p class="line">Popperz keeps rockets, flower pots, ground chakkars, sparklers and multi-shot cakes.</p>
+      <div class="acts"><a class="btn peach" href="#products">See the products</a><a class="btn ghost" href="#contact">Shop details</a></div>
+      <figure><img src="media/designs/slate-l.webp" width="1280" height="853" alt="Rockets, flower pots, ground chakkars, sparklers and a multi-shot cake on a dark table"></figure>
+    </div>
+    <form id="enquiry-form" aria-labelledby="enquiry">
+      <h2 id="enquiry">Enquiry form</h2>
+      <p id="picked" aria-live="polite"></p>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label>Message<textarea name="message"></textarea></label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p id="form-status" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="head"><h2>Products</h2><p>Add what you want to your enquiry list, then send the form.</p></div>
+    <div class="tiles">
+      <article class="tile"><img loading="lazy" src="media/designs/rockets-l.webp" width="1280" height="853" alt="Two paper-wrapped rockets on sticks"><div><h3>Rockets</h3><p>Fly up on a stick and burst into colour in the sky.</p><button class="btn" data-add="Rockets" aria-pressed="false">Add to enquiry</button></div></article>
+      <article class="tile"><img loading="lazy" src="media/designs/pots-l.webp" width="1280" height="853" alt="Four cone-shaped flower pots"><div><h3>Flower pots</h3><p>A cone on the ground that throws up a fountain of sparks.</p><button class="btn" data-add="Flower pots" aria-pressed="false">Add to enquiry</button></div></article>
+      <article class="tile"><img loading="lazy" src="media/designs/chak-l.webp" width="1280" height="853" alt="Flat, coiled ground chakkars"><div><h3>Ground chakkars</h3><p>A flat wheel that spins on the ground in a ring of sparks.</p><button class="btn" data-add="Ground chakkars" aria-pressed="false">Add to enquiry</button></div></article>
+      <article class="tile"><img loading="lazy" src="media/designs/sparklers-l.webp" width="1280" height="853" alt="A pack of sparklers"><div><h3>Sparklers</h3><p>Hand-held wires that burn with bright sparks.</p><button class="btn" data-add="Sparklers" aria-pressed="false">Add to enquiry</button></div></article>
+      <article class="tile"><img loading="lazy" src="media/designs/cake-l.webp" width="1280" height="853" alt="Two multi-shot cake boxes"><div><h3>Multi-shot cakes</h3><p>One box and one fuse for a series of shots into the sky.</p><button class="btn" data-add="Multi-shot cakes" aria-pressed="false">Add to enquiry</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="strip dark" id="how">
+  <div class="wrap steps">
+    <h2>How it works</h2>
+    <div><h3>Choose</h3><p>Add the products you want to your enquiry list.</p></div>
+    <div><h3>Send the list on WhatsApp</h3><p>Send it with your name and number. We reply to confirm what is in stock.</p></div>
+    <div><h3>Collect at the shop</h3><p>Visit the shop, check your items and take them home.</p></div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap split">
+    <div>
+      <div class="frame"><video id="film" preload="none" playsinline loop poster="media/cake.jpg" src="media/cake.mp4" aria-label="A multi-shot cake firing into the night sky"></video><button class="play" data-play="film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>Play the film</button></div>
+      <p class="cap">A multi-shot cake, from the first shot to the last.</p>
+    </div>
+    <div>
+      <h2>Use them safely</h2>
+      <p style="margin-top:8px;color:var(--soft)">Fireworks burn very hot and can injure. These rules apply to everything we sell.</p>
+      <ul class="tips">
+        <li><b>An adult lights it</b>Children watch from a distance, with an adult beside them.</li>
+        <li><b>Outdoors, with clear space</b>Use open ground away from houses, vehicles, dry grass and overhead wires. Never light fireworks indoors.</li>
+        <li><b>Water or sand within reach</b>Keep a full bucket of water or sand next to you before you light anything.</li>
+        <li><b>One at a time, at arm’s length</b>Light a single firework with your arm stretched out, then step well back straight away.</li>
+        <li><b>Never relight a dud</b>If one does not go off, leave it alone for a while, then soak it in water. Do not try again.</li>
+        <li><b>Cotton clothes, covered feet</b>Wear close-fitting cotton and closed shoes. Loose or synthetic clothing catches fire easily.</li>
+        <li><b>Hold nothing but a sparkler</b>Never hold a lit firework in your hand, and never point or throw one at anybody.</li>
+        <li><b>Children and pets stay back</b>Keep small children and animals well away. Pets are calmer indoors.</li>
+        <li><b>Follow local timings</b>Use fireworks only during the hours and in the places your local authority allows.</li>
+      </ul>
+      <p class="note">Read and follow the instructions printed on each pack.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pale" id="faq">
+  <div class="wrap two">
+    <div>
+      <h2>Common questions</h2>
+      <details><summary>Is this an online shop?</summary><p>No. The website only takes enquiries. You collect your fireworks at the shop.</p></details>
+      <details><summary>How do I send my list?</summary><p>Tap “Add to enquiry” on the products you want, then fill in the enquiry form with your name and phone number.</p></details>
+      <details><summary>Where can I see rates?</summary><p>Rates are not shown on the website. We tell you when we reply to your enquiry.</p></details>
+      <details><summary>When is the shop open?</summary><p>Opening hours are to be added to the contact section.</p></details>
+    </div>
+    <div class="about" id="about">
+      <h2>About Popperz</h2>
+      <p>Popperz is a cracker shop. We keep five kinds of firework and are happy to explain how each one is used. Send your list first, so your visit to the shop is quick.</p>
+      <img loading="lazy" src="media/designs/multi-l.webp" width="1280" height="800" alt="Several coloured fireworks bursting together in the night sky">
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="head"><h2>Contact</h2><p><a class="btn" href="#enquiry">Go to the enquiry form</a></p></div>
+    <div class="two even">
+      <dl class="info">
+        <div><dt>Phone</dt><dd>Phone number to be added</dd></div>
+        <div><dt>WhatsApp</dt><dd>WhatsApp number to be added</dd></div>
+        <div><dt>Shop address</dt><dd>Shop address to be added</dd></div>
+        <div><dt>Opening hours</dt><dd>Opening hours to be added</dd></div>
+      </dl>
+      <div class="map">Map to be added</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="dark">
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="logo" href="#top">Popperz</a><p>A cracker shop. This website takes enquiries only.</p></div>
+      <div><h3>Site</h3><ul><li><a href="#top">Home</a></li><li><a href="#products">Products</a></li><li><a href="#how">How it works</a></li></ul></div>
+      <div><h3>Help</h3><ul><li><a href="#safety">Safety</a></li><li><a href="#faq">Questions</a></li><li><a href="#about">About</a></li></ul></div>
+      <div><h3>Visit</h3><p>Shop address to be added</p><p>Opening hours to be added</p><p>Phone number to be added</p></div>
+    </div>
+    <p class="legal">Popperz. Use fireworks safely and follow the instructions on each pack.</p>
+  </div>
+</footer>
+<nav class="sticky dark" aria-label="Quick contact">
+  <a href="#contact">Call</a><a href="#contact">WhatsApp</a><a href="#enquiry">Enquiry list <span class="count" data-count>0</span></a>
+</nav>
+<script>(function(){
+  var d=document, list=[];
+  var mb=d.querySelector('[data-menu]'), nav=d.getElementById('nav');
+  function closeNav(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');}
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))closeNav();});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')closeNav();});
+  function render(){
+    d.querySelectorAll('[data-count]').forEach(function(n){n.textContent=list.length;});
+    var out=d.getElementById('picked');
+    if(out)out.textContent=list.length?'Your list: '+list.join(', ')+'.':'Nothing added yet. Tap "Add to enquiry" on any product, or just write what you need.';
+    d.querySelectorAll('[data-add]').forEach(function(b){
+      var on=list.indexOf(b.getAttribute('data-add'))>-1;
+      b.setAttribute('aria-pressed',on?'true':'false');
+      b.textContent=on?'Added \u2013 remove':'Add to enquiry';
+    });
+  }
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('[data-add]');
+    if(b){var n=b.getAttribute('data-add'),i=list.indexOf(n);if(i>-1)list.splice(i,1);else list.push(n);render();return;}
+    var p=e.target.closest('[data-play]');
+    if(p){var v=d.getElementById(p.getAttribute('data-play'));v.controls=true;p.hidden=true;var r=v.play();if(r&&r.catch)r.catch(function(){});v.focus();}
+  });
+  var f=d.getElementById('enquiry-form');
+  f.addEventListener('submit',function(e){e.preventDefault();var s=d.getElementById('form-status');s.textContent='WhatsApp number to be added';s.hidden=false;});
+  render();
+})();
+</script>
+</body>
+</html>

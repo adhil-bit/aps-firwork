@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popperz – fireworks for family celebrations</title>
+<meta name="description" content="Popperz cracker shop. Rockets, flower pots, ground chakkars, sparklers and multi-shot cakes. Send an enquiry and collect at the shop.">
+<style>
+@font-face{font-family:Poppins;src:url(fonts/poppins.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/poppins-medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/poppins-bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{--mint:#cdf0e0;--mint2:#e6f8ef;--mint3:#a9dfc7;--ink:#0e1512;--soft:#2c3a34}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--mint);color:var(--ink);font:400 17px/1.65 Poppins,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.12;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2;font-weight:700;letter-spacing:-.015em}
+h3{font-size:1.2rem;line-height:1.3;font-weight:700}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:var(--mint)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--ink);color:var(--mint);padding:12px 16px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 24px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--mint2);font:500 16px/1.2 Poppins,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#26332d}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--mint3)}
+.btn[aria-pressed=true]{background:var(--mint3);color:var(--ink)}
+.count{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--mint);color:var(--ink);font-weight:700;font-size:14px}
+header{position:sticky;top:0;z-index:20;background:var(--mint);border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;gap:16px;min-height:72px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:1.6rem;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.logo span{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--ink);margin-left:3px}
+#nav{display:flex;gap:4px}
+#nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px}
+#nav a:hover{background:var(--mint3)}
+.menu{display:none;min-width:48px;min-height:48px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:500 15px Poppins,sans-serif;padding:0 14px;cursor:pointer}
+section{padding:88px 0}
+.lead{font-size:1.1rem;color:var(--soft);max-width:60ch;margin-top:14px}
+.head{margin-bottom:40px}
+.hero{padding:64px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero p{font-size:1.2rem;color:var(--soft);margin:22px 0 30px;max-width:34ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero figure{margin:0;border-radius:32px;overflow:hidden;border:2px solid var(--ink);background:#e9e9e6}
+.hero img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--mint2);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;border:2px solid var(--ink)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#111}
+.card div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card p{color:var(--soft);font-size:16px}
+.card .btn{margin-top:auto;align-self:flex-start}
+.card.ask{background:var(--ink);color:var(--mint2);justify-content:center}
+.card.ask p{color:#cfe6db}
+.card.ask .btn{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.alt{background:var(--mint2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step{background:var(--mint);border-radius:28px;padding:30px 28px}
+.step svg{width:52px;height:52px;margin-bottom:16px}
+.step p{color:var(--soft);margin-top:8px;font-size:16px}
+.film{background:var(--ink);color:var(--mint2);border-radius:36px;display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:48px;align-items:center;padding:28px}
+.film p{color:#cfe6db;margin-top:14px;max-width:44ch}
+.frame{position:relative;border-radius:24px;overflow:hidden;background:#000}
+.frame video{width:100%;aspect-ratio:1;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--mint);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.play[hidden]{display:none}
+.play svg{width:30px;height:30px;margin-left:5px}
+.tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tips li{background:var(--mint2);border-radius:22px;padding:22px 24px}
+.tips p{color:var(--soft);font-size:16px;margin-top:6px}
+.note{margin-top:26px;font-weight:500}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
+details{background:var(--mint);border-radius:20px;margin-top:12px}
+summary{cursor:pointer;font-weight:500;padding:16px 22px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;border-radius:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 22px 20px;color:var(--soft);font-size:16px}
+.about{background:var(--mint);border-radius:28px;padding:32px}
+.about p{margin-top:12px;color:var(--soft)}
+.about img{border-radius:20px;margin-top:22px;width:100%;aspect-ratio:16/9;object-fit:cover}
+form{background:var(--mint2);border:2px solid var(--ink);border-radius:28px;padding:30px;display:grid;gap:16px}
+label{font-weight:500;font-size:15px;display:grid;gap:6px}
+input,textarea{font:400 17px/1.4 Poppins,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;min-height:50px;width:100%}
+textarea{min-height:120px;resize:vertical}
+#picked{font-size:15px;color:var(--soft);background:var(--mint);border-radius:14px;padding:12px 16px}
+#form-status{font-weight:700;background:var(--ink);color:var(--mint);border-radius:14px;padding:12px 16px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}
+.info div{background:var(--mint2);border-radius:20px;padding:18px 20px}
+.info dt{font-weight:700;font-size:15px}
+.info dd{margin:4px 0 0;color:var(--soft);font-size:16px}
+.map{margin-top:16px;min-height:200px;border-radius:24px;border:2px dashed var(--ink);display:grid;place-items:center;color:var(--soft);padding:20px;text-align:center}
+footer{background:var(--ink);color:var(--mint2);padding:64px 0 32px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px}
+footer h3{font-size:16px;margin-bottom:10px;color:var(--mint)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+footer li a:hover{text-decoration:underline}
+footer p,footer li{color:#cfe6db;font-size:15px}
+footer .logo{color:var(--mint2);display:inline-flex;margin-bottom:10px}
+footer .logo span{background:var(--mint)}
+.legal{border-top:1px solid #33443c;margin-top:40px;padding-top:22px;font-size:14px}
+.two.even{grid-template-columns:1fr 1fr}
+@media (max-width:980px){
+  .menu{display:block}
+  #nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--mint);border-bottom:2px solid var(--ink);flex-direction:column;padding:10px 20px 18px}
+  #nav.open{display:flex}
+  #nav a{min-height:50px;font-size:18px}
+  .hero .wrap,.two,.two.even,.film{grid-template-columns:1fr}
+  .cards,.steps,.tips{grid-template-columns:1fr 1fr}
+  .fg{grid-template-columns:1fr 1fr}
+  .film{gap:24px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:60px 0}
+  .hero{padding:36px 0 56px}
+  .hero .wrap{gap:28px}
+  .cards,.steps,.tips,.info,.fg{grid-template-columns:1fr}
+  .film{padding:16px;border-radius:28px}
+  .film>div:last-child{padding:0 8px 14px}
+  form,.about{padding:22px}
+  .bar{gap:8px;min-height:64px}
+  .logo{font-size:1.4rem}
+  .bar .btn{padding:8px 14px;min-height:44px}
+  .menu{min-height:44px;padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Popperz home">Popperz<span></span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#top">Home</a><a href="#products">Products</a><a href="#safety">Safety</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact">Enquire <span class="count" data-count aria-label="items in your list">0</span></a>
+    <button class="menu" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Fireworks for the whole family’s celebration</h1>
+      <p>Rockets, flower pots, ground chakkars, sparklers and multi-shot cakes. Choose what you like and send us your list.</p>
+      <div class="acts"><a class="btn" href="#products">See the products</a><a class="btn line" href="#contact">Send an enquiry</a></div>
+    </div>
+    <figure><img src="media/designs/family-l.webp" width="1280" height="853" alt="Rockets, flower pots, ground chakkars, sparklers and a multi-shot cake set out together"></figure>
+  </div>
+</section>
+
+<section id="products" class="alt">
+  <div class="wrap">
+    <div class="head"><h2>Our products</h2><p class="lead">Five kinds of firework. Add the ones you want to your enquiry list.</p></div>
+    <div class="cards">
+      <article class="card"><img loading="lazy" src="media/rocket.jpg" width="720" height="720" alt="A rocket bursting into colour in the night sky"><div><h3>Rockets</h3><p>Fly up on a stick and burst into colour high in the sky.</p><button class="btn" data-add="Rockets" aria-pressed="false">Add to enquiry</button></div></article>
+      <article class="card"><img loading="lazy" src="media/flowerpot.jpg" width="720" height="720" alt="A flower pot throwing a fountain of sparks"><div><h3>Flower pots</h3><p>A cone that stands on the ground and throws up a fountain of sparks.</p><button class="btn" data-add="Flower pots" aria-pressed="false">Add to enquiry</button></div></article>
+      <article class="card"><img loading="lazy" src="media/chakkar.jpg" width="720" height="720" alt="A ground chakkar spinning in a ring of sparks"><div><h3>Ground chakkars</h3><p>A flat wheel that spins on the ground in a ring of sparks.</p><button class="btn" data-add="Ground chakkars" aria-pressed="false">Add to enquiry</button></div></article>
+      <article class="card"><img loading="lazy" src="media/sparkler.jpg" width="720" height="720" alt="A sparkler throwing bright sparks"><div><h3>Sparklers</h3><p>Hand-held wires that burn with a shower of bright sparks.</p><button class="btn" data-add="Sparklers" aria-pressed="false">Add to enquiry</button></div></article>
+      <article class="card"><img loading="lazy" src="media/cake.jpg" width="720" height="720" alt="Several coloured bursts from a multi-shot cake"><div><h3>Multi-shot cakes</h3><p>One box and one fuse for a series of shots into the sky.</p><button class="btn" data-add="Multi-shot cakes" aria-pressed="false">Add to enquiry</button></div></article>
+      <article class="card ask"><div><h3>Not sure what to choose?</h3><p>Tell us about your celebration and who will be there. We will suggest what suits it.</p><a class="btn" href="#contact">Ask us</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head"><h2>How it works</h2><p class="lead">Three simple steps. Nothing is paid for on this website.</p></div>
+    <div class="steps">
+      <div class="step alt"><svg viewBox="0 0 48 48" fill="none" stroke="#0e1512" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="8"/><path d="M16 24l6 6 11-12"/></svg><h3>Choose</h3><p>Look through the products and add the ones you want to your enquiry list.</p></div>
+      <div class="step alt"><svg viewBox="0 0 48 48" fill="none" stroke="#0e1512" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h32v20H22l-9 7v-7H8z"/><path d="M16 22h16"/></svg><h3>Send the list on WhatsApp</h3><p>Send us your list with your name and number. We reply to confirm what is in stock.</p></div>
+      <div class="step alt"><svg viewBox="0 0 48 48" fill="none" stroke="#0e1512" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20l4-10h24l4 10v18H8z"/><path d="M8 20h32M20 38V28h8v10"/></svg><h3>Collect at the shop</h3><p>Come to the shop, check your items and take them home.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="film dark">
+      <div class="frame"><video id="film" preload="none" playsinline loop poster="media/flowerpot.jpg" src="media/flowerpot.mp4" aria-label="A flower pot burning"></video><button class="play" data-play="film" aria-label="Play the film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></button></div>
+      <div><h2>See a flower pot burn</h2><p>Tap play to watch a flower pot from the first spark to the full fountain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap">
+    <div class="head"><h2>Use them safely</h2><p class="lead">Fireworks burn very hot and can injure. These rules apply to everything we sell.</p></div>
+    <ul class="tips">
+      <li><h3>An adult lights it</h3><p>Children watch from a distance, with an adult beside them.</p></li>
+      <li><h3>Outdoors, with clear space</h3><p>Use open ground away from houses, vehicles, dry grass and overhead wires. Never light fireworks indoors.</p></li>
+      <li><h3>Water or sand within reach</h3><p>Keep a full bucket of water or sand next to you before you light anything.</p></li>
+      <li><h3>One at a time, at arm’s length</h3><p>Light a single firework with your arm stretched out, then step well back straight away.</p></li>
+      <li><h3>Never relight a dud</h3><p>If one does not go off, leave it alone for a while, then soak it in water. Do not try again.</p></li>
+      <li><h3>Cotton clothes, covered feet</h3><p>Wear close-fitting cotton and closed shoes. Loose or synthetic clothing catches fire easily.</p></li>
+      <li><h3>Hold nothing but a sparkler</h3><p>Never hold a lit firework in your hand, and never point or throw one at anybody.</p></li>
+      <li><h3>Children and pets stay back</h3><p>Keep small children and animals well away. Pets are calmer indoors.</p></li>
+      <li><h3>Follow local timings</h3><p>Use fireworks only during the hours and in the places your local authority allows.</p></li>
+    </ul>
+    <p class="note">Read and follow the instructions printed on each pack.</p>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap two">
+    <div>
+      <h2>Questions people ask</h2>
+      <details><summary>Is this an online shop?</summary><p>No. The website only takes enquiries. You collect your fireworks at the shop.</p></details>
+      <details><summary>How do I send my list?</summary><p>Tap “Add to enquiry” on the products you want, then fill in the enquiry form with your name and phone number.</p></details>
+      <details><summary>Where can I see rates?</summary><p>Rates are not shown on the website. We tell you when we reply to your enquiry.</p></details>
+      <details><summary>What suits small children?</summary><p>Ask us at the shop. Whatever you choose, an adult lights it and children watch from a distance with an adult beside them.</p></details>
+      <details><summary>When is the shop open?</summary><p>Opening hours are to be added to the contact section below.</p></details>
+    </div>
+    <div class="about" id="about">
+      <h2>About Popperz</h2>
+      <p>Popperz is a cracker shop for family celebrations. We keep rockets, flower pots, ground chakkars, sparklers and multi-shot cakes, and we are happy to explain how each one is used.</p>
+      <img loading="lazy" src="media/designs/roofs-l.webp" width="1280" height="800" alt="Fireworks bursting above rooftops at night">
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="head"><h2>Contact us</h2><p class="lead">Send your enquiry, or visit the shop.</p></div>
+    <div class="two even">
+      <form id="enquiry-form">
+        <h3>Enquiry form</h3>
+        <p id="picked" aria-live="polite"></p>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label>Message<textarea name="message"></textarea></label>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p id="form-status" role="status" hidden></p>
+      </form>
+      <div>
+        <dl class="info">
+          <div><dt>Phone</dt><dd>Phone number to be added</dd></div>
+          <div><dt>WhatsApp</dt><dd>WhatsApp number to be added</dd></div>
+          <div><dt>Shop address</dt><dd>Shop address to be added</dd></div>
+          <div><dt>Opening hours</dt><dd>Opening hours to be added</dd></div>
+        </dl>
+        <div class="map">Map to be added</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="dark">
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="logo" href="#top">Popperz<span></span></a><p>A cracker shop for family celebrations. Enquiries only on this website.</p></div>
+      <div><h3>Pages</h3><ul><li><a href="#top">Home</a></li><li><a href="#products">Products</a></li><li><a href="#how">How it works</a></li><li><a href="#safety">Safety</a></li></ul></div>
+      <div><h3>Shop</h3><ul><li><a href="#about">About</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h3>Visit</h3><p>Shop address to be added</p><p>Opening hours to be added</p><p>Phone number to be added</p></div>
+    </div>
+    <p class="legal">Popperz. Use fireworks safely and follow the instructions on each pack.</p>
+  </div>
+</footer>
+<script>(function(){
+  var d=document, list=[];
+  var mb=d.querySelector('[data-menu]'), nav=d.getElementById('nav');
+  function closeNav(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');}
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))closeNav();});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')closeNav();});
+  function render(){
+    d.querySelectorAll('[data-count]').forEach(function(n){n.textContent=list.length;});
+    var out=d.getElementById('picked');
+    if(out)out.textContent=list.length?'Your list: '+list.join(', ')+'.':'Nothing added yet. Tap "Add to enquiry" on any product, or just write what you need.';
+    d.querySelectorAll('[data-add]').forEach(function(b){
+      var on=list.indexOf(b.getAttribute('data-add'))>-1;
+      b.setAttribute('aria-pressed',on?'true':'false');
+      b.textContent=on?'Added \u2013 remove':'Add to enquiry';
+    });
+  }
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('[data-add]');
+    if(b){var n=b.getAttribute('data-add'),i=list.indexOf(n);if(i>-1)list.splice(i,1);else list.push(n);render();return;}
+    var p=e.target.closest('[data-play]');
+    if(p){var v=d.getElementById(p.getAttribute('data-play'));v.controls=true;p.hidden=true;var r=v.play();if(r&&r.catch)r.catch(function(){});v.focus();}
+  });
+  var f=d.getElementById('enquiry-form');
+  f.addEventListener('submit',function(e){e.preventDefault();var s=d.getElementById('form-status');s.textContent='WhatsApp number to be added';s.hidden=false;});
+  render();
+})();
+</script>
+</body>
+</html>
