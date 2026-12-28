@@ -595,3 +595,4 @@ body.shot .dz{--vh:100vh}
 
 /* designs.html?clean#design-NN: one design on its own, without the review bar */
 .clean .bar{display:none}.clean #stage,.clean #view{inset:0;height:100%;padding-bottom:0}
+@media(min-width:800px){.d26 .wm{grid-auto-flow:column;justify-content:center;gap:0}.d26 .wm .big{font-size:min(24vw,62vh);margin:0;padding-right:.02em}}
