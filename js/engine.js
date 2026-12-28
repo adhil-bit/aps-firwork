@@ -1,4 +1,4 @@
-/* APS Fireworks — small raw WebGL1 engine.
+/* Popperz — small raw WebGL1 engine.
    One canvas, several "regions" (DOM elements) each drawn with its own scene through
    gl.viewport + gl.scissor. Mesh pass (lit / toon / paper), glow sprites, and a
    closed-form point-sprite fireworks pass. No libraries. */

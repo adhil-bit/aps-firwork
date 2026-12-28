@@ -1,4 +1,4 @@
-/* APS Fireworks — the ten themes. Each theme has its own 3D hero scene, sky, lighting,
+/* Popperz — the ten themes. Each theme has its own 3D hero scene, sky, lighting,
    camera, firework show and product-stage dressing. Page styling lives in css/style.css
    under body[data-theme="<slug>"]. Hero copy lives in js/content.js. */
 (function () {
@@ -511,15 +511,16 @@
 
   /* ------------------------------------------------------------------ 9 */
   (function () {
+    /* POPPERZ, built from ribbons; every letter is 5.8 units tall */
     function letters(g) {
-      var i, a, p = [];
-      g.ribbon([[0, 0], [1.6, 5.8], [3.2, 0]], 0.95, 1.0).ribbon([[0.8, 1.9], [2.4, 1.9]], 0.8, 1.0);
-      g.push().T(4.9, 0, 0).ribbon([[0, 0], [0, 5.8]], 0.95, 1.0);
-      p = [[0, 5.32]]; for (i = 0; i <= 12; i++) { a = PI / 2 - i * PI / 12; p.push([1.2 + Math.cos(a) * 1.25, 4.07 + Math.sin(a) * 1.25]); } p.push([0, 2.82]);
-      g.ribbon(p, 0.95, 1.0).pop();
-      p = []; for (i = 0; i <= 14; i++) { a = (30 + i * (240 / 14)) * PI / 180; p.push([1.5 + Math.cos(a) * 1.45, 4.35 + Math.sin(a) * 1.45]); }
-      for (i = 1; i <= 14; i++) { a = (90 - i * (240 / 14)) * PI / 180; p.push([1.5 + Math.cos(a) * 1.45, 1.45 + Math.sin(a) * 1.45]); }
-      g.push().T(8.7, 0, 0).ribbon(p, 0.95, 1.0).pop();
+      function arc(cx, cy, r, n) { var q = [], i, a; for (i = 0; i <= n; i++) { a = PI / 2 - i * PI / n; q.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } return q; }
+      function stem() { g.ribbon([[0, 0], [0, 5.8]], 0.95, 1.0); }
+      function P() { stem(); g.ribbon([[0, 5.32]].concat(arc(1.2, 4.07, 1.25, 12), [[0, 2.82]]), 0.95, 1.0); }
+      function O() { var q = [], i, a; for (i = 0; i <= 28; i++) { a = i * 2 * PI / 28; q.push([1.6 + Math.cos(a) * 1.6, 2.9 + Math.sin(a) * 2.45]); } g.ribbon(q, 0.95, 1.0); }
+      function E() { stem(); [0.48, 2.9, 5.32].forEach(function (y) { g.ribbon([[0, y], [2.4, y]], 0.95, 1.0); }); }
+      function R() { P(); g.ribbon([[1.0, 2.8], [2.5, 0]], 0.95, 1.0); }
+      function Z() { g.ribbon([[0, 5.32], [2.8, 5.32]], 0.95, 1.0).ribbon([[2.6, 5.2], [0.2, 0.6]], 0.95, 1.0).ribbon([[0, 0.48], [2.8, 0.48]], 0.95, 1.0); }
+      var x = 0; [[P, 3.6], [O, 4.7], [P, 3.9], [P, 3.9], [E, 3.7], [R, 3.9], [Z, 2.8]].forEach(function (l) { g.push().T(x, 0, 0); l[0](); g.pop(); x += l[1]; });
     }
     function beam() { var g = new Geo(); g.col('#FFFFFF').emi(1).lathe([[0.25, 0], [4.2, 70]], 14); return g; }
     APS.themes.push({
@@ -530,7 +531,7 @@
           var g = new Geo(), i, r = APS.rng(9), hf = function (x) { return 1.2 + 7.4 * Math.exp(-Math.pow(x / 30, 2)) + noise(3.3)(x * 2) * 0.5; };
           g.col('#181818').push().T(0, 0, -14).profile(ridge(-120, 120, 90, hf), -4, 16).pop();
           g.col('#0C0C0C').push().T(0, 0, 6).profile(ridge(-120, 120, 60, function (x) { return 1.1 + noise(7)(x * 1.6) * 0.7; }), -4, 14).pop();
-          g.push().T(-9.6, 8.1, -8).S(1.55, 1.55, 1.55).col('#EDEDED').emi(0.3); letters(g); g.emi(0).pop();
+          g.push().T(-12.6, 8.1, -8).S(0.96, 1.2, 1).col('#EDEDED').emi(0.3); letters(g); g.emi(0).pop();
           g.col('#3A3A3A'); for (i = 0; i < 9; i++) g.push().T(-9 + i * 2.3, 5.2, -9.1).boxB(0.14, 6 + (i % 2) * 4, 0.14).pop();
           for (i = 0; i < 46; i++) { var x = -44 + i * 1.95 + r() * 0.7, s = 0.85 + r() * 0.35; g.col('#050505').push().T(x, 0.9, 21).boxB(1.25 * s, 1.5 * s, 0.5).pop().push().T(x, 0.9 + 1.95 * s, 21).sphere(0.52 * s, 8).pop(); }
           g.push().T(-27, 0, 12); B.palm(g, 15, 2, '#060606', '#060606'); g.pop();

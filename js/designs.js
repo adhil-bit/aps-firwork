@@ -1,4 +1,4 @@
-/* APS Fireworks: design gallery. Hash routing (#design-07), arrow keys, no dependencies. */
+/* Popperz: design gallery. Hash routing (#design-07), arrow keys, no dependencies. */
 (function () {
   var links = [].slice.call(document.querySelectorAll('.fam a'));
   var names = links.map(function (a) { return a.getAttribute('data-name'); });
@@ -10,6 +10,7 @@
   var next = stage.querySelector('.next');
   var back = stage.querySelector('.back');
   var shown = 0, galleryY = 0;
+  if (/[?&]clean/.test(location.search)) document.documentElement.classList.add('clean');
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function wrap(n) { return ((n - 1 + N) % N) + 1; }
   function route() {
@@ -34,7 +35,7 @@
     cur.textContent = pad(n) + '  ' + names[n - 1];
     prev.href = '#design-' + pad(wrap(n - 1));
     next.href = '#design-' + pad(wrap(n + 1));
-    document.title = pad(n) + ' ' + names[n - 1] + ' | APS Fireworks designs';
+    document.title = pad(n) + ' ' + names[n - 1] + ' | Popperz designs';
     view.focus({ preventScroll: true });
   }
   back.addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; });

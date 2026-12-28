@@ -1,6 +1,8 @@
-# APS Fireworks
+# Popperz
 
-The website for APS Fireworks. It is a plain static site: no build step, no libraries, nothing to install.
+**Page to show a client:** `client.html` lists the 10 chosen designs, numbered.
+
+The website for Popperz. It is a plain static site: no build step, no libraries, nothing to install.
 
 - **`index.html`: the landing page.** A film of fireworks over a terrace, a fuse that burns as you scroll and
   sets off each kind of firework, and an enquiry list that the visitor sends to the shop on WhatsApp.
@@ -10,7 +12,6 @@ The website for APS Fireworks. It is a plain static site: no build step, no libr
 
 | Phone, first screen | Phone, main sections |
 |---|---|
-| ![Landing page on a phone](previews/landing-phone.jpg) | ![Sections of the landing page on a phone](previews/landing-full-phone.jpg) |
 
 ## The landing page
 
@@ -154,4 +155,3 @@ Details and licence texts are in [`fonts/LICENSES.md`](fonts/LICENSES.md).
 
 Open `designs.html` to compare 30 realistic landing-page designs. A direct link to one looks like `designs.html#design-07`. All pictures are computer-made.
 
-![All 30 designs](previews/designs/all-30.jpg)

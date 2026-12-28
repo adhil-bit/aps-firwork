@@ -82,7 +82,7 @@
     $$('[data-close-list]').forEach(function(b){b.addEventListener('click',function(){if(sheet.close)sheet.close();else sheet.removeAttribute('open');});});
     sheet.addEventListener('click',function(e){if(e.target===sheet&&sheet.close)sheet.close();});
   }
-  function message(){return 'Enquiry for APS Fireworks\n'+list.map(function(id){return '- '+names[id];}).join('\n')+'\nPlease tell me what is in stock. I will collect from the shop.';}
+  function message(){return 'Enquiry for Popperz\n'+list.map(function(id){return '- '+names[id];}).join('\n')+'\nPlease tell me what is in stock. I will collect from the shop.';}
   $$('[data-send]').forEach(function(b){b.addEventListener('click',function(){say('WhatsApp number to be added. Copy your list for now.');});});
   $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
     if(!list.length){say('Your list is empty.');return;}

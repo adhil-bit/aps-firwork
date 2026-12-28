@@ -1,4 +1,4 @@
-/* APS Fireworks — page logic: fills the page from content.js, runs the design switcher,
+/* Popperz — page logic: fills the page from content.js, runs the design switcher,
    the product tabs, the turntable and the tap-to-launch. */
 (function () {
   'use strict';

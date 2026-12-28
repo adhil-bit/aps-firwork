@@ -1,4 +1,4 @@
-/* APS Fireworks landing page.
+/* Popperz landing page.
    - fills the page from js/content.js and js/landing-content.js
    - hero film (two crops), product films that load and play only when needed
    - the fuse: scroll burns it, each firework goes off as the spark reaches it

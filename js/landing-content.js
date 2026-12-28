@@ -1,4 +1,4 @@
-/* APS Fireworks landing page (index.html): the wording for the page.
+/* Popperz landing page (index.html): the wording for the page.
 
    Where things are edited:
    - Phone, WhatsApp, address and hours: js/content.js, in "contact". Fill them in once there
@@ -23,7 +23,7 @@ window.APS_LANDING = {
   hero: {
     /* \n starts a new line */
     headline: 'Choose your crackers here.\nCollect them at the shop.',
-    line: 'Watch each kind of firework, add the ones you want to a list, and send the list to APS Fireworks on WhatsApp.',
+    line: 'Watch each kind of firework, add the ones you want to a list, and send the list to Popperz on WhatsApp.',
     button: 'See the fireworks',
     pause: 'Pause film', play: 'Play film'
   },
@@ -59,7 +59,7 @@ window.APS_LANDING = {
     close: 'Close',
     countOne: '1 kind of firework on your list', countMany: '{n} kinds of firework on your list',
     /* The message that is sent. {items} becomes one line per firework. */
-    messageStart: 'Enquiry for APS Fireworks',
+    messageStart: 'Enquiry for Popperz',
     messageEnd: 'Please tell me the price and what is in stock. I will collect from the shop.'
   },
 
@@ -92,5 +92,5 @@ window.APS_LANDING = {
     themes: 'See the ten earlier designs'
   },
 
-  ui: { skip: 'Skip to the fireworks', noscript: 'APS Fireworks sells rockets, flower pots, ground chakkars, sparklers and multi-shot cakes. This page takes enquiries only; sales are completed at the shop. Turn on JavaScript to see the full page.' }
+  ui: { skip: 'Skip to the fireworks', noscript: 'Popperz sells rockets, flower pots, ground chakkars, sparklers and multi-shot cakes. This page takes enquiries only; sales are completed at the shop. Turn on JavaScript to see the full page.' }
 };

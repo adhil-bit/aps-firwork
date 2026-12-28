@@ -1,4 +1,4 @@
-/* APS Fireworks — everything the site says lives in this one object.
+/* Popperz — everything the site says lives in this one object.
    Edit the text between the quotes, save, and reload the page. Nothing else needs to change.
 
    CONTACT DETAILS: fill in the empty quotes below. While a value is empty the page shows a
@@ -11,8 +11,8 @@
      hours     e.g. "Monday to Saturday, 9 am to 8 pm"
 */
 window.APS_CONTENT = {
-  name: 'APS Fireworks',
-  description: 'APS Fireworks sells rockets, flower pots, ground chakkars, sparklers, garland crackers and multi-shot cakes.',
+  name: 'Popperz',
+  description: 'Popperz sells rockets, flower pots, ground chakkars, sparklers, garland crackers and multi-shot cakes.',
 
   contact: {
     phone: '',
@@ -30,16 +30,16 @@ window.APS_CONTENT = {
     button: 'See the range',
     hint: 'Tap the picture to launch a firework',
     themes: {
-      'cracker-label': { headline: 'Rockets, chakkars and sparklers by the box', line: 'APS Fireworks stocks six kinds of firework for festivals, weddings and family celebrations.' },
-      'temple-night': { headline: 'For the night the whole town looks up', line: 'Rockets, flower pots, chakkars, sparklers, garlands and cakes from APS Fireworks.' },
-      'diya-courtyard': { headline: 'After the lamps are lit, the flower pots', line: 'APS Fireworks sells the fireworks for the courtyard, the street and the sky above it.', hint: 'Tap the floor to light a flower pot' },
-      'still-water': { headline: 'One rocket, and a quiet sky', line: 'APS Fireworks. Six kinds of firework, chosen in your own time.', hint: 'Tap the sky to launch a firework' },
-      'rooftop-city': { headline: 'The whole terrace is watching', line: 'Rockets and multi-shot cakes for the sky, chakkars and flower pots for the ground. All at APS Fireworks.', hint: 'Tap the sky to launch a firework' },
-      'paper-sky': { headline: 'A box of colour for the open sky', line: 'APS Fireworks sells rockets, flower pots, chakkars, sparklers, garlands and cakes.' },
-      'chakkar': { headline: 'Light it. Step back. Watch it spin.', line: 'Ground chakkars and five more kinds of firework from APS Fireworks.', hint: 'Tap the ground to start another one' },
-      'showroom': { headline: 'Six kinds of firework, one counter', line: 'APS Fireworks keeps rockets, flower pots, ground chakkars, sparklers, garland crackers and multi-shot cakes.', hint: 'Tap the window to launch a firework' },
-      'silver-screen': { headline: 'Tonight the sky is the feature', line: 'APS Fireworks presents rockets, flower pots, chakkars, sparklers, garlands and cakes.', hint: 'Tap the screen to launch a firework' },
-      'mela-dusk': { headline: 'Every fair ends with fireworks', line: 'Take some home from APS Fireworks: rockets, flower pots, chakkars, sparklers, garlands and cakes.', hint: 'Tap the sky to launch a firework' }
+      'cracker-label': { headline: 'Rockets, chakkars and sparklers by the box', line: 'Popperz stocks six kinds of firework for festivals, weddings and family celebrations.' },
+      'temple-night': { headline: 'For the night the whole town looks up', line: 'Rockets, flower pots, chakkars, sparklers, garlands and cakes from Popperz.' },
+      'diya-courtyard': { headline: 'After the lamps are lit, the flower pots', line: 'Popperz sells the fireworks for the courtyard, the street and the sky above it.', hint: 'Tap the floor to light a flower pot' },
+      'still-water': { headline: 'One rocket, and a quiet sky', line: 'Popperz. Six kinds of firework, chosen in your own time.', hint: 'Tap the sky to launch a firework' },
+      'rooftop-city': { headline: 'The whole terrace is watching', line: 'Rockets and multi-shot cakes for the sky, chakkars and flower pots for the ground. All at Popperz.', hint: 'Tap the sky to launch a firework' },
+      'paper-sky': { headline: 'A box of colour for the open sky', line: 'Popperz sells rockets, flower pots, chakkars, sparklers, garlands and cakes.' },
+      'chakkar': { headline: 'Light it. Step back. Watch it spin.', line: 'Ground chakkars and five more kinds of firework from Popperz.', hint: 'Tap the ground to start another one' },
+      'showroom': { headline: 'Six kinds of firework, one counter', line: 'Popperz keeps rockets, flower pots, ground chakkars, sparklers, garland crackers and multi-shot cakes.', hint: 'Tap the window to launch a firework' },
+      'silver-screen': { headline: 'Tonight the sky is the feature', line: 'Popperz presents rockets, flower pots, chakkars, sparklers, garlands and cakes.', hint: 'Tap the screen to launch a firework' },
+      'mela-dusk': { headline: 'Every fair ends with fireworks', line: 'Take some home from Popperz: rockets, flower pots, chakkars, sparklers, garlands and cakes.', hint: 'Tap the sky to launch a firework' }
     }
   },
 

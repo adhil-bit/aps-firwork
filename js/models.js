@@ -1,4 +1,4 @@
-/* APS Fireworks — shared 3D models: the six products and a few reusable builders.
+/* Popperz — shared 3D models: the six products and a few reusable builders.
    Every product stands on y = 0 and fits inside a radius of about 1. */
 (function () {
   'use strict';

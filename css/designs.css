@@ -1,4 +1,4 @@
-/* APS Fireworks: 30 landing page designs. Generated file. */
+/* Popperz: 30 landing page designs. Generated file. */
 @font-face{font-family:"Anton";src:url(../fonts/anton.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Archivo Black";src:url(../fonts/archivo-black.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Bitter";src:url(../fonts/bitter.woff) format("woff");font-weight:400 900;font-style:normal;font-display:swap}
@@ -506,7 +506,7 @@ body.shot .dz{--vh:100vh}
 .d26{--bg:#000;--fg:#fff;--ac:#fff;--acfg:#000;--hf:"Anton",sans-serif;--bf:"Inter",sans-serif}
 .d26 .hero{background:#000;grid-template-rows:1fr auto;padding:0 20px 30px}
 .d26 .wm{align-self:center;display:grid;justify-content:start}
-.d26 .big{font:400 min(66vw,52vh)/.86 "Anton";filter:brightness(1.55) saturate(1.15);letter-spacing:-.01em;background:url(../media/designs/multi-l.webp) 30% 40%/auto 135% #c8452c;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bgpan 40s ease-in-out infinite alternate;margin-left:-.03em}
+.d26 .big{font:400 min(49vw,34vh)/1.02 "Anton";filter:brightness(1.55) saturate(1.15);letter-spacing:-.01em;background:url(../media/designs/multi-l.webp) 30% 40%/auto 135% #c8452c;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bgpan 40s ease-in-out infinite alternate;margin-left:-.03em}
 .d26 .sm{font:400 min(21.2vw,16.7vh)/1 "Anton";text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px #fff;letter-spacing:.012em;margin-top:6px}
 .d26 h1{font:600 1.25rem/1.35 "Inter";letter-spacing:-.01em}
 .d26 .ln{margin:8px 0 20px;color:#bbb}
@@ -592,3 +592,6 @@ body.shot .dz{--vh:100vh}
 .d30 .pt{padding:16px;align-self:center}
 .d30 .pt p{font-size:.9rem;line-height:1.4}
 .d30 h3{font:400 1.15rem/1.1 "Archivo Black";color:#ffd131;margin-bottom:6px}
+
+/* designs.html?clean#design-NN: one design on its own, without the review bar */
+.clean .bar{display:none}.clean #stage,.clean #view{inset:0;height:100%;padding-bottom:0}

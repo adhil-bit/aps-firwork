@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>APS Fireworks: layout sample</title>
-<meta name="description" content="APS Fireworks: see rockets, flower pots, ground chakkars, sparklers and multi-shot cakes, then send an enquiry list to the shop on WhatsApp. The sale is completed at the shop.">
+<title>Popperz: layout sample</title>
+<meta name="description" content="Popperz: see rockets, flower pots, ground chakkars, sparklers and multi-shot cakes, then send an enquiry list to the shop on WhatsApp. The sale is completed at the shop.">
 <meta name="theme-color" content="#05070d">
 <script>
 /* Review marks: on by default. Add ?tags=off to the address for the clean page with no review strip. */
@@ -24,7 +24,7 @@
 
 <!-- 1 OPENING: menu bar + picture -->
 <header class="top">
-  <a class="top-name" href="#opening">APS Fireworks</a>
+  <a class="top-name" href="#opening">Popperz</a>
   <button type="button" class="top-menu" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu<i aria-hidden="true"></i></button>
   <nav class="top-nav" id="menu" aria-label="Sections">
     <a href="#fireworks">Fireworks</a>
@@ -45,7 +45,7 @@
   </div>
   <div class="hero-tx">
     <h1 id="hero-h"><span>Choose your crackers here.</span> <span>Collect them at the shop.</span></h1>
-    <p class="hero-ln">See each kind of firework, add the ones you want to a list, and send the list to APS Fireworks on WhatsApp.</p>
+    <p class="hero-ln">See each kind of firework, add the ones you want to a list, and send the list to Popperz on WhatsApp.</p>
     <a class="btn" href="#fireworks">See the fireworks</a>
   </div>
 </section>
@@ -247,7 +247,7 @@
 <!-- 8 FOOTER -->
 <footer class="foot" data-rv="8|Footer">
   <div class="wrap">
-    <p class="foot-name">APS Fireworks</p>
+    <p class="foot-name">Popperz</p>
     <p>Fireworks are sold for use by adults. Follow the instructions on every pack.</p>
     <p>This website takes enquiries only. The sale is completed at the shop.</p>
     <p class="foot-small">The videos and pictures on this website are computer-made. They show each kind of firework, not a particular product.</p>
@@ -357,7 +357,7 @@
     });
   });
   function message(){
-    return 'Enquiry for APS Fireworks\n'+list.map(function(id){return '- '+names[id];}).join('\n')+'\nPlease tell me what is in stock. I will collect from the shop.';
+    return 'Enquiry for Popperz\n'+list.map(function(id){return '- '+names[id];}).join('\n')+'\nPlease tell me what is in stock. I will collect from the shop.';
   }
   $$('[data-open-list]').forEach(function(b){
     b.addEventListener('click',function(){status.textContent='';if(sheet.showModal)sheet.showModal();else sheet.setAttribute('open','');});
