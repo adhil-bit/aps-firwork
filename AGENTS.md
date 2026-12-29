@@ -1,0 +1,129 @@
+# PopperzIn: project guide
+
+Read this first. It tells a new chat, an AI coding tool or a developer in VS Code everything needed to go on with this project.
+
+## The project in short
+
+PopperzIn is a firecracker shop in India. This repository holds its website, its admin dashboard, its small server and its Android app.
+
+| What | Where |
+|---|---|
+| Live website | https://popperzin.vercel.app |
+| Admin dashboard | https://popperzin.vercel.app/admin |
+| Code | https://github.com/adhil-bit/aps-firwork (public), branch `main` |
+| Hosting | Vercel project `popperzin`; every push to `main` deploys by itself |
+| Database | Cloudflare D1, database `popperzin`, reached over Cloudflare's API |
+| Copy without a server, and the 26 earlier designs | GitHub Pages, branch `gh-pages`: https://adhil-bit.github.io/aps-firwork/client.html |
+
+## Rules that must not be broken
+
+1. **Enquiry only.** Online sale of firecrackers is not allowed in India. No cart, checkout, payment, order button or public price, and no words such as "buy now" or "order online". Visitors make a list, the shop calls them, they collect at the shop.
+2. **Prices in the dashboard are private.** `api/_lib/catalogue.js` `open()` removes them. Keep it that way.
+3. **No secrets in this repository; it is public.** Tokens, the setup code, passwords and the Android signing key stay out.
+4. **Do not invent facts** about the shop: address, phone, licence, reviews, years. Unknown details show as "To be added".
+5. No garland crackers (ladi) in the range, and nothing about how crackers are made.
+6. Sample photos come from Wikimedia Commons. Their credits on the page must stay for as long as the photos are used.
+7. Text typed by strangers (enquiries) is shown with `textContent`, never as HTML.
+
+## Taste and wording the owner asked for
+
+- Name is written **PopperzIn** ("Popperz" white, "In" aqua). Black `#07090a` with light aqua `#b4ece6`. Lora for headings, DM Sans for text.
+- Realistic 3D motion; the opening film stays **under 10 seconds** and must never lag.
+- Dashboard has a **left side menu**, dark, with an outlined active item. On phones it opens from the menu button.
+- The owner works on a phone. Check every change at 390 and 360 px wide, with no sideways scroll. Plain, short English.
+
+## Folders
+
+```
+site/                 what visitors get (Vercel serves this folder)
+  index.html          the whole website: markup, styles and script in one file
+  admin.html/.css/.js the dashboard (no inline script allowed: strict CSP)
+  data/catalogue.json starting products, used until the dashboard saves for the first time
+  media/intro/        9-second film: p = phone, l = wide, -lite = slow phones; first/end pictures
+  sw.js, manifest.webmanifest   web app (installable, opens offline)
+  download/popperzin.apk        signed Android app
+api/                  Vercel functions, Node 22, no npm packages
+  catalogue.js        GET, public product list without prices
+  enquiry.js          POST, a visitor's list
+  image/[id].js       GET, an uploaded photo
+  admin/[action].js   everything behind the dashboard
+  _lib/               db (Cloudflare D1), auth, http helpers, catalogue rules
+android/              Android app source (one WebView activity), build.sh, README
+tools/test/           local server, fake Cloudflare and 60 server checks
+tools/film3d/         C ray marcher that rendered the 3D film
+vercel.json           output folder, /admin address, security headers
+everything else       earlier designs (client.html lists them); not sent to Vercel
+```
+
+There is **no build step** and no framework: edit a file, push, done.
+
+## Settings in Vercel (Settings, Environment Variables)
+
+| Name | What |
+|---|---|
+| `CLOUDFLARE_ACCOUNT_ID` | the account's 32 letters and digits, from the Cloudflare dashboard address |
+| `CLOUDFLARE_API_TOKEN` | secret; a token with the permission Account, D1, Edit |
+| `ADMIN_SETUP_CODE` | secret; 8 or more characters, used once to make the owner's login |
+
+After changing one, press **Redeploy**. The server makes the database and its tables by itself on first use.
+
+## Data
+
+The product list is one JSON document in table `pz_doc`:
+
+```
+{ rev, shop{phone,whatsapp,address,hours}, categories[{id,name}],
+  modifiers[{id,name,help,min,max,options[{id,name,price}]}],
+  items[{id,name,category,desc,image,status,scene,price,variants[{id,name,price,status}],modifiers[id]}],
+  combos[{id,name,desc,image,status,price,lines[{item,variant,qty}]}] }
+```
+
+- `status`: `active`, `soldout` or `hidden`. `price`: whole rupees or null, private. `scene` 0 to 4 links a product to its part of the 3D film.
+- `image`: `sample:<id>`, `api/image/<id>` or empty.
+- Saving sends the `rev` that was loaded; if someone saved in between, the server answers 409.
+- Other tables: `pz_enquiry`, `pz_image` (photos as base64, 600 KB at most), `pz_admin` (one owner), `pz_session`, `pz_hit` (limits on tries).
+
+## API
+
+| Call | Who | What |
+|---|---|---|
+| `GET /api/catalogue` | everyone | products, combos, modifiers, shop details |
+| `POST /api/enquiry` `{name,phone,message,lines[{kind,id,variant,options["modifier:option"],qty}]}` | everyone | saves an enquiry; 8 an hour for one address |
+| `GET /api/image/<id>` | everyone | photo |
+| `/api/admin/session, setup, login, logout, password, catalogue, enquiries, image` | owner | needs the header `X-Admin: 1`, and the sign-in cookie except for session, setup and login |
+
+Sign-in: scrypt password, HttpOnly SameSite=Strict cookie for 7 days, limits on wrong tries.
+
+## Work on it in VS Code
+
+```
+git clone https://github.com/adhil-bit/aps-firwork
+cd aps-firwork
+tools/test/run.sh          # runs the 60 server checks
+tools/test/run.sh serve    # website and dashboard at http://127.0.0.1:8200 (setup code: test-code-123)
+```
+
+Needs Node 22, Python 3 and bash. Nothing to install. Local data is thrown away when it stops.
+
+**Publish:** `git push origin main` (Vercel). For the GitHub Pages copy too: `git push origin main main:gh-pages`.
+
+When a file under `site/media`, `site/fonts` or `site/icons` is replaced, give it a new name or raise `V` in `site/sw.js`, or people keep the old one.
+
+## Android app
+
+It opens the live website and carries the pictures, fonts and film inside, so they start at once. Website changes appear without a new app.
+To make a new version: raise `versionCode` in `android/AndroidManifest.xml`, push to the branch `apk-source`, wait for GitHub Actions, take the unsigned file from the branch `apk-build`, sign it with the shop's key (`popperzin-signing-key.zip`, held by the owner) and save it as `site/download/popperzin.apk`. Details: `android/README.md`.
+
+## Not done yet
+
+- [ ] `CLOUDFLARE_API_TOKEN` and `ADMIN_SETUP_CODE` in Vercel, then Redeploy, then make the owner's login at `/admin`
+- [ ] Try the real database: add a product with a photo, send a test enquiry (so far tested only on the fake Cloudflare)
+- [ ] Phone, WhatsApp, address and opening hours (dashboard, Shop)
+- [ ] The shop's own product photos, names, variants, combos
+- [ ] Try the website and the Android app on real phones
+- [ ] Vercel's free Hobby plan is meant for personal, non-commercial use; check whether the shop needs the Pro plan
+- [ ] Own domain name, if wanted
+
+## Message to start a new chat with
+
+> Read AGENTS.md in https://github.com/adhil-bit/aps-firwork and follow its rules. Then help me with: ...
