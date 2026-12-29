@@ -89,7 +89,7 @@
   }
   function imgSrc(image) {
     if (!image) return null;
-    if (image.indexOf('sample:') === 0) return SAMPLE[image.slice(7)] || null;
+    if (image.indexOf('sample:') === 0) return SAMPLE[image.slice(7)] || 'media/sample/' + image.slice(7).replace(/[^a-z0-9-]/g, '') + '.webp';
     if (/^api\/image\/[A-Za-z0-9_-]+$/.test(image)) return image;
     if (/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(image)) return image;
     return null;

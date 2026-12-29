@@ -1,0 +1,747 @@
+{
+ "rev": 0,
+ "shop": {
+  "phone": "",
+  "whatsapp": "",
+  "address": "",
+  "hours": ""
+ },
+ "categories": [
+  {
+   "id": "rockets",
+   "name": "Rockets"
+  },
+  {
+   "id": "flower-pots",
+   "name": "Flower pots"
+  },
+  {
+   "id": "chakkars",
+   "name": "Chakkars"
+  },
+  {
+   "id": "sparklers",
+   "name": "Sparklers"
+  },
+  {
+   "id": "cakes",
+   "name": "Multi-shot cakes"
+  }
+ ],
+ "modifiers": [
+  {
+   "id": "packing",
+   "name": "Packing",
+   "help": "How would you like it packed?",
+   "min": 0,
+   "max": 1,
+   "options": [
+    {
+     "id": "paper-bag",
+     "name": "Paper bag",
+     "price": 0
+    },
+    {
+     "id": "gift-box",
+     "name": "Gift box",
+     "price": 40
+    },
+    {
+     "id": "gift-basket",
+     "name": "Gift basket",
+     "price": 120
+    }
+   ]
+  },
+  {
+   "id": "colour",
+   "name": "Colour",
+   "help": "",
+   "min": 1,
+   "max": 1,
+   "options": [
+    {
+     "id": "red",
+     "name": "Red",
+     "price": null
+    },
+    {
+     "id": "green",
+     "name": "Green",
+     "price": null
+    },
+    {
+     "id": "gold",
+     "name": "Gold",
+     "price": null
+    },
+    {
+     "id": "mixed",
+     "name": "Mixed",
+     "price": null
+    }
+   ]
+  },
+  {
+   "id": "extras",
+   "name": "Extras",
+   "help": "Handy things to have with you.",
+   "min": 0,
+   "max": 3,
+   "options": [
+    {
+     "id": "incense-sticks-for-lighting",
+     "name": "Incense sticks for lighting",
+     "price": 10
+    },
+    {
+     "id": "safety-glasses",
+     "name": "Safety glasses",
+     "price": 60
+    },
+    {
+     "id": "water-spray-bottle",
+     "name": "Water spray bottle",
+     "price": 45
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "rockets",
+   "name": "Rockets",
+   "category": "rockets",
+   "desc": "A paper tube on a long stick that climbs fast and breaks open high in the air.",
+   "image": "sample:rockets",
+   "status": "active",
+   "scene": 0,
+   "price": null,
+   "variants": [
+    {
+     "id": "small-box-of-10",
+     "name": "Small (box of 10)",
+     "price": 120,
+     "status": "active"
+    },
+    {
+     "id": "medium-box-of-10",
+     "name": "Medium (box of 10)",
+     "price": 220,
+     "status": "active"
+    },
+    {
+     "id": "large-box-of-5",
+     "name": "Large (box of 5)",
+     "price": 260,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "packing",
+    "extras"
+   ]
+  },
+  {
+   "id": "striped-rockets",
+   "name": "Striped rockets",
+   "category": "rockets",
+   "desc": "Bright striped tubes with a pointed cap. They climb fast and open in one colour.",
+   "image": "sample:striped-rockets",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "box-of-5",
+     "name": "Box of 5",
+     "price": 150,
+     "status": "active"
+    },
+    {
+     "id": "box-of-10",
+     "name": "Box of 10",
+     "price": 280,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "colour",
+    "packing"
+   ]
+  },
+  {
+   "id": "red-burst-rockets",
+   "name": "Red burst rockets",
+   "category": "rockets",
+   "desc": "Opens high up into a round red ball with a pale blue centre.",
+   "image": "sample:red-burst-rockets",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "box-of-2",
+     "name": "Box of 2",
+     "price": 180,
+     "status": "active"
+    },
+    {
+     "id": "box-of-5",
+     "name": "Box of 5",
+     "price": 420,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "packing",
+    "extras"
+   ]
+  },
+  {
+   "id": "golden-willow-rockets",
+   "name": "Golden willow rockets",
+   "category": "rockets",
+   "desc": "Long gold trails that hang in the sky and fall slowly, like a willow tree.",
+   "image": "sample:golden-willow-rockets",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "box-of-2",
+     "name": "Box of 2",
+     "price": 240,
+     "status": "active"
+    },
+    {
+     "id": "box-of-5",
+     "name": "Box of 5",
+     "price": 560,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "packing",
+    "extras"
+   ]
+  },
+  {
+   "id": "violet-palm-rockets",
+   "name": "Violet palm rockets",
+   "category": "rockets",
+   "desc": "Thick violet branches that spread out like a palm.",
+   "image": "sample:violet-palm-rockets",
+   "status": "soldout",
+   "scene": null,
+   "price": 320,
+   "variants": [],
+   "modifiers": [
+    "packing"
+   ]
+  },
+  {
+   "id": "flower-pots",
+   "name": "Flower pots",
+   "category": "flower-pots",
+   "desc": "A paper cone that stands on the ground and throws up a fountain of gold sparks.",
+   "image": "sample:flower-pots",
+   "status": "active",
+   "scene": 1,
+   "price": null,
+   "variants": [
+    {
+     "id": "small-box-of-10",
+     "name": "Small (box of 10)",
+     "price": 110,
+     "status": "active"
+    },
+    {
+     "id": "big-box-of-10",
+     "name": "Big (box of 10)",
+     "price": 190,
+     "status": "active"
+    },
+    {
+     "id": "special-box-of-5",
+     "name": "Special (box of 5)",
+     "price": 240,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "packing",
+    "extras"
+   ]
+  },
+  {
+   "id": "colour-cone-flower-pots",
+   "name": "Colour cone flower pots",
+   "category": "flower-pots",
+   "desc": "Patterned paper cones with a fountain in the colour you choose.",
+   "image": "sample:colour-cone-flower-pots",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "box-of-5",
+     "name": "Box of 5",
+     "price": 160,
+     "status": "active"
+    },
+    {
+     "id": "box-of-10",
+     "name": "Box of 10",
+     "price": 300,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "colour",
+    "packing"
+   ]
+  },
+  {
+   "id": "tall-gold-flower-pots",
+   "name": "Tall gold flower pots",
+   "category": "flower-pots",
+   "desc": "A higher fountain of gold sparks that spreads out at the top.",
+   "image": "sample:tall-gold-flower-pots",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "single-piece",
+     "name": "Single piece",
+     "price": 90,
+     "status": "active"
+    },
+    {
+     "id": "box-of-3",
+     "name": "Box of 3",
+     "price": 250,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "packing",
+    "extras"
+   ]
+  },
+  {
+   "id": "ground-chakkars",
+   "name": "Ground chakkars",
+   "category": "chakkars",
+   "desc": "A flat wound coil that spins on the ground inside its own ring of sparks.",
+   "image": "sample:ground-chakkars",
+   "status": "active",
+   "scene": 2,
+   "price": null,
+   "variants": [
+    {
+     "id": "small-box-of-10",
+     "name": "Small (box of 10)",
+     "price": 80,
+     "status": "active"
+    },
+    {
+     "id": "big-box-of-10",
+     "name": "Big (box of 10)",
+     "price": 150,
+     "status": "active"
+    },
+    {
+     "id": "deluxe-box-of-5",
+     "name": "Deluxe (box of 5)",
+     "price": 180,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "packing",
+    "extras"
+   ]
+  },
+  {
+   "id": "striped-chakkars",
+   "name": "Striped chakkars",
+   "category": "chakkars",
+   "desc": "Flat paper wheels with a coloured stripe. They spin close to the ground.",
+   "image": "sample:striped-chakkars",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "box-of-10",
+     "name": "Box of 10",
+     "price": 130,
+     "status": "active"
+    },
+    {
+     "id": "box-of-25",
+     "name": "Box of 25",
+     "price": 300,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "packing"
+   ]
+  },
+  {
+   "id": "big-wheel-chakkar",
+   "name": "Big wheel chakkar",
+   "category": "chakkars",
+   "desc": "A larger wheel with a wide ring of gold sparks.",
+   "image": "sample:big-wheel-chakkar",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "single-piece",
+     "name": "Single piece",
+     "price": 70,
+     "status": "active"
+    },
+    {
+     "id": "box-of-5",
+     "name": "Box of 5",
+     "price": 320,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "packing",
+    "extras"
+   ]
+  },
+  {
+   "id": "sparklers",
+   "name": "Sparklers",
+   "category": "sparklers",
+   "desc": "A coated wire, held at arm's length, that burns down slowly in fine white sparks.",
+   "image": "sample:sparklers",
+   "status": "active",
+   "scene": 3,
+   "price": null,
+   "variants": [
+    {
+     "id": "10-cm-box-of-10",
+     "name": "10 cm (box of 10)",
+     "price": 30,
+     "status": "active"
+    },
+    {
+     "id": "15-cm-box-of-10",
+     "name": "15 cm (box of 10)",
+     "price": 50,
+     "status": "active"
+    },
+    {
+     "id": "30-cm-box-of-5",
+     "name": "30 cm (box of 5)",
+     "price": 90,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "packing"
+   ]
+  },
+  {
+   "id": "silver-sparklers",
+   "name": "Silver sparklers",
+   "category": "sparklers",
+   "desc": "Coated wires in a printed box, with bright silver sparks.",
+   "image": "sample:silver-sparklers",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "15-cm-box-of-10",
+     "name": "15 cm (box of 10)",
+     "price": 60,
+     "status": "active"
+    },
+    {
+     "id": "30-cm-box-of-10",
+     "name": "30 cm (box of 10)",
+     "price": 160,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "packing"
+   ]
+  },
+  {
+   "id": "long-sparklers",
+   "name": "Long sparklers",
+   "category": "sparklers",
+   "desc": "Extra long wires that burn for longer and throw sparks wide.",
+   "image": "sample:long-sparklers",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "50-cm-box-of-5",
+     "name": "50 cm (box of 5)",
+     "price": 150,
+     "status": "active"
+    },
+    {
+     "id": "75-cm-box-of-5",
+     "name": "75 cm (box of 5)",
+     "price": 240,
+     "status": "soldout"
+    }
+   ],
+   "modifiers": [
+    "packing",
+    "extras"
+   ]
+  },
+  {
+   "id": "multi-shot-cakes",
+   "name": "Multi-shot cakes",
+   "category": "cakes",
+   "desc": "A block of tubes on one fuse that sends its shots into the sky one after another.",
+   "image": "sample:multi-shot-cakes",
+   "status": "active",
+   "scene": 4,
+   "price": null,
+   "variants": [
+    {
+     "id": "12-shots",
+     "name": "12 shots",
+     "price": 350,
+     "status": "active"
+    },
+    {
+     "id": "25-shots",
+     "name": "25 shots",
+     "price": 650,
+     "status": "active"
+    },
+    {
+     "id": "50-shots",
+     "name": "50 shots",
+     "price": 1200,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "extras"
+   ]
+  },
+  {
+   "id": "gold-crown-cake",
+   "name": "Gold crown cake",
+   "category": "cakes",
+   "desc": "Every shot opens into a wide gold crown that glitters as it falls.",
+   "image": "sample:gold-crown-cake",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "25-shots",
+     "name": "25 shots",
+     "price": 750,
+     "status": "active"
+    },
+    {
+     "id": "50-shots",
+     "name": "50 shots",
+     "price": 1400,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "extras"
+   ]
+  },
+  {
+   "id": "festival-sky-cake",
+   "name": "Festival sky cake",
+   "category": "cakes",
+   "desc": "Red, gold, green and violet bursts, one after another, from a single box.",
+   "image": "sample:festival-sky-cake",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "50-shots",
+     "name": "50 shots",
+     "price": 1500,
+     "status": "active"
+    },
+    {
+     "id": "100-shots",
+     "name": "100 shots",
+     "price": 2800,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "extras"
+   ]
+  },
+  {
+   "id": "green-and-gold-cake",
+   "name": "Green and gold cake",
+   "category": "cakes",
+   "desc": "Green balls and gold palms that open side by side.",
+   "image": "sample:green-and-gold-cake",
+   "status": "active",
+   "scene": null,
+   "price": null,
+   "variants": [
+    {
+     "id": "30-shots",
+     "name": "30 shots",
+     "price": 900,
+     "status": "active"
+    },
+    {
+     "id": "60-shots",
+     "name": "60 shots",
+     "price": 1700,
+     "status": "active"
+    }
+   ],
+   "modifiers": [
+    "extras"
+   ]
+  }
+ ],
+ "combos": [
+  {
+   "id": "family-evening-box",
+   "name": "Family evening box",
+   "desc": "A bit of everything for one evening at home.",
+   "image": "sample:family-evening-box",
+   "status": "active",
+   "price": 900,
+   "lines": [
+    {
+     "item": "rockets",
+     "variant": "small-box-of-10",
+     "qty": 1
+    },
+    {
+     "item": "flower-pots",
+     "variant": "big-box-of-10",
+     "qty": 1
+    },
+    {
+     "item": "ground-chakkars",
+     "variant": "big-box-of-10",
+     "qty": 1
+    },
+    {
+     "item": "sparklers",
+     "variant": "30-cm-box-of-5",
+     "qty": 2
+    },
+    {
+     "item": "multi-shot-cakes",
+     "variant": "12-shots",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "ground-show-set",
+   "name": "Ground show set",
+   "desc": "Flower pots, chakkars and sparklers. Nothing that flies.",
+   "image": "sample:ground-show-set",
+   "status": "active",
+   "price": 620,
+   "lines": [
+    {
+     "item": "tall-gold-flower-pots",
+     "variant": "box-of-3",
+     "qty": 1
+    },
+    {
+     "item": "striped-chakkars",
+     "variant": "box-of-10",
+     "qty": 1
+    },
+    {
+     "item": "big-wheel-chakkar",
+     "variant": "single-piece",
+     "qty": 2
+    },
+    {
+     "item": "silver-sparklers",
+     "variant": "15-cm-box-of-10",
+     "qty": 2
+    }
+   ]
+  },
+  {
+   "id": "sky-show-set",
+   "name": "Sky show set",
+   "desc": "Rockets and cakes for a longer show in an open place.",
+   "image": "sample:sky-show-set",
+   "status": "active",
+   "price": 2900,
+   "lines": [
+    {
+     "item": "golden-willow-rockets",
+     "variant": "box-of-5",
+     "qty": 1
+    },
+    {
+     "item": "red-burst-rockets",
+     "variant": "box-of-5",
+     "qty": 1
+    },
+    {
+     "item": "gold-crown-cake",
+     "variant": "25-shots",
+     "qty": 1
+    },
+    {
+     "item": "festival-sky-cake",
+     "variant": "50-shots",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "small-starter-set",
+   "name": "Small starter set",
+   "desc": "A light set for a first evening.",
+   "image": "sample:small-starter-set",
+   "status": "active",
+   "price": 300,
+   "lines": [
+    {
+     "item": "rockets",
+     "variant": "small-box-of-10",
+     "qty": 1
+    },
+    {
+     "item": "flower-pots",
+     "variant": "small-box-of-10",
+     "qty": 1
+    },
+    {
+     "item": "sparklers",
+     "variant": "15-cm-box-of-10",
+     "qty": 2
+    }
+   ]
+  }
+ ]
+}

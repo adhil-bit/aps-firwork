@@ -199,7 +199,7 @@ if(window.HERO.auto){h.classList.add('playing');var p=document.getElementById('p
 <section id="products" aria-labelledby="h-products">
   <div class="wrap sec" style="border-top:0">
     <h2 id="h-products">The crackers</h2>
-    <p class="lede">Add what interests you and we will go through sizes and packs with you at the shop. <span id="sample">The photos are samples for now.</span></p>
+    <p class="lede">Add what interests you and we will go through sizes and packs with you at the shop. <span id="sample">The products and photos are samples for now.</span></p>
     <div class="chips" id="chips" role="group" aria-label="Show" hidden></div>
     <ul class="goods" id="goods">
       <li>
@@ -369,12 +369,12 @@ function changed(){store(LOCAL,picked);status.textContent='';wa.hidden=true;rend
 
 function photo(x,alt){var im;
   if(/^sample:/.test(x.image)&&keepLi[x.image.slice(7)]){im=keepLi[x.image.slice(7)].cloneNode();return im;}
-  if(!x.image)return null;im=el('img');im.loading='lazy';im.width=960;im.height=720;im.alt=alt||x.name;im.src=x.image.indexOf('sample:')===0?SAMPLE[x.image.slice(7)]||'':x.image;return im;}
+  if(!x.image)return null;im=el('img');im.loading='lazy';im.width=960;im.height=720;im.alt=alt||x.name;im.src=x.image.indexOf('sample:')===0?SAMPLE[x.image.slice(7)]||'media/sample/'+x.image.slice(7)+'.webp':x.image;return im;}
 function card(x,kind){
   var li=el('li'),im=photo(x),t=el('div','txt'),a=el('div','acts'),b;if(im)li.appendChild(im);else li.appendChild(el('span'));
   t.appendChild(el('h3','',x.name));if(x.desc)t.appendChild(el('p','',x.desc));
-  if(kind==='combo')t.appendChild(el('p','in',x.lines.map(lineText).join(', ')));
-  else if(x.variants.length)t.appendChild(el('p','in',x.variants.map(function(v){return v.name;}).join(', ')));
+  if(kind==='combo')t.appendChild(el('p','in',x.lines.map(lineText).join(' \u00b7 ')));
+  else if(x.variants.length)t.appendChild(el('p','in',x.variants.map(function(v){return v.name;}).join(' \u00b7 ')));
   if(x.status==='soldout')a.appendChild(el('span','out','Out of stock now'));
   else{b=el('button','btn');b.type='button';b.setAttribute('data-'+(kind==='combo'?'combo':'add'),x.id);a.appendChild(b);}
   if(kind!=='combo'&&x.scene!==null&&x.scene!==undefined){b=el('button','see','See it in 3D');b.type='button';b.setAttribute('data-scene',x.scene);a.appendChild(b);}

@@ -51,6 +51,7 @@ api/                  Vercel functions, Node 22, no npm packages
 android/              Android app source (one WebView activity), build.sh, README
 tools/test/           local server, fake Cloudflare and 60 server checks
 tools/film3d/         C ray marcher that rendered the 3D film
+tools/sample-catalogue.json   the sample products, variants, modifiers and combos put into the live dashboard on 29 December 2026
 vercel.json           output folder, /admin address, security headers
 everything else       earlier designs (client.html lists them); not sent to Vercel
 ```
@@ -117,10 +118,10 @@ To make a new version: raise `versionCode` in `android/AndroidManifest.xml`, pus
 ## Not done yet
 
 - [x] The three settings are in Vercel (29 December 2026)
-- [ ] Make the owner's login at `/admin`
+- [x] Make the owner's login at `/admin`
 - [ ] Try the real database: add a product with a photo, send a test enquiry (so far tested only on the fake Cloudflare)
 - [ ] Phone, WhatsApp, address and opening hours (dashboard, Shop)
-- [ ] The shop's own product photos, names, variants, combos
+- [ ] Replace the sample products, prices, variants, modifiers and combos with the shop's own (the site says they are samples while sample photos are in use)
 - [ ] Try the website and the Android app on real phones
 - [ ] Vercel's free Hobby plan is meant for personal, non-commercial use; check whether the shop needs the Pro plan
 - [ ] Own domain name, if wanted
