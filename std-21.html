@@ -34,7 +34,7 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* wordmark tile */
 .word{display:flex;flex-direction:column;justify-content:space-between}
-.word h1{font:400 clamp(52px,7.4vw,112px)/.86 "Archivo Black",sans-serif;letter-spacing:-.035em}
+.word h1{font:400 clamp(52px,6.1vw,104px)/.86 "Archivo Black",sans-serif;letter-spacing:-.035em}
 .word p{font-size:17px;max-width:26em}
 
 /* photo tiles */
@@ -105,6 +105,15 @@ textarea{resize:vertical;min-height:70px}
 .credits a{color:#fff}
 .credits p+p{margin-top:6px}
 
+@media (min-width:821px){
+  .prod.open{grid-column:auto;grid-row:auto;display:block;z-index:7;overflow:visible}
+  .prod.open.s22{grid-column:span 2;grid-row:span 2}
+  .prod.open.s12{grid-row:span 2}
+  .prod.open.s21{grid-column:span 2}
+  .prod.open .shot{position:absolute;inset:0;min-height:0}
+  .prod.open::after{content:"";position:absolute;inset:0;border:7px solid var(--w);pointer-events:none}
+  .prod.open .detail{position:fixed;left:0;top:0;bottom:0;width:calc(var(--u)*2 + var(--g));z-index:6;overflow:auto;border-right:var(--g) solid #000;padding:26px 24px 24px}
+}
 @media (max-width:820px){
   :root{--cols:2;--g:4px}
   .pad{padding:18px 16px}
