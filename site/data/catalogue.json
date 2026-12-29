@@ -1,0 +1,18 @@
+{
+  "rev": 0,
+  "shop": {"phone": "", "whatsapp": "", "address": "", "hours": ""},
+  "categories": [
+    {"id": "aerial", "name": "Sky"},
+    {"id": "ground", "name": "Ground"},
+    {"id": "handheld", "name": "Handheld"}
+  ],
+  "modifiers": [],
+  "items": [
+    {"id": "rockets", "name": "Rockets", "category": "aerial", "desc": "A paper tube on a long stick that climbs fast and breaks open high in the air.", "image": "sample:rockets", "status": "active", "scene": 0, "price": null, "variants": [], "modifiers": []},
+    {"id": "flower-pots", "name": "Flower pots", "category": "ground", "desc": "A paper cone that stands on the ground and throws up a fountain of gold sparks.", "image": "sample:flower-pots", "status": "active", "scene": 1, "price": null, "variants": [], "modifiers": []},
+    {"id": "ground-chakkars", "name": "Ground chakkars", "category": "ground", "desc": "A flat wound coil that spins on the ground inside its own ring of sparks.", "image": "sample:ground-chakkars", "status": "active", "scene": 2, "price": null, "variants": [], "modifiers": []},
+    {"id": "sparklers", "name": "Sparklers", "category": "handheld", "desc": "A coated wire, held at arm's length, that burns down slowly in fine white sparks.", "image": "sample:sparklers", "status": "active", "scene": 3, "price": null, "variants": [], "modifiers": []},
+    {"id": "multi-shot-cakes", "name": "Multi-shot cakes", "category": "aerial", "desc": "A block of tubes on one fuse that sends its shots into the sky one after another.", "image": "sample:multi-shot-cakes", "status": "active", "scene": 4, "price": null, "variants": [], "modifiers": []}
+  ],
+  "combos": []
+}

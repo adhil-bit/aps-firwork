@@ -1,0 +1,8 @@
+{
+  "name": "popperzin",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PopperzIn: static website, enquiry API and admin dashboard. No build step.",
+  "engines": {"node": "22.x"},
+  "dependencies": {"@neondatabase/serverless": "^1.1.0"}
+}

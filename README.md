@@ -1,10 +1,35 @@
-# Popperz
+# PopperzIn
 
-**Page to show a client:** `client.html` lists the unique designs (21 to 25), the standard designs (11 to 20) and the creative designs (1 to 10), numbered.
+| Folder | What it is |
+|---|---|
+| `site/` | **The website that goes live**: the 9-second opening film, products, combos, enquiry list, web app and the Android download |
+| `site/admin.html` | The dashboard, at `/admin` on Vercel: enquiries, products with variants, combos, modifiers, shop details |
+| `api/` | The small server behind both, for Vercel: catalogue, enquiries, photos, sign-in |
+| `android/` | The Android app |
+| everything else | Earlier designs, listed on `client.html` |
+
+**Enquiry only.** Online sale of firecrackers is not allowed in India, so the website has no cart, payment or public prices.
+Prices typed in the dashboard are for the shop only; the server never sends them to visitors.
+
+## Put it on Vercel
+
+1. On vercel.com choose **Add New, Project**, pick this repository and press **Deploy**. No settings need changing (`vercel.json` has them).
+2. In the project open **Storage**, add **Neon** (Postgres) and connect it to the project. This sets `DATABASE_URL`. Tables are made on first use.
+3. In **Settings, Environment Variables** add `ADMIN_SETUP_CODE`: any secret words, 8 characters or more.
+4. In **Deployments** choose **Redeploy**. Then open `/admin`, type your email, a new password (12 characters or more) and the setup code. This works once; after that the code opens nothing.
+
+After that, every push to `main` updates the site.
+
+Without a server (for example on GitHub Pages) the website shows the products in `site/data/catalogue.json`, enquiries are not sent,
+and the dashboard opens as a demo that keeps changes in that browser only.
+
+## The earlier designs
+
+**Page to show a client:** `client.html` lists all 26 designs, numbered.
 
 The website for Popperz. It is a plain static site: no build step, no libraries, nothing to install.
 
-- **`index.html`: the landing page.** A film of fireworks over a terrace, a fuse that burns as you scroll and
+- **`landing-1.html`: the first landing page.** A film of fireworks over a terrace, a fuse that burns as you scroll and
   sets off each kind of firework, and an enquiry list that the visitor sends to the shop on WhatsApp.
 - **`themes.html`: the ten earlier designs**, kept for comparison (see further down).
 
@@ -87,7 +112,7 @@ The desktop pictures are 1280 × 800. The phone pictures show a 390 × 844 scree
 4. Wait a minute or two. The page shows the site address, which will look like
    `https://<your-user-name>.github.io/aps-firwork/`.
 
-To look at it on your own computer instead, just open `index.html` (or `themes.html`) in a browser.
+To look at it on your own computer instead, just open `landing-1.html` (or `themes.html`) in a browser.
 
 ## Change the text and contact details (both pages)
 
@@ -123,7 +148,7 @@ The other nine can stay, or be deleted along with their section in `css/style.cs
 
 | File | What it is |
 |---|---|
-| `index.html` | The landing page |
+| `landing-1.html` | The first landing page |
 | `css/landing.css`, `js/landing.js`, `js/landing-content.js`, `media/` | Styles, logic, wording and films for the landing page |
 | `themes.html` | The ten earlier designs |
 | `css/style.css` | Ten designs: base layout, then one section of styles per design |

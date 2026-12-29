@@ -1,0 +1,10 @@
+# Only the website (site/), its server (api/) and package.json are needed on Vercel.
+/android
+/css
+/js
+/media
+/previews
+/fonts
+/*.html
+/*.md
+.github
