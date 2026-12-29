@@ -1123,13 +1123,19 @@
   function route() { var r = location.hash.replace('#', ''); return PAGES.some(function (p) { return p.id === r; }) ? r : 'home'; }
   function drawNav() {
     var r = route();
-    [['tabs', false], ['bottom', true]].forEach(function (x) {
-      var nav = $(x[0]); nav.textContent = '';
-      PAGES.forEach(function (p) {
-        var badge = p.id === 'enquiries' && S.newCount ? h('span', { class: 'badge' }, String(S.newCount > 99 ? '99+' : S.newCount), h('span', { class: 'vh' }, ' new')) : null;
-        nav.appendChild(h('a', { href: '#' + p.id, 'aria-current': p.id === r ? 'page' : null }, x[1] ? icon(p.icon) : null, h('span', null, p.label), badge));
-      });
+    var nav = $('tabs'), n = S.newCount ? String(S.newCount > 99 ? '99+' : S.newCount) : ''; nav.textContent = '';
+    PAGES.forEach(function (p) {
+      var badge = p.id === 'enquiries' && n ? h('span', { class: 'badge' }, n, h('span', { class: 'vh' }, ' new')) : null;
+      nav.appendChild(h('a', { href: '#' + p.id, 'aria-current': p.id === r ? 'page' : null }, icon(p.icon), h('span', null, p.label), badge));
     });
+    var mb = $('menu-badge'); mb.textContent = n; mb.hidden = !n;
+  }
+  /* the menu slides in on a phone and is always there on a wide screen */
+  function menu(open, back) {
+    var side = $('side'), was = side.classList.contains('open'); if (open === was) return;
+    side.classList.toggle('open', open); $('shade').hidden = !open; $('menu-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('main').inert = open; document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) $('menu-close').focus(); else if (back) $('menu-btn').focus();
   }
   var shown = null;
   function refresh(reload) {
@@ -1171,8 +1177,8 @@
   function theme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
   function setTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem('popperzin-admin-theme', t); } catch (e) { /* fine */ }
-    var b = $('theme-btn'); b.textContent = t === 'dark' ? 'Light' : 'Dark'; b.setAttribute('aria-label', t === 'dark' ? 'Use light colours' : 'Use dark colours');
+    try { localStorage.setItem('popperzin-desk-look', t); } catch (e) { /* fine */ }
+    var b = $('theme-btn'); b.textContent = t === 'dark' ? 'Light colours' : 'Dark colours'; b.setAttribute('aria-label', t === 'dark' ? 'Use light colours' : 'Use dark colours');
     b.removeAttribute('aria-pressed');
   }
 
@@ -1282,9 +1288,21 @@
 
   /* ---------- start ---------- */
   (function () {
-    var t = 'light'; try { t = localStorage.getItem('popperzin-admin-theme') || 'light'; } catch (e) { /* fine */ }
+    var t = 'dark'; try { t = localStorage.getItem('popperzin-desk-look') || 'dark'; } catch (e) { /* fine */ }
     setTheme(t === 'dark' ? 'dark' : 'light');
     $('theme-btn').addEventListener('click', function () { setTheme(theme() === 'dark' ? 'light' : 'dark'); if (route() === 'shop' && S.doc) refresh(); });
+    $('menu-btn').addEventListener('click', function () { menu(true); });
+    $('menu-close').addEventListener('click', function () { menu(false, true); });
+    $('shade').addEventListener('click', function () { menu(false, true); });
+    $('side').addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (!$('side').classList.contains('open')) return;
+      if (e.key === 'Escape') { menu(false, true); return; }
+      if (e.key !== 'Tab') return;
+      var f = [].slice.call($('side').querySelectorAll('a,button')), i = f.indexOf(document.activeElement);
+      if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    });
+    if (window.matchMedia) { var wide = matchMedia('(min-width:900px)'); if (wide.addEventListener) wide.addEventListener('change', function () { menu(false); }); }
     $('demo-reset').addEventListener('click', function () {
       ask({ title: 'Start the demo again?', body: 'Everything you changed in the demo will be put back to the examples.', actions: [{ label: 'Start again', kind: 'pri', value: 1 }, { label: 'Keep my changes', value: null }] }).then(function (v) {
         if (!v) return;

@@ -1,39 +1,69 @@
 'use strict';
-/* Neon Postgres. The connection string comes from Vercel (Storage > Neon sets it by itself).
-   The tables are made on first use, so there is nothing to run by hand. */
-const URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || '';
-const configured = Boolean(URL);
+/* Cloudflare D1, reached over Cloudflare's API with a token that may only touch D1.
+   The database and its tables are made on first use, so there is nothing to run by hand. */
+const ACCOUNT = String(process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
+const TOKEN = String(process.env.CLOUDFLARE_API_TOKEN || '').trim();
+const NAME = String(process.env.CLOUDFLARE_D1_NAME || 'popperzin').trim();
+const BASE = String(process.env.CLOUDFLARE_API_BASE || 'https://api.cloudflare.com/client/v4');
+const configured = /^[0-9a-f]{32}$/i.test(ACCOUNT) && TOKEN.length > 20;
 const TABLES = [
-  `CREATE TABLE IF NOT EXISTS pz_doc (key text PRIMARY KEY, rev integer NOT NULL, body jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())`,
-  `CREATE TABLE IF NOT EXISTS pz_admin (email text PRIMARY KEY, salt text NOT NULL, hash text NOT NULL, created_at timestamptz NOT NULL DEFAULT now())`,
-  `CREATE UNIQUE INDEX IF NOT EXISTS pz_admin_single ON pz_admin ((true))`,
-  `CREATE TABLE IF NOT EXISTS pz_session (token text PRIMARY KEY, email text NOT NULL, expires_at timestamptz NOT NULL)`,
-  `CREATE TABLE IF NOT EXISTS pz_hit (bucket text NOT NULL, at timestamptz NOT NULL DEFAULT now())`,
+  `CREATE TABLE IF NOT EXISTS pz_doc (key TEXT PRIMARY KEY, rev INTEGER NOT NULL, body TEXT NOT NULL, updated_at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS pz_admin (email TEXT PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL, created_at INTEGER NOT NULL, only_one INTEGER NOT NULL DEFAULT 1 UNIQUE CHECK (only_one = 1))`,
+  `CREATE TABLE IF NOT EXISTS pz_session (token TEXT PRIMARY KEY, email TEXT NOT NULL, expires_at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS pz_hit (bucket TEXT NOT NULL, at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS pz_hit_i ON pz_hit (bucket, at)`,
-  `CREATE TABLE IF NOT EXISTS pz_image (id text PRIMARY KEY, type text NOT NULL, bytes bytea NOT NULL, created_at timestamptz NOT NULL DEFAULT now())`,
-  `CREATE TABLE IF NOT EXISTS pz_enquiry (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), status text NOT NULL DEFAULT 'new', note text NOT NULL DEFAULT '', name text NOT NULL, phone text NOT NULL, message text NOT NULL DEFAULT '', lines jsonb NOT NULL)`,
-  `CREATE INDEX IF NOT EXISTS pz_enquiry_i ON pz_enquiry (status, id DESC)`
+  `CREATE INDEX IF NOT EXISTS pz_hit_at ON pz_hit (at)`,
+  `CREATE TABLE IF NOT EXISTS pz_image (id TEXT PRIMARY KEY, type TEXT NOT NULL, data TEXT NOT NULL, created_at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS pz_enquiry (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'new', note TEXT NOT NULL DEFAULT '', name TEXT NOT NULL, phone TEXT NOT NULL, message TEXT NOT NULL DEFAULT '', lines TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS pz_enquiry_i ON pz_enquiry (status, id)`
 ];
-let client = null, ready = null;
-function sql() {
-  if (!client) client = require('@neondatabase/serverless').neon(URL, { fullResults: true });
-  return client;
+const fail = (status, message) => { const e = new Error(message); e.status = status; return e; };
+let ready = null;
+
+async function call(method, path, body, again) {
+  let r, j;
+  try {
+    r = await fetch(`${BASE}/accounts/${ACCOUNT}/d1/database${path}`, {
+      method, headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(15000)
+    });
+    j = await r.json();
+  } catch (e) {
+    if (again) return call(method, path, body, false);
+    throw fail(503, 'The database did not answer. Please try again in a minute.');
+  }
+  if (r.ok && j && j.success) return j.result;
+  if (again && r.status >= 500) return call(method, path, body, false);
+  const why = ((j && j.errors) || []).map((x) => `${x.code} ${x.message}`).join('; ');
+  console.error('cloudflare', r.status, why);
+  if (r.status === 401 || r.status === 403 || /\b(10000|10001|6003)\b/.test(why)) throw fail(503, 'Cloudflare did not accept the token. In Vercel, check CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN. The token needs the permission D1, Edit.');
+  if (r.status === 429) throw fail(503, 'The database is busy. Please try again in a few minutes.');
+  const e = new Error('cloudflare ' + r.status + ' ' + why); e.sql = true; throw e;
 }
-async function raw(text, params) { return sql().query(text, params || []); }
-async function ensure() {
-  if (!ready) ready = (async () => {
-    try { await raw('SELECT 1 FROM pz_enquiry LIMIT 1'); return; } catch (e) { /* first run: make the tables */ }
-    for (const t of TABLES) await raw(t);
-  })().catch((e) => { ready = null; throw e; });
-  return ready;
+async function find() {
+  const list = await call('GET', '?name=' + encodeURIComponent(NAME), null, true);
+  const hit = (list || []).find((x) => x.name === NAME);
+  return hit ? hit.uuid : '';
 }
-/** Rows of a query. Values always travel as $1, $2 ... never inside the text. */
-async function q(text, params) {
-  if (!configured) { const e = new Error('The database is not connected yet.'); e.status = 503; throw e; }
-  await ensure();
-  const r = await raw(text, params);
-  const rows = r.rows || [];
-  rows.count = Number(r.rowCount || 0);
-  return rows;
+/* Values go as text and are never part of the SQL. Only reading is repeated after a failure. */
+async function run(id, sql, params) {
+  const out = await call('POST', `/${id}/query`, { sql, params: (params || []).map((v) => String(v == null ? '' : v)) }, /^\s*SELECT\b/i.test(sql));
+  return (Array.isArray(out) ? out[0] : out) || {};
+}
+async function open() {
+  let id = String(process.env.CLOUDFLARE_D1_ID || '').trim() || await find();
+  if (!id) {
+    try { id = (await call('POST', '', { name: NAME })).uuid; }
+    catch (e) { id = e.sql ? await find() : ''; if (!id) throw e; } /* another request was first */
+  }
+  try { await run(id, 'SELECT 1 FROM pz_enquiry LIMIT 1'); }
+  catch (e) { if (!e.sql) throw e; for (const t of TABLES) await run(id, t); }
+  return id;
+}
+/** Rows of a query, with ?1, ?2 ... for the values. */
+async function q(sql, params) {
+  if (!configured) throw fail(503, 'The database is not connected yet.');
+  if (!ready) ready = open().catch((e) => { ready = null; throw e; });
+  return (await run(await ready, sql, params)).results || [];
 }
 module.exports = { q, configured };

@@ -6,7 +6,7 @@ const KEY = 'catalogue';
 
 async function load() {
   if (!configured) return SEED;
-  const r = await q('SELECT rev, body FROM pz_doc WHERE key = $1', [KEY]);
+  const r = await q('SELECT rev, body FROM pz_doc WHERE key = ?1', [KEY]);
   if (!r.length) return SEED;
   const doc = typeof r[0].body === 'string' ? JSON.parse(r[0].body) : r[0].body;
   doc.rev = Number(r[0].rev); return doc;
@@ -16,8 +16,8 @@ async function save(doc) {
   const clean = tidy(doc), text = JSON.stringify(clean);
   if (text.length > 900000) throw new Say(400, 'The product list is too large to save.');
   const r = rev === 0
-    ? await q('INSERT INTO pz_doc (key, rev, body) VALUES ($1, 1, $2::jsonb) ON CONFLICT DO NOTHING RETURNING rev', [KEY, text])
-    : await q('UPDATE pz_doc SET rev = rev + 1, body = $2::jsonb, updated_at = now() WHERE key = $1 AND rev = $3 RETURNING rev', [KEY, text, rev]);
+    ? await q('INSERT INTO pz_doc (key, rev, body, updated_at) VALUES (?1, 1, ?2, CAST(?3 AS INTEGER)) ON CONFLICT DO NOTHING RETURNING rev', [KEY, text, Date.now()])
+    : await q('UPDATE pz_doc SET rev = rev + 1, body = ?2, updated_at = CAST(?4 AS INTEGER) WHERE key = ?1 AND rev = CAST(?3 AS INTEGER) RETURNING rev', [KEY, text, rev, Date.now()]);
   if (!r.length) throw new Say(409, 'Someone changed this on another device. Load the newest version, then make your change again.');
   return { rev: Number(r[0].rev) };
 }

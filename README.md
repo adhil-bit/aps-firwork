@@ -11,12 +11,25 @@
 **Enquiry only.** Online sale of firecrackers is not allowed in India, so the website has no cart, payment or public prices.
 Prices typed in the dashboard are for the shop only; the server never sends them to visitors.
 
-## Put it on Vercel
+## Put it on Vercel, with Cloudflare as the database
 
-1. On vercel.com choose **Add New, Project**, pick this repository and press **Deploy**. No settings need changing (`vercel.json` has them).
-2. In the project open **Storage**, add **Neon** (Postgres) and connect it to the project. This sets `DATABASE_URL`. Tables are made on first use.
-3. In **Settings, Environment Variables** add `ADMIN_SETUP_CODE`: any secret words, 8 characters or more.
-4. In **Deployments** choose **Redeploy**. Then open `/admin`, type your email, a new password (12 characters or more) and the setup code. This works once; after that the code opens nothing.
+Products (as JSON), enquiries, sign-in and photos are kept in one Cloudflare **D1** database called `popperzin`.
+The server makes the database and its tables by itself on first use. The website's own files stay on Vercel.
+
+1. **Cloudflare token.** In Cloudflare open **My Profile, API Tokens, Create Token, Create Custom Token**.
+   Permission: **Account, D1, Edit**. Account resources: only the shop's account. Copy the token; it is shown once.
+2. **Vercel.** On vercel.com choose **Add New, Project** and pick this repository. Open **Environment Variables** and add:
+
+   | Name | Value |
+   |---|---|
+   | `CLOUDFLARE_ACCOUNT_ID` | the 32 letters and digits after `dash.cloudflare.com/` in the dashboard's address |
+   | `CLOUDFLARE_API_TOKEN` | the token from step 1 |
+   | `ADMIN_SETUP_CODE` | any secret words, 8 characters or more |
+
+3. Press **Deploy**. No other setting needs changing (`vercel.json` has them).
+4. Open `/admin`, type your email, a new password (12 characters or more) and the setup code. This works once; after that the code opens nothing.
+
+Keep the token and the setup code only in Vercel: never in this repository, which is public.
 
 After that, every push to `main` updates the site.
 

@@ -20,10 +20,10 @@ const DO = {
   'PUT catalogue': async (req) => { await auth.need(req); const b = body(req); if (!b.doc || typeof b.doc !== 'object') throw new Say(400, 'There was nothing to save.'); return cat.save(b.doc); },
   'GET enquiries': async (req) => {
     await auth.need(req);
-    const p = query(req), st = STATUS.includes(p.get('status')) ? p.get('status') : '', find = str(p.get('q'), 60).replace(/[\\%_]/g, '\\$&'), before = Number(p.get('before')) || 0;
-    const r = await q("SELECT id, (extract(epoch FROM created_at) * 1000)::bigint AS ms, status, note, name, phone, message, lines FROM pz_enquiry WHERE ($1 = '' OR status = $1) AND ($2 = '' OR name ILIKE '%' || $2 || '%' OR phone LIKE '%' || $2 || '%' OR lines::text ILIKE '%' || $2 || '%') AND ($3::bigint = 0 OR id < $3::bigint) ORDER BY id DESC LIMIT 31", [st, find, before]);
+    const p = query(req), st = STATUS.includes(p.get('status')) ? p.get('status') : '', find = str(p.get('q'), 60).toLowerCase(), before = Number(p.get('before')) || 0;
+    const r = await q("SELECT id, created_at AS ms, status, note, name, phone, message, lines FROM pz_enquiry WHERE (?1 = '' OR status = ?1) AND (?2 = '' OR instr(lower(name), ?2) > 0 OR instr(phone, ?2) > 0 OR instr(lower(lines), ?2) > 0) AND (CAST(?3 AS INTEGER) = 0 OR id < CAST(?3 AS INTEGER)) ORDER BY id DESC LIMIT 31", [st, find, before]);
     const counts = {}; STATUS.forEach((s) => { counts[s] = 0; });
-    (await q('SELECT status, count(*)::int AS n FROM pz_enquiry GROUP BY status')).forEach((x) => { counts[x.status] = Number(x.n); });
+    (await q('SELECT status, count(*) AS n FROM pz_enquiry GROUP BY status')).forEach((x) => { counts[x.status] = Number(x.n); });
     const list = r.slice(0, 30).map(row);
     return { list, next: r.length > 30 ? list[29].id : null, counts };
   },
@@ -31,11 +31,11 @@ const DO = {
     await auth.need(req);
     const b = body(req), st = b.status === undefined ? null : b.status, note = b.note === undefined ? null : str(b.note, 1000);
     if (st !== null && !STATUS.includes(st)) throw new Say(400, 'That status is not known.');
-    const r = await q('UPDATE pz_enquiry SET status = COALESCE($2::text, status), note = COALESCE($3::text, note) WHERE id = $1 RETURNING id', [eid(b.id), st, note]);
+    const r = await q('UPDATE pz_enquiry SET status = CASE WHEN ?2 = \'1\' THEN ?3 ELSE status END, note = CASE WHEN ?4 = \'1\' THEN ?5 ELSE note END WHERE id = CAST(?1 AS INTEGER) RETURNING id', [eid(b.id), st === null ? '0' : '1', st, note === null ? '0' : '1', note]);
     if (!r.length) throw new Say(404, 'That enquiry was already deleted.');
     return { ok: true };
   },
-  'DELETE enquiries': async (req) => { await auth.need(req); await q('DELETE FROM pz_enquiry WHERE id = $1', [eid(body(req).id)]); return { ok: true }; },
+  'DELETE enquiries': async (req) => { await auth.need(req); await q('DELETE FROM pz_enquiry WHERE id = CAST(?1 AS INTEGER)', [eid(body(req).id)]); return { ok: true }; },
   'POST image': async (req) => {
     await auth.need(req);
     const b = body(req), data = Buffer.from(String(b.data || ''), 'base64');
@@ -43,7 +43,7 @@ const DO = {
     const webp = data.toString('latin1', 0, 4) === 'RIFF' && data.toString('latin1', 8, 12) === 'WEBP', jpg = data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff;
     if (!webp && !jpg) throw new Say(400, 'Please use a JPG or WebP photo.');
     const id = crypto.randomBytes(15).toString('base64url');
-    await q("INSERT INTO pz_image (id, type, bytes) VALUES ($1, $2, decode($3, 'base64'))", [id, webp ? 'image/webp' : 'image/jpeg', data.toString('base64')]);
+    await q('INSERT INTO pz_image (id, type, data, created_at) VALUES (?1, ?2, ?3, CAST(?4 AS INTEGER))', [id, webp ? 'image/webp' : 'image/jpeg', data.toString('base64'), Date.now()]);
     return { image: 'api/image/' + id };
   }
 };

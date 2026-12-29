@@ -29,9 +29,9 @@ const route = (fn) => async (req, res) => {
 };
 /** At most `max` hits in `minutes` for one name. Counts the hit. */
 async function limit(q, name, max, minutes, message) {
-  await q("DELETE FROM pz_hit WHERE at < now() - interval '1 day'");
-  const r = await q("SELECT count(*)::int AS n FROM pz_hit WHERE bucket = $1 AND at > now() - make_interval(mins => $2::int)", [name, minutes]);
-  if (Number(r[0].n) >= max) throw new Say(429, message);
-  await q('INSERT INTO pz_hit (bucket) VALUES ($1)', [name]);
+  const now = Date.now();
+  if (Math.random() < 0.05) await q('DELETE FROM pz_hit WHERE at < CAST(?1 AS INTEGER)', [now - 86400000]);
+  const r = await q('INSERT INTO pz_hit (bucket, at) SELECT ?1, CAST(?2 AS INTEGER) WHERE (SELECT count(*) FROM pz_hit WHERE bucket = ?1 AND at > CAST(?3 AS INTEGER)) < CAST(?4 AS INTEGER) RETURNING at', [name, now, now - minutes * 60000, max]);
+  if (!r.length) throw new Say(429, message);
 }
 module.exports = { Say, send, body, str, ip, query, route, limit };

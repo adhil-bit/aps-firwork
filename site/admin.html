@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,16 +23,28 @@
 </div>
 
 <div id="app" hidden>
-  <header class="top">
+  <header class="bar">
+    <button type="button" class="menu" id="menu-btn" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="vh">Menu</span><span class="badge" id="menu-badge" hidden></span>
+    </button>
     <a class="mark" href="#home" aria-label="PopperzIn shop desk, home">Popperz<b>In</b></a>
-    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
-    <div class="top-tools">
-      <a class="toolbtn wide-only" id="site-link" href="./">Website</a>
-      <button type="button" class="toolbtn" id="theme-btn" aria-pressed="false">Dark</button>
-    </div>
   </header>
+  <div class="shade" id="shade" hidden></div>
+  <aside class="side" id="side" aria-label="Menu">
+    <div class="side-top">
+      <a class="mark" href="#home" aria-label="PopperzIn shop desk, home">Popperz<b>In</b></a><span class="desk">Shop desk</span>
+      <button type="button" class="menu close" id="menu-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="vh">Close menu</span></button>
+    </div>
+    <a class="shop-card" id="site-link" href="./">
+      <span class="shop-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-5h4v5"/></svg></span>
+      <span class="shop-t"><b>PopperzIn</b><small>See the website</small></span>
+      <svg class="shop-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <div class="side-foot"><button type="button" class="toolbtn" id="theme-btn">Light</button></div>
+  </aside>
   <main id="main" tabindex="-1"></main>
-  <nav class="bottom" id="bottom" aria-label="Sections"></nav>
 </div>
 
 <div class="gate" id="gate">
