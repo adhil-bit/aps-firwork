@@ -2,19 +2,80 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "site",
-  "rewrites": [{"source": "/admin", "destination": "/admin.html"}],
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    }
+  ],
   "headers": [
-    {"source": "/(admin|admin.html)", "headers": [
-      {"key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"},
-      {"key": "Cache-Control", "value": "no-cache"}]},
-    {"source": "/(.*)", "headers": [
-      {"key": "X-Content-Type-Options", "value": "nosniff"},
-      {"key": "X-Frame-Options", "value": "DENY"},
-      {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}]},
-    {"source": "/download/(.*).apk", "headers": [
-      {"key": "Content-Type", "value": "application/vnd.android.package-archive"},
-      {"key": "Content-Disposition", "value": "attachment"}]},
-    {"source": "/sw.js", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
-    {"source": "/(media|fonts|icons)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}
-  ]
+    {
+      "source": "/(admin|admin.html)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/download/(.*).apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/(media|fonts|icons)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "gh-pages": false,
+      "apk-source": false,
+      "apk-build": false
+    }
+  }
 }
