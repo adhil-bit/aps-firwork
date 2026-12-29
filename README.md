@@ -1,6 +1,6 @@
 # Popperz
 
-**Page to show a client:** `client.html` lists the standard designs (11 to 20) and the creative designs (1 to 10), numbered.
+**Page to show a client:** `client.html` lists the unique designs (21 to 25), the standard designs (11 to 20) and the creative designs (1 to 10), numbered.
 
 The website for Popperz. It is a plain static site: no build step, no libraries, nothing to install.
 
