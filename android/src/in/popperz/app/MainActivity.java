@@ -27,7 +27,7 @@ import java.io.InputStream;
  */
 public class MainActivity extends Activity {
     /** The website's address. Change this when the site moves to its final address. */
-    static final String HOME = "https://adhil-bit.github.io/aps-firwork/site/";
+    static final String HOME = "https://popperzin.vercel.app/";
 
     private WebView web;
     private volatile boolean offline = false;
