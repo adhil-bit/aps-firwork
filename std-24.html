@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Popperz: help me choose</title>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff) format("woff");font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-semibold.woff) format("woff");font-weight:600;font-display:swap}
+:root{--lilac:#e4d8f5;--lilac2:#d0bfea;--ink:#000;--dim:#3a3344;--top:60px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 12px)}
+body{margin:0;background:#000;color:#fff;font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #000}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:12px 16px;z-index:30}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+.top{position:sticky;top:0;z-index:20;background:#000;height:var(--top);display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid #3a3344}
+.top h1{font:400 30px/1 Anton,Impact,sans-serif;letter-spacing:.01em;margin-right:auto}
+.top h1 a{text-decoration:none}
+.top .lk{min-height:44px;display:inline-flex;align-items:center;padding:0 6px;font-weight:600;font-size:15px;background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-family:inherit}
+.top .enq{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;background:var(--lilac);color:#000;text-decoration:none;font-weight:600;font-size:15px}
+.top .enq b{background:#000;color:#fff;min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:14px}
+
+/* the questions */
+.ask{position:relative;min-height:calc(100vh - var(--top));min-height:calc(100svh - var(--top));overflow:hidden;display:flex;background:#000}
+.ask .bg{position:absolute;inset:0}
+.ask .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.ask .bg img.on{opacity:1}
+.ask .bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.66)}
+.ask .wrap{position:relative;width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:22px;padding-bottom:22px}
+.q{display:grid;gap:18px}
+.q .where{font-size:15px;font-weight:600;color:var(--lilac)}
+.q h2{font:400 clamp(46px,13.5vw,60px)/1.02 Anton,Impact,sans-serif;text-wrap:balance;text-shadow:0 2px 18px #000}
+.ans{display:grid;gap:10px}
+.ans button{min-height:64px;width:100%;text-align:left;background:var(--lilac);color:#000;border:0;padding:10px 16px;font:600 19px/1.25 Inter,sans-serif;cursor:pointer;border-radius:0;display:block}
+.ans button small{display:block;font-weight:400;font-size:14px;color:var(--dim);margin-top:2px}
+@media(hover:hover){.ans button:hover{background:#fff}}
+.q .back{justify-self:start;min-height:44px;background:none;border:0;color:#fff;font:600 16px Inter,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0 4px}
+.q .back[disabled]{visibility:hidden}
+.dots{display:flex;gap:6px;margin-top:2px}
+.dots i{height:6px;flex:1;background:#fff;opacity:.3}
+.dots i.d{opacity:1;background:var(--lilac)}
+
+/* the suggestion */
+.res{background:var(--lilac);color:#000;padding:30px 0 34px}
+.res :focus-visible,.light :focus-visible{outline-color:#000;box-shadow:0 0 0 6px #fff}
+.res h2{font:400 clamp(36px,9.5vw,64px)/1.04 Anton,Impact,sans-serif;text-wrap:balance;max-width:20ch}
+.res h2:focus{outline:none}
+.res .who{margin-top:12px;font-size:18px;max-width:62ch}
+.guide{margin-top:16px;border:3px solid #000;padding:12px 14px;max-width:820px;background:#fff}
+.guide b{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{min-height:50px;padding:10px 18px;border:2px solid #000;background:#000;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;border-radius:0;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:transparent;color:#000}
+.set{list-style:none;margin:22px 0 0;padding:0;border-top:3px solid #000}
+.set li{display:grid;grid-template-columns:96px 1fr;gap:6px 14px;padding:14px 0;border-bottom:1px solid #000;align-items:start}
+.set img{width:96px;height:120px;object-fit:cover;display:block;background:#000;grid-row:1/3}
+.set .tx{min-width:0}
+.set h3{font:400 28px/1.1 Anton,Impact,sans-serif}
+.tag{display:inline-block;margin-top:6px;padding:3px 9px;font-size:13px;font-weight:600;background:#000;color:var(--lilac)}
+.set li.no .tag{background:transparent;color:#000;border:2px solid #000;padding:1px 7px}
+.set li.no img{filter:grayscale(1) contrast(.9);opacity:.75}
+.set p{font-size:16px;margin-top:8px;grid-column:1/-1;max-width:60ch}
+.set .do{grid-column:1/-1}
+.set .do .btn{width:100%;justify-content:center}
+.set .do .btn[aria-pressed=true]{background:#fff;color:#000}
+.set .nope{font-size:15px;font-weight:600}
+
+/* enquiry */
+.enqs{padding:38px 0}
+.enqs h2,.info h2{font:400 40px/1.05 Anton,Impact,sans-serif}
+.egrid{display:grid;gap:26px;margin-top:16px}
+.mylist{list-style:none;margin:0;padding:0;border-top:2px solid var(--lilac)}
+.mylist li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #4a4356;min-height:54px;font-weight:600;font-size:18px}
+.mylist button{min-height:44px;background:none;border:0;color:var(--lilac);text-decoration:underline;font:400 15px Inter,sans-serif;cursor:pointer;padding:0 6px}
+.none{color:#d9d2e4;padding:10px 0}
+form label{display:block;font-weight:600;font-size:15px;margin-top:14px}
+form label:first-child{margin-top:0}
+form input,form textarea{display:block;width:100%;margin-top:6px;background:#000;color:#fff;border:2px solid var(--lilac);padding:12px;font:400 17px/1.4 Inter,sans-serif;border-radius:0;min-height:50px}
+.send{margin-top:16px;min-height:54px;width:100%;background:var(--lilac);color:#000;border:0;font:600 18px Inter,sans-serif;cursor:pointer}
+.say{margin-top:10px;min-height:1.5em;color:var(--lilac);font-weight:600;font-size:16px}
+
+.light{background:var(--lilac);color:#000}
+.info{padding:36px 0}
+.how{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0;border-top:3px solid #000}
+.how li{padding:12px 0;border-bottom:1px solid #000}
+.how b{font:400 26px/1.1 Anton,Impact,sans-serif;display:block}
+.safe{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px 30px}
+.safe li{border-left:4px solid var(--lilac);padding-left:12px}
+.safe b{display:block;color:var(--lilac)}
+.packs{margin-top:18px;font-weight:600}
+.blank{margin:16px 0 0;display:grid;gap:0;border-top:2px solid var(--lilac)}
+.blank div{padding:12px 0;border-bottom:1px solid #4a4356;display:grid;grid-template-columns:130px 1fr;gap:10px}
+.blank dt{font-weight:600}
+.blank dd{margin:0;color:#d9d2e4}
+.cred{padding:20px 0 30px;font-size:13px;line-height:1.65;color:#d9d2e4;border-top:1px solid #3a3344}
+
+@media(min-width:700px){
+  .set li{grid-template-columns:150px 1fr 210px;gap:4px 22px;padding:16px 0;align-items:center}
+  .set img{width:150px;height:150px;grid-row:1/3}
+  .set .tx{align-self:end}
+  .set p{grid-column:2;grid-row:2;margin-top:4px;align-self:start}
+  .set .do{grid-column:3;grid-row:1/3}
+  .safe{grid-template-columns:1fr 1fr}
+  .how{grid-template-columns:repeat(3,1fr)}
+  .how li{padding:14px 20px 14px 0}
+  .blank{grid-template-columns:1fr 1fr;column-gap:30px}
+}
+@media(min-width:980px){
+  :root{--top:64px}
+  .wrap{padding:0 36px}
+  .top{padding:0 36px}
+  .ask .wrap{justify-content:center;padding-top:28px;padding-bottom:28px}
+  .q{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 56px;align-items:center}
+  .q .where{grid-column:1;align-self:end}
+  .q h2{grid-column:1;font-size:clamp(84px,8.6vw,128px);align-self:start}
+  .ans{grid-column:2;grid-row:1/4}
+  .ans button{min-height:92px;font-size:24px;padding:14px 22px}
+  .ans button small{font-size:15px}
+  .q .back{grid-column:1}
+  .dots{grid-column:1/-1}
+  .res{padding:44px 0 50px}
+  .egrid{grid-template-columns:1fr 1fr;gap:56px}
+  .enqs h2,.info h2{font-size:52px}
+  .info{padding:48px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ask .bg img{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the questions</a>
+<header class="top">
+  <h1><a href="#main">Popperz</a></h1>
+  <button type="button" class="lk" id="all">See all five</button>
+  <a class="enq" href="#enquiry" aria-label="Your enquiry list">Enquiry <b id="count">0</b></a>
+</header>
+
+<main id="main">
+<section class="ask" id="ask" aria-label="Help me choose">
+  <div class="bg" aria-hidden="true">
+    <img class="on" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Fireworks_in_Kuwait_City_%2824244363641%29.jpg/960px-Fireworks_in_Kuwait_City_%2824244363641%29.jpg" onerror="this.onerror=null;this.src='media/designs/multi-l.webp'" width="960" height="644" alt="" style="object-position:50% 40%">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Diwali_celebrations_near_Marina_Skies%2C_Hyderabad.jpg/960px-Diwali_celebrations_near_Marina_Skies%2C_Hyderabad.jpg" onerror="this.onerror=null;this.src='media/designs/roofs-l.webp'" width="960" height="640" alt="" style="object-position:70% 50%">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Marina-Bay_Singapore_Firework-launching-CNY-2015-08.jpg/960px-Marina-Bay_Singapore_Firework-launching-CNY-2015-08.jpg" onerror="this.onerror=null;this.src='media/designs/brocade-l.webp'" width="960" height="556" alt="" style="object-position:50% 50%">
+  </div>
+  <div class="wrap">
+    <div class="q">
+      <p class="where" id="where">Question 1 of 3</p>
+      <h2 id="qh" tabindex="-1">What are you celebrating?</h2>
+      <div class="ans" id="ans" role="group" aria-labelledby="qh"></div>
+      <button type="button" class="back" id="back" disabled>Back one question</button>
+      <div class="dots" aria-hidden="true"><i class="d"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="res" id="res" hidden aria-labelledby="rh">
+  <div class="wrap">
+    <h2 id="rh" tabindex="-1"></h2>
+    <p class="who" id="who"></p>
+    <div class="guide" id="guide">
+      <b>This is guidance. The instructions printed on each pack come first.</b>
+      Children only with an adult beside them, and nobody under the age printed on the pack lights anything.
+    </div>
+    <div class="tools">
+      <button type="button" class="btn" id="addall">Add all suggested to enquiry</button>
+      <button type="button" class="btn o" id="again">Change my answers</button>
+    </div>
+    <ul class="set" id="set"></ul>
+  </div>
+</section>
+
+<section class="enqs" id="enquiry" aria-labelledby="eh">
+  <div class="wrap">
+    <h2 id="eh" tabindex="-1">Your enquiry</h2>
+    <div class="egrid">
+      <div>
+        <p class="none" id="none">Nothing added yet. Answer the questions above, or see all five and add what you like.</p>
+        <ul class="mylist" id="mylist"></ul>
+      </div>
+      <form id="form" novalidate>
+        <label>Your name<input id="f-name" name="name" autocomplete="name"></label>
+        <label>Your phone number<input id="f-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+        <label>Message for the shop<textarea id="f-msg" name="msg" rows="3"></textarea></label>
+        <button class="send" type="submit">Send enquiry on WhatsApp</button>
+        <p class="say" id="say" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="light info" aria-labelledby="hh">
+  <div class="wrap">
+    <h2 id="hh">How it works</h2>
+    <ol class="how">
+      <li><b>Choose</b>Answer three questions, or pick from all five yourself.</li>
+      <li><b>Send</b>Send your enquiry with your name and phone number.</li>
+      <li><b>Collect at the shop</b>We tell you what is in stock. You pay and collect at the counter.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="info" id="safety" aria-labelledby="sh">
+  <div class="wrap">
+    <h2 id="sh">Use them safely</h2>
+    <ul class="safe">
+      <li><b>An adult lights it</b>Children watch from a distance, with an adult beside them.</li>
+      <li><b>Outdoors, with clear space</b>Use open ground away from houses, vehicles, dry grass and overhead wires. Never light fireworks indoors.</li>
+      <li><b>Water or sand within reach</b>Keep a full bucket of water or sand next to you before you light anything.</li>
+      <li><b>One at a time, at arm’s length</b>Light a single firework with your arm stretched out, then step well back straight away.</li>
+      <li><b>Never relight a dud</b>If one does not go off, leave it alone for a while, then soak it in water. Do not try again.</li>
+      <li><b>Hold nothing but a sparkler</b>Never hold a lit firework in your hand, and never point or throw one at anybody.</li>
+      <li><b>Children and pets stay back</b>Keep small children and animals well away. Pets are calmer indoors.</li>
+      <li><b>Follow local timings</b>Use fireworks only during the hours and in the places your local authority allows.</li>
+    </ul>
+    <p class="packs">Read and follow the instructions printed on each pack.</p>
+  </div>
+</section>
+
+<section class="info" id="contact" aria-labelledby="ch" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="ch">Contact</h2>
+    <dl class="blank">
+      <div><dt>Phone</dt><dd>Phone number to be added</dd></div>
+      <div><dt>WhatsApp</dt><dd>WhatsApp number to be added</dd></div>
+      <div><dt>Shop address</dt><dd>Shop address to be added</dd></div>
+      <div><dt>Opening hours</dt><dd>Opening hours to be added</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="cred">
+  <div class="wrap">
+    <p>Fireworks are sold for use by adults. Enquiry only: nothing is bought or paid for on this page.</p>
+    <p>Sample photos from Wikimedia Commons, cropped to fit:
+    <a href="https://commons.wikimedia.org/wiki/File:Fireworks_in_Kuwait_City_(24244363641).jpg">row of bursts</a> by www.Pixel.la Free Stock Photos, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>;
+    <a href="https://commons.wikimedia.org/wiki/File:Diwali_celebrations_near_Marina_Skies,_Hyderabad.jpg">towers at night</a> by iMahesh, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>;
+    <a href="https://commons.wikimedia.org/wiki/File:Marina-Bay_Singapore_Firework-launching-CNY-2015-08.jpg">blue-violet burst</a> by CEphoto, Uwe Aranas, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>;
+    <a href="https://commons.wikimedia.org/wiki/File:New_year_fireworks_rockets.jpg">rockets</a> by Ypsilon from Finland, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>;
+    <a href="https://commons.wikimedia.org/wiki/File:Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg">flower pot</a> by Subhrajyoti07, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>;
+    <a href="https://commons.wikimedia.org/wiki/File:Different_colors_fireworks.jpg">ground chakkar</a> by Peter van der Sluijs, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>;
+    <a href="https://commons.wikimedia.org/wiki/File:Wunderkerzen_im_Schnee_01.jpg">sparklers</a> by Immanuel Giel, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>;
+    <a href="https://commons.wikimedia.org/wiki/File:Firework_fan_cake_100_shots.jpg">multi-shot cake</a> by Marcus Rangell, public domain.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var T='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+  var Q=[
+    {key:'what',h:'What are you celebrating?',a:[
+      ['festival','Diwali or a festival night'],['wedding','A wedding'],['family','A birthday or family evening'],['other','Something else']]},
+    {key:'where',h:'Where will you light them?',a:[
+      ['ground','Open ground','A field or open plot, clear of buildings, trees and wires'],
+      ['street','Street or yard','Outdoors, with houses and vehicles nearby'],
+      ['terrace','Terrace or balcony','Up on the building itself']]},
+    {key:'who',h:'Who will be there?',a:[
+      ['adults','Adults only'],['children','Adults and children'],['crowd','A lot of guests']]}
+  ];
+  var P=[
+    {id:'rocket',name:'Rockets',line:'Climb fast on a stick and burst into coloured stars high up.',
+     src:T+'4/43/New_year_fireworks_rockets.jpg/960px-New_year_fireworks_rockets.jpg',fb:'media/designs/blue-l.webp',w:960,h:1280,pos:'50% 40%',alt:'A hand holding two rockets on sticks',
+     ground:[1,'Open ground gives a rocket the clear sky it needs. Stand it upright in a launch tube, well away from buildings, trees and wires.'],
+     street:[0,'A rocket needs open ground well away from buildings, trees and overhead wires. A street or yard is too close.'],
+     terrace:[0,'Never from a terrace or balcony. A rocket needs open ground well away from buildings, trees and overhead wires.']},
+    {id:'pot',name:'Flower pots',line:'A cone on the ground that throws up a fountain of sparks.',
+     src:T+'7/7f/Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg/960px-Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg',fb:'media/flowerpot.jpg',w:960,h:1444,pos:'50% 86%',alt:'A flower pot throwing a tall fountain of gold sparks',
+     ground:[1,'Set on flat, hard ground. Light the tip at arm’s length and step back.'],
+     street:[1,'Set on flat, hard ground with clear space all round, away from vehicles, doorways and anything overhead. Light the tip at arm’s length and step back.'],
+     terrace:[0,'Take these down to the ground. A fountain of sparks needs clear space around and above it, away from the building.']},
+    {id:'chakkar',name:'Ground chakkars',line:'Spin on the spot and throw a wheel of sparks across the floor.',
+     src:T+'3/39/Different_colors_fireworks.jpg/960px-Different_colors_fireworks.jpg',fb:'media/chakkar.jpg',w:960,h:640,pos:'50% 50%',alt:'A ground chakkar spinning in a ring of green sparks',
+     ground:[1,'Laid flat on smooth, level ground with clear space all round it.'],
+     street:[1,'Laid flat on smooth, level ground with clear space all round it, away from vehicles and doorways. Everyone wears closed shoes.'],
+     terrace:[0,'Take these down to the ground. A chakkar moves as it spins and needs clear, level space all round it.']},
+    {id:'sparkler',name:'Sparklers',line:'A wire held at arm’s length that crackles with gold sparks.',
+     src:T+'a/a0/Wunderkerzen_im_Schnee_01.jpg/960px-Wunderkerzen_im_Schnee_01.jpg',fb:'media/sparkler.jpg',w:960,h:720,pos:'50% 60%',alt:'Two lit sparklers standing in snow',
+     ground:[1,'Held at arm’s length, one at a time. The wire stays hot afterwards, so it goes straight into water.'],
+     street:[1,'Held at arm’s length, one at a time. The wire stays hot afterwards, so it goes straight into water.'],
+     terrace:[1,'The one to choose here, and only in a part open to the sky, never under a roof or near curtains or washing. Held at arm’s length, one at a time, then straight into water.']},
+    {id:'cake',name:'Multi-shot cakes',line:'One box, one fuse, and shot after shot into the air.',
+     src:T+'3/36/Firework_fan_cake_100_shots.jpg/960px-Firework_fan_cake_100_shots.jpg',fb:'media/designs/cake-l.webp',w:960,h:720,pos:'50% 50%',alt:'A multi-shot cake, a box with a red top',
+     ground:[1,'Placed flat on firm ground, the right way up, and lit once. Nobody leans over it.'],
+     street:[0,'Every shot goes up into the air, so a cake needs open ground well away from buildings and wires. A street or yard is too close.'],
+     terrace:[0,'Never from a terrace or balcony. Every shot goes up into the air, so a cake needs open ground well away from buildings and wires.']}
+  ];
+  var WHAT={festival:'For a festival night',wedding:'For a wedding',family:'For a family evening',other:'For your celebration'};
+  var WHERE={ground:'on open ground',street:'in a street or yard',terrace:'on a terrace or balcony'};
+  var WHO={adults:'One adult lights, one firework at a time, at arm’s length, with water or sand beside them.',
+    children:'With children there: a sparkler is the only firework anyone holds, and a child holds one only with an adult beside them. Everything else they watch from a distance.',
+    crowd:'With a lot of guests: one adult lights, one firework at a time, and everyone else stands well back. Keep water or sand beside you.'};
+  var PLACE={ground:'',street:' Rockets and cakes are left out because buildings and wires are close.',terrace:' On a terrace or balcony only sparklers are suggested. On a small or covered balcony, light nothing there and go down to open ground.'};
+
+  var step=0,ans={},mode='ask',list=[];
+  var bgs=document.querySelectorAll('.ask .bg img'),dots=document.querySelectorAll('.dots i');
+
+  function drawQ(focus){
+    var q=Q[step];
+    $('where').textContent='Question '+(step+1)+' of 3';
+    $('qh').textContent=q.h;
+    $('ans').innerHTML=q.a.map(function(a){
+      return '<button type="button" data-v="'+a[0]+'">'+a[1]+(a[2]?'<small>'+a[2]+'</small>':'')+'</button>';
+    }).join('');
+    $('back').disabled=step===0;
+    for(var i=0;i<3;i++){bgs[i].classList.toggle('on',i===step);dots[i].classList.toggle('d',i<=step)}
+    if(focus)$('qh').focus({preventScroll:true});
+  }
+  function drawSet(){
+    var all=mode==='all';
+    $('set').innerHTML=P.slice().sort(function(a,b){return all?0:b[ans.where][0]-a[ans.where][0]}).map(function(p){
+      var s=all?[1,p.line]:p[ans.where],yes=s[0],inl=list.indexOf(p.id)>-1;
+      return '<li class="'+(yes?'':'no')+'">'+
+        '<img loading="lazy" src="'+p.src+'" onerror="this.onerror=null;this.src=\''+p.fb+'\'" width="'+p.w+'" height="'+p.h+'" alt="'+p.alt+'" style="object-position:'+p.pos+'">'+
+        '<div class="tx"><h3>'+p.name+'</h3>'+(all?'':'<span class="tag">'+(yes?'Suggested':'Not for this place')+'</span>')+'</div>'+
+        '<p>'+s[1]+'</p>'+
+        '<div class="do">'+(yes?'<button type="button" class="btn" data-add="'+p.id+'" aria-pressed="'+inl+'">'+(inl?'Added. Remove':'Add to enquiry')+'</button>':(inl?'<button type="button" class="btn" data-add="'+p.id+'" aria-pressed="true">On your enquiry. Remove</button>':'<span class="nope">Left out of this set</span>'))+'</div></li>';
+    }).join('');
+  }
+  function showRes(focus){
+    var all=mode==='all';
+    $('ask').hidden=true;$('res').hidden=false;
+    $('rh').textContent=all?'All five kinds of firework':WHAT[ans.what]+' '+WHERE[ans.where];
+    $('who').textContent=all?'Add what you like. To see which of them suit your place, answer three short questions.':WHO[ans.who]+PLACE[ans.where];
+    $('addall').textContent=all?'Add all five to enquiry':'Add all suggested to enquiry';
+    $('again').textContent=all?'Help me choose':'Change my answers';
+    $('all').hidden=all;
+    drawSet();
+    if(focus){window.scrollTo(0,0);$('rh').focus({preventScroll:true})}
+  }
+  function showAsk(){
+    mode='ask';step=0;ans={};$('res').hidden=true;$('ask').hidden=false;$('all').hidden=false;drawQ(true);window.scrollTo(0,0);
+  }
+  function drawList(){
+    $('count').textContent=list.length;
+    $('none').hidden=list.length>0;
+    $('mylist').innerHTML=list.map(function(id){
+      var p=P.filter(function(x){return x.id===id})[0];
+      return '<li><span>'+p.name+'</span><button type="button" data-rm="'+id+'" aria-label="Remove '+p.name.toLowerCase()+' from your enquiry">Remove</button></li>';
+    }).join('');
+    if(!$('res').hidden){
+      var f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.add:null;
+      drawSet();
+      if(f){var nb=document.querySelector('[data-add="'+f+'"]');(nb||$('rh')).focus({preventScroll:true})}
+    }
+  }
+  function order(){list.sort(function(a,b){var ia,ib;P.forEach(function(p,i){if(p.id===a)ia=i;if(p.id===b)ib=i});return ia-ib})}
+
+  $('ans').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    ans[Q[step].key]=b.dataset.v;
+    if(step<2){step++;drawQ(true)}else{mode='set';showRes(true)}
+  });
+  $('back').addEventListener('click',function(){if(step>0){step--;drawQ(true)}});
+  $('all').addEventListener('click',function(){mode='all';showRes(true)});
+  $('again').addEventListener('click',showAsk);
+  $('set').addEventListener('click',function(e){
+    var b=e.target.closest('[data-add]');if(!b)return;
+    var i=list.indexOf(b.dataset.add);if(i>-1)list.splice(i,1);else list.push(b.dataset.add);
+    order();drawList();$('say').textContent='';
+  });
+  $('addall').addEventListener('click',function(){
+    P.forEach(function(p){var ok=mode==='all'||p[ans.where][0];if(ok&&list.indexOf(p.id)<0)list.push(p.id)});
+    order();drawList();$('say').textContent='';
+    $('enquiry').scrollIntoView();$('eh').focus({preventScroll:true});
+  });
+  $('mylist').addEventListener('click',function(e){
+    var b=e.target.closest('[data-rm]');if(!b)return;
+    list.splice(list.indexOf(b.dataset.rm),1);drawList();$('say').textContent='Removed from your enquiry.';$('eh').focus({preventScroll:true});
+  });
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    $('say').textContent='The shop’s WhatsApp number is still to be added, so nothing was sent or stored.';
+  });
+  drawQ(false);drawList();
+})();
+</script>
+</body>
+</html>

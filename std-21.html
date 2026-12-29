@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Popperz: design 21, photo mosaic</title>
+<style>
+@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black.woff) format("woff");font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dmsans.woff) format("woff");font-weight:100 1000;font-display:swap}
+:root{--k:#000;--w:#fbf2dc;--w2:#efe2c2;--ink:#000;--g:5px;--cols:6;--u:calc((100vw - (var(--cols) - 1)*var(--g))/var(--cols))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--k);color:#fff;font:400 16px/1.5 "DM Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h2{font:400 26px/1.1 "Archivo Black",sans-serif;letter-spacing:-.01em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:-6px;box-shadow:inset 0 0 0 3px #000}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:12px 16px;z-index:9}
+.skip:focus{left:0}
+
+.wall{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:minmax(var(--u),auto);grid-auto-flow:dense;gap:var(--g)}
+.tile{position:relative;min-width:0;overflow:hidden}
+.warm{background:var(--w);color:var(--ink)}
+.dark{background:#000;color:#fff;box-shadow:inset 0 0 0 2px var(--w)}
+.pad{padding:22px 24px}
+.s21{grid-column:span 2}
+.s22{grid-column:span 2;grid-row:span 2}
+.s12{grid-row:span 2}
+.s32{grid-column:span 3;grid-row:span 2}
+.s42{grid-column:span 4;grid-row:span 2}
+.s61{grid-column:1/-1;grid-row:auto}
+
+/* wordmark tile */
+.word{display:flex;flex-direction:column;justify-content:space-between}
+.word h1{font:400 clamp(52px,7.4vw,112px)/.86 "Archivo Black",sans-serif;letter-spacing:-.035em}
+.word p{font-size:17px;max-width:26em}
+
+/* photo tiles */
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#111}
+.shot{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#000;cursor:pointer;text-align:left}
+.chip{position:absolute;left:0;bottom:0;background:#000;color:#fff;font:400 18px/1 "Archivo Black",sans-serif;padding:13px 16px 13px 14px;display:flex;align-items:center;gap:12px;min-height:44px}
+.chip i{position:relative;width:14px;height:14px;flex:none}
+.chip i::before,.chip i::after{content:"";position:absolute;background:var(--w);left:0;right:0;top:6px;height:2px}
+.chip i::after{transform:rotate(90deg);transition:transform .2s}
+.open .chip i::after{transform:rotate(0)}
+.in .chip{background:var(--w);color:#000}
+.in .chip i::before,.in .chip i::after{background:#000}
+.shot:hover .chip{background:var(--w);color:#000}
+.shot:hover .chip i::before,.shot:hover .chip i::after{background:#000}
+.detail{display:none}
+.prod.open{grid-column:span 4;grid-row:span 2;display:grid;grid-template-columns:1fr 1fr}
+.prod.open .shot{position:relative;inset:auto;min-height:100%}
+.prod.open .detail{display:flex;flex-direction:column;gap:14px;background:var(--w);color:#000;padding:28px 28px 24px}
+.detail h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.02em}
+.detail .lead{font-size:19px;line-height:1.4}
+.detail dl{margin:0;display:grid;gap:10px}
+.detail dt{font-weight:700;font-size:14px}
+.detail dd{margin:0}
+.detail .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:8px}
+.btn{min-height:48px;padding:0 20px;border:2px solid #000;background:#000;color:#fff;font-weight:700;cursor:pointer}
+.btn.line{background:transparent;color:#000}
+.btn:hover{background:#333}
+.btn.line:hover{background:var(--w2)}
+.warm :focus-visible,.detail :focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:none}
+
+/* count tile */
+.count{display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#fff}
+.count b{font:400 clamp(72px,9vw,128px)/.8 "Archivo Black",sans-serif;color:var(--w)}
+.count span{font-size:17px;font-weight:600}
+.count small{display:block;font-size:14px;font-weight:400;color:#d8d0bd}
+.count:hover{background:#161616}
+
+/* how */
+.how{display:flex;flex-direction:column;gap:18px}
+.how ol{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-around}
+.how li b{display:block;font:400 21px/1.1 "Archivo Black",sans-serif;color:var(--w);margin-bottom:4px}
+
+/* safety */
+.safe{display:flex;flex-direction:column;gap:14px}
+.safe ul{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.safe li b{display:block}
+.safe .note{font-size:14px;margin-top:auto}
+
+/* enquiry */
+.enq{display:grid;grid-template-columns:1fr 1.15fr;gap:28px}
+.enq .list{display:flex;flex-direction:column;gap:12px;min-width:0}
+#items li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #000;padding:4px 0;font-weight:600}
+#items button{min-height:44px;min-width:44px;padding:0 10px;border:0;background:none;text-decoration:underline;cursor:pointer;font-size:14px}
+form{display:grid;gap:10px;align-content:start}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:3px}
+input,textarea{width:100%;border:2px solid #000;background:#fff;color:#000;padding:10px 12px;min-height:46px;border-radius:0}
+textarea{resize:vertical;min-height:70px}
+#status{font-weight:600;min-height:1.5em}
+#status:not(:empty){background:#000;color:#fff;padding:10px 12px}
+
+/* contact */
+.contact{display:flex;flex-direction:column;gap:12px}
+.contact dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.contact dt{font-weight:700;color:var(--w)}
+.contact dd{margin:0;color:#d8d0bd;font-size:15px}
+
+.credits{font-size:13.5px;line-height:1.6;color:#d8d0bd;border-top:var(--g) solid #000}
+.credits a{color:#fff}
+.credits p+p{margin-top:6px}
+
+@media (max-width:820px){
+  :root{--cols:2;--g:4px}
+  .pad{padding:18px 16px}
+  .s32,.s42{grid-column:1/-1;grid-row:auto}
+  .how.s12{grid-column:1/-1;grid-row:auto}
+  .prod.open{grid-column:1/-1;grid-row:auto;grid-template-columns:1fr;grid-template-rows:calc(var(--u)*1.35) auto}
+  .prod.open .detail{padding:20px 16px}
+  .safe ul,.enq,.contact dl{grid-template-columns:1fr}
+  .word h1{font-size:19vw}
+  .word p{font-size:16px}
+  .chip{font-size:16px;padding:12px 12px}
+  .count b{font-size:27vw}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+::view-transition-group(*){animation-duration:.32s}
+</style>
+</head>
+<body>
+<a class="skip" href="#enquiry">Skip to the enquiry list</a>
+<main class="wall" id="wall">
+
+  <header class="tile warm pad word s21">
+    <h1>Popperz</h1>
+    <p>A cracker shop. Tap a photo to see the firework and add it to your enquiry.</p>
+  </header>
+
+  <article class="tile prod s22" data-id="rocket" data-pos="35% 50%"
+    data-src="0/05/Flares_arrows_Sri_Lanka.JPG/960px-Flares_arrows_Sri_Lanka.JPG" data-fb="media/designs/rockets-l.webp" data-w="960" data-h="720"
+    data-alt="Paper rockets with blue and white striped tubes on wooden sticks"></article>
+
+  <article class="tile prod s12" data-id="pot" data-pos="50% 88%"
+    data-src="7/7f/Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg/960px-Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg" data-fb="media/flowerpot.jpg" data-w="960" data-h="1444"
+    data-alt="A flower pot throwing a tall fountain of gold sparks at night"></article>
+
+  <a class="tile dark pad count" href="#enquiry" aria-label="Go to the enquiry list">
+    <b id="count">0</b>
+    <span>Enquiry list<small id="countnote">Nothing added yet</small></span>
+  </a>
+
+  <div class="tile s21">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/DSC_6196_A_dazzling_burst_of_golden-orange_fireworks_lights_up_the_night_sky_in_a_festive_display.jpg/960px-DSC_6196_A_dazzling_burst_of_golden-orange_fireworks_lights_up_the_night_sky_in_a_festive_display.jpg" onerror="this.onerror=null;this.src='media/designs/trails-l.webp'" width="960" height="639" alt="Red and gold fireworks bursting across a night sky">
+  </div>
+
+  <article class="tile prod" data-id="cake" data-pos="50% 55%"
+    data-src="3/36/Firework_fan_cake_100_shots.jpg/960px-Firework_fan_cake_100_shots.jpg" data-fb="media/designs/cake-l.webp" data-w="960" data-h="720"
+    data-alt="A multi-shot cake: a brown box of tubes with a red top, standing on gravel"></article>
+
+  <section class="tile warm pad safe s32" aria-labelledby="h-safe">
+    <h2 id="h-safe">Use them safely</h2>
+    <ul>
+      <li><b>An adult lights it</b>Children watch from a distance, with an adult beside them.</li>
+      <li><b>Outdoors, with clear space</b>Use open ground away from houses, vehicles, dry grass and overhead wires. Never light fireworks indoors.</li>
+      <li><b>Water or sand within reach</b>Keep a full bucket of water or sand next to you before you light anything.</li>
+      <li><b>One at a time, at arm’s length</b>Light a single firework with your arm stretched out, then step well back straight away.</li>
+      <li><b>Never relight a dud</b>If one does not go off, leave it alone for a while, then soak it in water. Do not try again.</li>
+      <li><b>Hold nothing but a sparkler</b>Never hold a lit firework in your hand, and never point or throw one at anybody.</li>
+    </ul>
+    <p class="note">Read and follow the instructions printed on each pack.</p>
+  </section>
+
+  <article class="tile prod s22" data-id="chakkar" data-pos="50% 50%"
+    data-src="d/d6/Three_colors_flashing_wheel.jpg/960px-Three_colors_flashing_wheel.jpg" data-fb="media/designs/fchak-top.webp" data-w="960" data-h="712"
+    data-alt="A ground chakkar spinning in a red, white and green circle of sparks"></article>
+
+  <section class="tile dark pad how s12" aria-labelledby="h-how">
+    <h2 id="h-how">How it works</h2>
+    <ol>
+      <li><b>Choose</b>Tap the photos and add what you want to your enquiry list.</li>
+      <li><b>Send</b>Send the list to the shop with your name and phone number.</li>
+      <li><b>Collect</b>Pick everything up at the shop counter.</li>
+    </ol>
+  </section>
+
+  <article class="tile prod s21" data-id="sparkler" data-pos="50% 50%"
+    data-src="7/78/Sparkler.JPG/960px-Sparkler.JPG" data-fb="media/sparkler.jpg" data-w="960" data-h="720"
+    data-alt="Close view of a lit sparkler throwing gold sparks"></article>
+
+  <section class="tile warm pad enq s42" id="enquiry" aria-labelledby="h-enq">
+    <div class="list">
+      <h2 id="h-enq">Your enquiry list</h2>
+      <p id="empty">Nothing added yet. Tap a firework photo and choose “Add to enquiry”.</p>
+      <ul id="items" aria-live="polite"></ul>
+    </div>
+    <form id="form" novalidate>
+      <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name"></div>
+      <div><label for="f-phone">Your phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+      <div><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="2"></textarea></div>
+      <button class="btn" type="submit">Send enquiry on WhatsApp</button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+
+  <section class="tile dark pad contact s21" aria-labelledby="h-con">
+    <h2 id="h-con">Contact</h2>
+    <dl>
+      <div><dt>Phone</dt><dd>Phone number to be added</dd></div>
+      <div><dt>WhatsApp</dt><dd>WhatsApp number to be added</dd></div>
+      <div><dt>Shop address</dt><dd>Shop address to be added</dd></div>
+      <div><dt>Opening hours</dt><dd>Opening hours to be added</dd></div>
+    </dl>
+  </section>
+
+</main>
+  <footer class="pad credits">
+    <p>Fireworks are sold for use by adults. Follow the instructions on every pack.</p>
+    <p>Sample photos from Wikimedia Commons, cropped to fit.
+      <a href="https://commons.wikimedia.org/wiki/File:Flares_arrows_Sri_Lanka.JPG">Rockets</a> by Peter van der Sluijs, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+      <a href="https://commons.wikimedia.org/wiki/File:Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg">Flower pot</a> by Subhrajyoti07, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+      <a href="https://commons.wikimedia.org/wiki/File:Three_colors_flashing_wheel.jpg">Ground chakkar</a> by Peter van der Sluijs, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+      <a href="https://commons.wikimedia.org/wiki/File:Sparkler.JPG">Sparkler</a> by Gabriel Pollard, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.
+      <a href="https://commons.wikimedia.org/wiki/File:Firework_fan_cake_100_shots.jpg">Multi-shot cake</a> by Marcus Rangell, public domain.
+      <a href="https://commons.wikimedia.org/wiki/File:DSC_6196_A_dazzling_burst_of_golden-orange_fireworks_lights_up_the_night_sky_in_a_festive_display.jpg">Night sky</a> by PattayaPatrol, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+    </p>
+  </footer>
+
+<script>
+(function(){
+  var T='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+  var P={
+    rocket:{name:'Rockets',line:'A paper tube on a long stick that climbs fast and bursts into coloured stars high in the air.',see:'A streak going up, then a round burst of coloured stars.',use:'Stood upright in a launch tube on open ground, well away from buildings, trees and wires.'},
+    pot:{name:'Flower pots',line:'A cone that stands on the ground and throws up a fountain of sparks. Also called anar.',see:'A fountain of sparks that rises from the tip and falls back like a flower opening.',use:'Set on flat, hard ground. Light the tip at arm’s length and step back.'},
+    chakkar:{name:'Ground chakkars',line:'A flat coil that spins on the ground and throws a wheel of sparks across the floor.',see:'It spins on the spot in a bright ring of sparks.',use:'Laid flat on smooth, level ground with clear space all round it.'},
+    sparkler:{name:'Sparklers',line:'A coated wire, held by the bare end, that burns slowly with a crackling ball of sparks.',see:'A small crackling ball of sparks that works slowly down the wire.',use:'Held at arm’s length, one at a time. The wire stays hot afterwards, so it goes straight into water.'},
+    cake:{name:'Multi-shot cakes',line:'A box of tubes on a single fuse that fires one shot after another into the air.',see:'One shot after another, each ending in its own burst.',use:'Placed flat on firm ground, the right way up, and lit once. Nobody leans over it.'}
+  };
+  var list=[];
+  var tiles=[].slice.call(document.querySelectorAll('.prod'));
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  tiles.forEach(function(t){
+    var id=t.dataset.id,p=P[id];
+    t.style.viewTransitionName='t-'+id;
+    t.innerHTML='<button class="shot" type="button" aria-expanded="false" aria-controls="d-'+id+'">'+
+      '<img src="'+T+t.dataset.src+'" width="'+t.dataset.w+'" height="'+t.dataset.h+'" alt="'+esc(t.dataset.alt)+'" style="object-position:'+t.dataset.pos+'">'+
+      '<span class="chip"><i aria-hidden="true"></i>'+p.name+'</span></button>'+
+      '<div class="detail" id="d-'+id+'"><h2>'+p.name+'</h2><p class="lead">'+p.line+'</p>'+
+      '<dl><div><dt>What you see</dt><dd>'+p.see+'</dd></div><div><dt>How it is used</dt><dd>'+p.use+'</dd></div></dl>'+
+      '<div class="acts"><button class="btn add" type="button">Add to enquiry</button><button class="btn line shut" type="button">Close</button></div></div>';
+    var img=t.querySelector('img');
+    img.onerror=function(){img.onerror=null;img.src=t.dataset.fb};
+    t.querySelector('.shot').addEventListener('click',function(){toggle(t)});
+    t.querySelector('.shut').addEventListener('click',function(){toggle(t,false);t.querySelector('.shot').focus()});
+    t.querySelector('.add').addEventListener('click',function(){
+      var i=list.indexOf(id); if(i<0)list.push(id); else list.splice(i,1); render();
+    });
+  });
+
+  function set(t,on){
+    t.classList.toggle('open',on);
+    t.querySelector('.shot').setAttribute('aria-expanded',on?'true':'false');
+  }
+  function toggle(t,force){
+    var on=force===undefined?!t.classList.contains('open'):force;
+    var change=function(){tiles.forEach(function(o){set(o,o===t&&on)})};
+    var after=function(){if(on)t.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})};
+    if(document.startViewTransition&&!reduce){document.startViewTransition(change).finished.then(after,after)}
+    else{change();after()}
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){var o=document.querySelector('.prod.open');if(o){toggle(o,false);o.querySelector('.shot').focus()}}
+  });
+
+  var items=document.getElementById('items'),empty=document.getElementById('empty'),
+      count=document.getElementById('count'),note=document.getElementById('countnote');
+  function render(){
+    items.innerHTML='';
+    list.forEach(function(id){
+      var li=document.createElement('li');li.textContent=P[id].name;
+      var b=document.createElement('button');b.type='button';b.textContent='Remove';
+      b.setAttribute('aria-label','Remove '+P[id].name+' from the enquiry list');
+      b.addEventListener('click',function(){list.splice(list.indexOf(id),1);render()});
+      li.appendChild(b);items.appendChild(li);
+    });
+    empty.hidden=list.length>0;
+    count.textContent=list.length;
+    note.textContent=list.length?(list.length===1?'1 firework added':list.length+' fireworks added'):'Nothing added yet';
+    tiles.forEach(function(t){
+      var inl=list.indexOf(t.dataset.id)>=0;
+      t.classList.toggle('in',inl);
+      t.querySelector('.add').textContent=inl?'Remove from enquiry':'Add to enquiry';
+      t.querySelector('.chip').lastChild.textContent=P[t.dataset.id].name+(inl?' (added)':'');
+    });
+  }
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('status').textContent='The shop’s WhatsApp number is still to be added, so nothing was sent or saved.';
+  });
+  render();
+})();
+</script>
+</body>
+</html>
