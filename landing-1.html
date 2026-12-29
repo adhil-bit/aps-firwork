@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Popperz</title>
+<meta name="description" content="Popperz: watch rockets, flower pots, ground chakkars, sparklers and multi-shot cakes, then send an enquiry list to the shop on WhatsApp. Sales are completed at the shop.">
+<meta name="theme-color" content="#14122B">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<a class="skip" href="#fireworks" id="skip">Skip to the fireworks</a>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="top__name" href="#hero">Popperz</a>
+  <nav class="top__nav" aria-label="Sections">
+    <a href="#fireworks" data-t="nav.products">Fireworks</a>
+    <a href="#how" data-t="nav.how">How it works</a>
+    <a href="#safety" data-t="nav.safety">Safety</a>
+    <a href="#contact" data-t="nav.contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="film" id="film">
+      <video id="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <button type="button" class="film__toggle" id="film-toggle" aria-pressed="false"></button>
+    </div>
+    <div class="hero__panel">
+      <h1 id="hero-h" data-t="hero.headline">Choose your crackers here.
+Collect them at the shop.</h1>
+      <p class="hero__line" data-t="hero.line"></p>
+      <a class="btn btn--gold" href="#fireworks" data-t="hero.button">See the fireworks</a>
+    </div>
+  </section>
+
+  <section class="fireworks" id="fireworks" aria-labelledby="fw-h" tabindex="-1">
+    <svg class="fuse" id="fuse" aria-hidden="true" focusable="false">
+      <defs><clipPath id="fuse-clip"><rect id="fuse-clip-rect" x="0" y="0" width="100%" height="100%"/></clipPath></defs>
+      <path id="fuse-ash" fill="none"/>
+      <g clip-path="url(#fuse-clip)"><path id="fuse-shadow" fill="none"/><path id="fuse-cord" fill="none"/><path id="fuse-twist" fill="none"/><path id="fuse-light" fill="none"/></g>
+    </svg>
+    <div class="fuse__head" id="fuse-head" aria-hidden="true"></div>
+    <div class="fireworks__head">
+      <h2 id="fw-h" data-t="products.title">Follow the fuse</h2>
+      <p data-t="products.intro"></p>
+    </div>
+    <ol class="prods" id="prods"></ol>
+    <div class="fuse__end" id="fuse-end">
+      <h3 data-t="products.endTitle"></h3>
+      <p data-t="products.endLine"></p>
+      <button type="button" class="btn btn--gold" data-open-enquiry data-t="products.endButton"></button>
+      <p class="fuse__note" data-t="products.filmNote"></p>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h" tabindex="-1">
+    <h2 id="how-h" data-t="how.title">How it works</h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section class="safety" id="safety" aria-labelledby="safety-h" tabindex="-1">
+    <div class="safety__sheet">
+      <h2 id="safety-h"></h2>
+      <p class="safety__intro" id="safety-intro"></p>
+      <ul class="rules" id="rules"></ul>
+      <p class="safety__note" id="safety-note"></p>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-h" tabindex="-1">
+    <h2 id="faq-h" data-t="faq.title">Questions</h2>
+    <div class="faq__list" id="faq-list"></div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h" tabindex="-1">
+    <h2 id="contact-h" data-t="contact.title">Find the shop</h2>
+    <p class="contact__intro" data-t="contact.intro"></p>
+    <dl class="contact__list" id="contact-list"></dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__name">Popperz</p>
+  <p data-t="footer.line"></p>
+  <p data-t="footer.law"></p>
+  <p><a href="themes.html" data-t="footer.themes">See the ten earlier designs</a></p>
+</footer>
+
+<div class="listbar is-away" id="listbar">
+  <span class="listbar__note" data-t="enquiry.barNote"></span>
+  <button type="button" class="listbar__btn" id="listbar-btn" data-open-enquiry aria-haspopup="dialog"><span data-t="enquiry.bar">Enquiry list</span><span class="listbar__n" id="listbar-n">0</span></button>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+  <div class="sheet__head">
+    <h2 id="sheet-h" data-t="enquiry.title">Your enquiry list</h2>
+    <button type="button" class="sheet__close" id="sheet-close" data-t="enquiry.close">Close</button>
+  </div>
+  <p class="sheet__empty" id="sheet-empty" data-t="enquiry.empty"></p>
+  <ul class="sheet__items" id="sheet-items"></ul>
+  <p class="sheet__law" data-t="enquiry.law"></p>
+  <p class="sheet__nonum" id="sheet-nonum" data-t="enquiry.noNumber" hidden></p>
+  <div class="sheet__actions">
+    <a class="btn btn--wa" id="sheet-send" target="_blank" rel="noopener" data-t="enquiry.send" hidden>Send list on WhatsApp</a>
+    <button type="button" class="btn btn--line" id="sheet-copy" data-t="enquiry.copy">Copy list</button>
+  </div>
+  <p class="sheet__status" id="sheet-status" role="status" aria-live="polite"></p>
+  <textarea class="sheet__text" id="sheet-text" readonly rows="6" aria-label="Enquiry message" hidden></textarea>
+</dialog>
+
+<noscript><p class="noscript">Popperz sells rockets, flower pots, ground chakkars, sparklers and multi-shot cakes. This page takes enquiries only; sales are completed at the shop. Turn on JavaScript to see the full page.</p></noscript>
+
+<script src="js/content.js"></script>
+<script src="js/landing-content.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

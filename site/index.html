@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PopperzIn crackers</title>
+<meta name="description" content="PopperzIn cracker shop. Rockets, flower pots, ground chakkars, sparklers and multi-shot cakes. Choose what you like and send an enquiry.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07090a">
+<link rel="icon" type="image/png" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="PopperzIn">
+<style>
+@font-face{font-family:"Lora26";src:url(fonts/lora.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Lora26";src:url(fonts/lora-italic.woff) format("woff");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Sans26";src:url(fonts/dmsans.woff) format("woff");font-weight:400 700;font-display:swap}
+:root{--bk:#07090a;--slate:#11161a;--ink:#eef6f5;--aq:#b4ece6;--dim:#a9bcba;--line:rgba(180,236,230,.24);--hd:60px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bk);color:var(--ink);font:400 17px/1.55 "Sans26",system-ui,sans-serif;overflow-x:hidden}
+img,video,canvas{display:block;max-width:100%}
+h1,h2,h3{font-family:"Lora26",Georgia,serif;font-weight:600;line-height:1.12;margin:0;letter-spacing:-.005em}
+p{margin:0}
+a{color:var(--aq);text-underline-offset:3px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--aq);color:#000;padding:12px 16px;z-index:60}
+.skip:focus{left:8px;top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--aq);background:var(--aq);color:#04110f;font:600 16px/1.2 "Sans26",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:#d6f7f3;border-color:#d6f7f3}
+.btn[aria-pressed="true"]{background:rgba(7,9,10,.72);color:var(--aq)}
+.btn.ghost{background:rgba(7,9,10,.6);color:var(--aq)}
+.btn.ghost:hover{background:rgba(180,236,230,.14)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;height:var(--hd);z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 16px;transition:background .25s}
+.top.solid{background:rgba(7,9,10,.94);border-bottom:1px solid var(--line)}
+.mark{font:italic 700 26px/1 "Lora26",Georgia,serif;color:var(--ink);text-decoration:none;padding:10px 4px;text-shadow:0 1px 10px #000}
+.mark b{color:var(--aq);font-weight:700}
+.top .btn{min-height:44px;padding:8px 16px;font-size:15px}
+.count{display:inline-block;min-width:24px;padding:2px 7px;border-radius:999px;background:var(--aq);color:#04110f;font-weight:700;text-align:center}
+
+/* opening film */
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;max-height:1200px;overflow:hidden;background:#050607}
+.hero img.pic,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero video{opacity:0}
+.hero.live video{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(5,6,7,.55) 0,rgba(5,6,7,0) 14%,rgba(5,6,7,0) 58%,rgba(5,6,7,.8) 78%,rgba(5,6,7,.96) 100%)}
+.say{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 20px max(22px,env(safe-area-inset-bottom));max-width:1240px;margin:0 auto}
+.words{display:grid;align-items:end}
+.words>*{grid-area:1/1;text-shadow:0 1px 2px #000,0 0 18px rgba(0,0,0,.9);transition:opacity .16s linear}
+.words h1{font-size:clamp(31px,8.6vw,54px)}
+.words .sub{display:block;margin-top:8px;font:400 17px/1.45 "Sans26",system-ui,sans-serif;letter-spacing:0}
+.words .now{font:600 clamp(38px,11vw,68px)/1.05 "Lora26",Georgia,serif;opacity:0}
+.playing .words h1{opacity:0}
+.playing .words .now{opacity:1}
+.meter{display:flex;gap:5px;margin:16px 0 0}
+.meter i{flex:1;height:3px;border-radius:2px;background:rgba(238,246,245,.26);overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--aq);transform:scaleX(0);transform-origin:0 50%}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.go .btn{flex:0 1 auto;padding-left:20px;padding-right:20px}
+.go #pp{min-width:118px}
+@media (min-width:800px){.say{padding:0 40px 36px}.meter{max-width:520px}}
+
+/* calm part */
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sec{padding:72px 0;border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(30px,6.4vw,46px);max-width:16em}
+.lede{color:var(--dim);margin-top:12px;max-width:36em}
+.goods{list-style:none;margin:34px 0 0;padding:0}
+.goods li{display:grid;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.goods li:last-child{border-bottom:1px solid var(--line)}
+.goods img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--slate)}
+.goods h3{font-size:28px}
+.goods p{margin-top:6px;color:var(--ink);max-width:30em}
+.goods .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.see{min-height:44px;padding:0 6px;border:0;background:none;color:var(--aq);font:400 17px "Sans26",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:800px){
+  .goods li{grid-template-columns:300px minmax(0,1fr) auto;gap:36px;align-items:center;padding:26px 0}
+  .goods li:nth-child(even){grid-template-columns:auto minmax(0,1fr) 300px}
+  .goods li:nth-child(even) img{order:3}
+  .goods li:nth-child(even) .acts{order:1;justify-content:flex-start}
+  .goods li:nth-child(even) .txt{order:2;text-align:right;justify-self:end}
+  .goods h3{font-size:36px}
+  .goods .acts{flex-direction:column;align-items:stretch}
+}
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0}
+.steps li{padding:20px 0 20px 22px;border-left:2px solid var(--aq)}
+.steps h3{font-size:24px}
+.steps p{color:var(--dim);margin-top:4px}
+@media (min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:36px}.steps li{padding:6px 0 6px 22px}}
+.rules{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0 44px}
+.rules li{padding:16px 0;border-top:1px solid var(--line)}
+.rules b{display:block;font:600 20px/1.25 "Lora26",Georgia,serif;color:var(--aq)}
+.rules span{color:var(--ink)}
+@media (min-width:800px){.rules{grid-template-columns:1fr 1fr}}
+.note{margin-top:20px;color:var(--dim)}
+.apps{display:grid;gap:0 64px;margin-top:28px}
+.apps>div{padding:22px 0;border-top:1px solid var(--line)}
+.apps h3{font-size:26px}
+.apps p{margin-top:6px;color:var(--dim);max-width:32em}
+.apps .btn{margin-top:16px}
+@media (min-width:800px){.apps{grid-template-columns:1fr 1fr}}
+.inapp #app{display:none}
+.light{background:var(--aq);color:#06100f}
+.light .sec{border-top:0}
+.light h2{color:#06100f}
+.light a{color:#06100f}
+.light :focus-visible{outline-color:#06100f}
+.enq{display:grid;gap:36px;margin-top:28px}
+@media (min-width:800px){.enq{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.enq h3{font-size:24px;margin-bottom:10px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(6,16,15,.28);font-weight:600}
+.list button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #06100f;background:transparent;color:#06100f;font:600 15px "Sans26",system-ui,sans-serif;cursor:pointer}
+.list button:hover{background:#06100f;color:var(--aq)}
+.empty{padding:8px 0}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px dashed #06100f;background:transparent;color:#06100f;font:500 15px "Sans26",system-ui,sans-serif;cursor:pointer}
+.quick button[aria-pressed="true"]{border-style:solid;background:#06100f;color:var(--aq)}
+form label{display:block;font-weight:600;margin:14px 0 6px}
+form input,form textarea{width:100%;min-height:48px;padding:11px 14px;border:2px solid #06100f;border-radius:8px;background:#f2fdfb;color:#06100f;font:400 17px/1.4 "Sans26",system-ui,sans-serif}
+form textarea{min-height:104px;resize:vertical}
+.send{margin-top:18px;min-height:50px;padding:0 28px;border-radius:999px;border:2px solid #06100f;background:#06100f;color:var(--aq);font:600 17px "Sans26",system-ui,sans-serif;cursor:pointer}
+.send:hover{background:#17302d}
+.status{margin-top:14px;font-weight:600;min-height:1.5em}
+.blanks{display:grid;gap:0;margin:26px 0 0}
+.blanks div{padding:16px 0;border-top:1px solid var(--line)}
+.blanks dt{font:600 20px "Lora26",Georgia,serif;color:var(--aq)}
+.blanks dd{margin:4px 0 0;color:var(--dim)}
+@media (min-width:800px){.blanks{grid-template-columns:repeat(4,1fr);gap:28px}}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);font-size:14.5px}
+footer p+p{margin-top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.top,.go,.meter{display:none!important}}
+.wrap.sec{padding-left:20px;padding-right:20px}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#products">Skip to the five crackers</a>
+<header class="top" id="top">
+  <a class="mark" href="#journey" aria-label="PopperzIn, back to the start">Popperz<b>In</b></a>
+  <a class="btn ghost" href="#enquiry">Enquiry <span class="count" data-count>0</span><span class="sr"> items</span></a>
+</header>
+
+<main>
+<section class="hero" id="journey" aria-label="PopperzIn crackers in 3D">
+  <picture><source media="(min-aspect-ratio:9/10)" srcset="media/intro/end-l.webp"><img class="pic" id="pic" src="media/intro/end-p.webp" width="720" height="1280" alt="The name PopperzIn in large 3D letters under gold, red and blue-green fireworks"></picture>
+  <video id="hv" muted playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>
+  <div class="say">
+    <div class="words">
+      <h1>Five crackers. Choose yours.<span class="sub">Send an enquiry here, then collect at the shop.</span></h1>
+      <p class="now" id="now" aria-hidden="true">Rockets</p>
+    </div>
+    <div class="meter" id="meter" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <div class="go"><a class="btn" href="#products">See the crackers</a><button class="btn ghost" id="pp" type="button">Play 3D film</button></div>
+  </div>
+</section>
+<script>
+/* before the first paint: open on the film's first frame if it is going to play */
+(function(){var m=window.matchMedia,c=navigator.connection||{},h=document.getElementById('journey');
+window.HERO={auto:!(m&&m('(prefers-reduced-motion:reduce)').matches)&&!c.saveData&&!/(^|-)2g$/.test(c.effectiveType||''),o:innerWidth/innerHeight<.9?'p':'l'};
+if(window.HERO.auto){h.classList.add('playing');var p=document.getElementById('pic');p.parentNode.querySelector('source').srcset=p.src='media/intro/first-'+window.HERO.o+'.webp';}})();
+</script>
+
+<section id="products" aria-labelledby="h-products">
+  <div class="wrap sec" style="border-top:0">
+    <h2 id="h-products">The five, in real photos</h2>
+    <p class="lede">Sample photos for now. Add what interests you and we will go through sizes and packs with you at the shop.</p>
+    <ul class="goods">
+      <li>
+        <img loading="lazy" width="960" height="720" alt="Striped paper rockets on sticks laid out on cloth" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flares_arrows_Sri_Lanka.JPG/960px-Flares_arrows_Sri_Lanka.JPG" style="object-position:40% 50%" onerror="fb(this,'media/rockets.webp')">
+        <div class="txt"><h3>Rockets</h3><p>A paper tube on a long stick that climbs fast and breaks open high in the air.</p></div>
+        <div class="acts"><button class="btn" type="button" data-add="rocket" aria-pressed="false">Add to enquiry</button><button class="see" type="button" data-scene="0">See it in 3D</button></div>
+      </li>
+      <li>
+        <img loading="lazy" width="960" height="1444" alt="A flower pot cracker throwing a tall gold fountain of sparks at night" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg/960px-Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg" style="object-position:50% 82%" onerror="fb(this,'media/flowerpot.jpg')">
+        <div class="txt"><h3>Flower pots</h3><p>A paper cone that stands on the ground and throws up a fountain of gold sparks.</p></div>
+        <div class="acts"><button class="btn" type="button" data-add="pot" aria-pressed="false">Add to enquiry</button><button class="see" type="button" data-scene="1">See it in 3D</button></div>
+      </li>
+      <li>
+        <img loading="lazy" width="960" height="712" alt="A ground chakkar spinning as a red, white and green circle of sparks" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Three_colors_flashing_wheel.jpg/960px-Three_colors_flashing_wheel.jpg" onerror="fb(this,'media/chakkar.webp')">
+        <div class="txt"><h3>Ground chakkars</h3><p>A flat wound coil that spins on the ground inside its own ring of sparks.</p></div>
+        <div class="acts"><button class="btn" type="button" data-add="chak" aria-pressed="false">Add to enquiry</button><button class="see" type="button" data-scene="2">See it in 3D</button></div>
+      </li>
+      <li>
+        <img loading="lazy" width="960" height="720" alt="Close view of a burning sparkler throwing gold sparks" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Sparkler.JPG/960px-Sparkler.JPG" onerror="fb(this,'media/sparkler.jpg')">
+        <div class="txt"><h3>Sparklers</h3><p>A coated wire, held at arm's length, that burns down slowly in fine white sparks.</p></div>
+        <div class="acts"><button class="btn" type="button" data-add="spark" aria-pressed="false">Add to enquiry</button><button class="see" type="button" data-scene="3">See it in 3D</button></div>
+      </li>
+      <li>
+        <img loading="lazy" width="960" height="720" alt="A multi-shot cake, a brown box with a red top, standing on gravel" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Firework_fan_cake_100_shots.jpg/960px-Firework_fan_cake_100_shots.jpg" onerror="fb(this,'media/cake.webp')">
+        <div class="txt"><h3>Multi-shot cakes</h3><p>A block of tubes on one fuse that sends its shots into the sky one after another.</p></div>
+        <div class="acts"><button class="btn" type="button" data-add="cake" aria-pressed="false">Add to enquiry</button><button class="see" type="button" data-scene="4">See it in 3D</button></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="h-how">
+  <div class="wrap sec">
+    <h2 id="h-how">How it works</h2>
+    <ol class="steps">
+      <li><h3>Choose</h3><p>Add the crackers you are interested in to your enquiry list.</p></li>
+      <li><h3>Send</h3><p>Send the list with your name and phone number. Nothing is paid for on this site.</p></li>
+      <li><h3>Collect at the shop</h3><p>We go through sizes and packs with you, and you collect in person.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="safety" aria-labelledby="h-safety">
+  <div class="wrap sec">
+    <h2 id="h-safety">Use them safely</h2>
+    <p class="lede">Fireworks burn very hot and can injure. These rules apply to everything we sell.</p>
+    <ul class="rules">
+      <li><b>An adult lights it</b><span>Children watch from a distance, with an adult beside them.</span></li>
+      <li><b>Outdoors, with clear space</b><span>Use open ground away from houses, vehicles, dry grass and overhead wires. Never light fireworks indoors.</span></li>
+      <li><b>Water or sand within reach</b><span>Keep a full bucket of water or sand next to you before you light anything.</span></li>
+      <li><b>One at a time, at arm's length</b><span>Light a single firework with your arm stretched out, then step well back straight away.</span></li>
+      <li><b>Never relight a dud</b><span>If one does not go off, leave it alone for a while, then soak it in water. Do not try again.</span></li>
+      <li><b>Cotton clothes, covered feet</b><span>Wear close-fitting cotton and closed shoes. Loose or synthetic clothing catches fire easily.</span></li>
+      <li><b>Hold nothing but a sparkler</b><span>Never hold a lit firework in your hand, and never point or throw one at anybody.</span></li>
+      <li><b>Children and pets stay back</b><span>Keep small children and animals well away. Pets are calmer indoors.</span></li>
+    </ul>
+    <p class="note">Read and follow the instructions printed on each pack.</p>
+  </div>
+</section>
+
+<section id="app" aria-labelledby="h-app">
+  <div class="wrap sec">
+    <h2 id="h-app">Get the PopperzIn app</h2>
+    <div class="apps">
+      <div>
+        <h3>Android app</h3>
+        <p>Download the file, then open it to install. Android may ask you to allow installs from your browser first.</p>
+        <a class="btn" href="download/popperzin.apk" download>Download for Android</a>
+      </div>
+      <div>
+        <h3>Web app</h3>
+        <p id="wtext">Works on iPhone, Android and computers, with no download. It opens from its own icon.</p>
+        <button class="btn ghost" id="winst" type="button">Install web app</button>
+        <p id="whow" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="enquiry" aria-labelledby="h-enq">
+  <div class="wrap sec">
+    <h2 id="h-enq">Your enquiry</h2>
+    <div class="enq">
+      <div>
+        <h3>On your list: <span data-count>0</span></h3>
+        <ul class="list" id="list"></ul>
+        <p class="empty" id="empty">Nothing yet. Tap a cracker below to add it.</p>
+        <div class="quick" id="quick" aria-label="Add or remove crackers">
+          <button type="button" data-add="rocket" data-short aria-pressed="false">Rockets</button>
+          <button type="button" data-add="pot" data-short aria-pressed="false">Flower pots</button>
+          <button type="button" data-add="chak" data-short aria-pressed="false">Ground chakkars</button>
+          <button type="button" data-add="spark" data-short aria-pressed="false">Sparklers</button>
+          <button type="button" data-add="cake" data-short aria-pressed="false">Multi-shot cakes</button>
+        </div>
+      </div>
+      <form id="form" novalidate>
+        <h3>Send it to the shop</h3>
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" autocomplete="name">
+        <label for="f-phone">Phone number</label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" name="message" placeholder="For example: the occasion, and how many people"></textarea>
+        <button class="send" type="submit">Send enquiry</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="h-contact">
+  <div class="wrap sec" style="border-top:0">
+    <h2 id="h-contact">Find the shop</h2>
+    <dl class="blanks">
+      <div><dt>Phone</dt><dd>To be added</dd></div>
+      <div><dt>WhatsApp</dt><dd>To be added</dd></div>
+      <div><dt>Address</dt><dd>To be added</dd></div>
+      <div><dt>Hours</dt><dd>To be added</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>The 3D pictures and the film on this page are computer-made illustrations, not photographs of our stock. Real packs differ in size, wrap and colour.</p>
+    <p>Sample photos from Wikimedia Commons, cropped to fit:
+      <a href="https://commons.wikimedia.org/wiki/File:Flares_arrows_Sri_Lanka.JPG">rockets</a> by Peter van der Sluijs, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg">flower pot</a> by Subhrajyoti07, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:Three_colors_flashing_wheel.jpg">chakkar</a> by Peter van der Sluijs, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:Sparkler.JPG">sparkler</a> by Gabriel Pollard, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>;
+      <a href="https://commons.wikimedia.org/wiki/File:Firework_fan_cake_100_shots.jpg">multi-shot cake</a> by Marcus Rangell, public domain.</p>
+    <p>PopperzIn. Enquiries only; nothing is sold through this page.</p>
+  </div>
+</footer>
+
+<script>
+function fb(img,src){img.onerror=null;var p=img.parentNode;if(p&&p.tagName==='PICTURE'){var s=p.querySelectorAll('source');for(var i=0;i<s.length;i++)p.removeChild(s[i]);}img.src=src;}
+(function(){
+'use strict';
+var d=document,root=d.documentElement,$=function(s,c){return (c||d).querySelector(s)},$$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
+
+/* ---------- enquiry ---------- */
+var NAMES={rocket:'Rockets',pot:'Flower pots',chak:'Ground chakkars',spark:'Sparklers',cake:'Multi-shot cakes'},picked=[];
+var list=$('#list'),empty=$('#empty'),status=$('#status');
+function render(){
+  $$('[data-add]').forEach(function(b){var on=picked.indexOf(b.getAttribute('data-add'))>-1;b.setAttribute('aria-pressed',on?'true':'false');
+    if(!b.hasAttribute('data-short'))b.textContent=on?'Added. Remove':'Add to enquiry';});
+  $$('[data-count]').forEach(function(c){c.textContent=picked.length});
+  list.innerHTML='';
+  picked.forEach(function(id){var li=d.createElement('li'),s=d.createElement('span'),b=d.createElement('button');s.textContent=NAMES[id];b.type='button';b.textContent='Remove';b.setAttribute('aria-label','Remove '+NAMES[id]);
+    b.addEventListener('click',function(){toggle(id);(list.querySelector('button')||$('#quick button')).focus();});li.appendChild(s);li.appendChild(b);list.appendChild(li);});
+  empty.hidden=picked.length>0;
+}
+function toggle(id){var i=picked.indexOf(id);if(i>-1)picked.splice(i,1);else picked.push(id);status.textContent='';render();}
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-add]');if(b)toggle(b.getAttribute('data-add'));});
+$('#form').addEventListener('submit',function(e){e.preventDefault();
+  status.textContent='Not sent. The shop\u2019s WhatsApp number is still to be added, so this form does not send or store anything yet.';});
+render();
+
+/* ---------- header ---------- */
+var top=$('#top'),hero=$('#journey');
+function headState(){top.classList.toggle('solid',hero.getBoundingClientRect().bottom<70);}
+window.addEventListener('scroll',headState,{passive:true});headState();
+
+/* ---------- web app ---------- */
+var UA=navigator.userAgent,inApk=/PopperzInApp/.test(UA),inWeb=window.matchMedia&&matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+if(inApk||inWeb)root.classList.add('inapp');
+if(!inApk&&'serviceWorker' in navigator&&/^http/.test(location.protocol))window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+var ask=null,how=$('#whow'),ios=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;});
+window.addEventListener('appinstalled',function(){ask=null;how.textContent='Installed. Look for the PopperzIn icon on your home screen or in your apps.';});
+$('#winst').addEventListener('click',function(){
+  if(ask){var a=ask;ask=null;a.prompt();return;}
+  how.textContent=ios?'On iPhone or iPad: open this page in Safari, tap the Share button, then tap Add to Home Screen.'
+    :/Android/.test(UA)?'Open your browser\u2019s menu, then tap Install app or Add to Home screen.'
+    :'In Chrome or Edge, use the install icon at the right of the address bar. In Safari on a Mac, choose File, then Add to Dock.';
+});
+
+/* ---------- opening film: 9 seconds, plays by itself once ---------- */
+var CUT=[0,1.7,3.1,4.4,5.5,7,9],SAY=['Rockets','Flower pots','Ground chakkars','Sparklers','Multi-shot cakes','PopperzIn'];
+var v=$('#hv'),pp=$('#pp'),now=$('#now'),pic=$('#pic'),seg=$$('#meter b'),H=window.HERO||{auto:false,o:'p'};
+var state='idle',stopAt=9,scene=-1,raf=0,ready=null,lite=false,away=false;
+(function(){var c=navigator.connection||{};lite=/3g/.test(c.effectiveType||'')||(c.downlink&&c.downlink<1.5)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||false;})();
+function still(n){var s=pic.parentNode.querySelector('source');if(s)s.srcset='media/intro/'+n+'-l.webp';pic.src='media/intro/'+n+'-p.webp';}
+function label(){pp.textContent=state==='playing'?'Pause':state==='paused'?'Continue':state==='loading'?'Loading':ready&&v.currentTime>0?'Play again':'Play 3D film';}
+function set(s){state=s;hero.classList.toggle('playing',s!=='idle'&&s!=='done');label();}
+/* the whole film is fetched before it starts, so it can never stop half way to load */
+function get(){
+  if(ready)return ready;
+  var src='media/intro/popperzin-intro-'+H.o+(lite?'-lite':'')+'.mp4';
+  ready=(window.fetch&&window.URL&&URL.createObjectURL?fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){return URL.createObjectURL(new Blob([b],{type:'video/mp4'}));}):Promise.resolve(src)).then(function(u){
+    return new Promise(function(ok,no){v.onloadeddata=function(){v.onloadeddata=null;ok();};v.onerror=function(){no();};v.preload='auto';v.muted=true;v.src=u;v.load();setTimeout(ok,2500);});});
+  ready.catch(function(){ready=null;});
+  return ready;
+}
+function meter(t){for(var i=0;i<6;i++){var x=(t-CUT[i])/(CUT[i+1]-CUT[i]);seg[i].style.transform='scaleX('+(x<0?0:x>1?1:x)+')';}
+  var s=0;while(s<5&&t>=CUT[s+1]-.02)s++;if(s!==scene){scene=s;now.textContent=SAY[s];}}
+function loop(){raf=0;if(state!=='playing')return;var t=v.currentTime;meter(t);if(stopAt<9&&t>=stopAt){v.pause();set('held');label();return;}raf=requestAnimationFrame(loop);}
+function finish(){meter(9);still('end');set('done');}
+function run(from,to){
+  stopAt=to;set('loading');var tok=run.n=(run.n||0)+1;
+  return get().then(function(){if(tok!==run.n)return;if(Math.abs(v.currentTime-from)>.01)v.currentTime=from;
+    var p=v.play();return Promise.resolve(p).then(function(){if(tok!==run.n)return;hero.classList.add('live');set('playing');if(!raf)loop();});
+  }).catch(function(){if(tok!==run.n)return;hero.classList.remove('live');still('end');scene=-1;set('idle');});
+}
+v.addEventListener('ended',function(){
+  var q=v.getVideoPlaybackQuality&&v.getVideoPlaybackQuality();
+  finish();
+  /* a phone that had to drop many pictures gets the lighter film next time */
+  if(!lite&&q&&q.totalVideoFrames>100&&q.droppedVideoFrames/q.totalVideoFrames>.2){lite=true;ready=null;}
+});
+pp.addEventListener('click',function(){
+  if(state==='playing'){v.pause();set('paused');}
+  else if(state==='paused'){v.play();set('playing');loop();}
+  else if(state!=='loading')run(0,9);
+});
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-scene]');if(!b)return;var i=+b.getAttribute('data-scene');
+  hero.scrollIntoView();pp.focus({preventScroll:true});run(CUT[i]+.02,CUT[i+1]-.12);});
+if(window.IntersectionObserver)new IntersectionObserver(function(en){var on=en[en.length-1].isIntersecting;
+  if(!on&&state==='playing'){v.pause();away=true;set('paused');}else if(on&&away){away=false;if(state==='paused'){v.play();set('playing');loop();}}},{threshold:.15}).observe(hero);
+if(H.auto){run(0,9);
+  /* on a very slow line do not keep people waiting */
+  setTimeout(function(){if(state==='loading'){run.n++;still('end');set('idle');}},7000);
+}else label();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Builds the unsigned Android app and puts it on the apk-build branch.
+# It is signed outside GitHub, so the signing key never enters this public repository.
+name: Android app
+on:
+  push:
+    branches: [apk-source]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - run: android/build.sh 2>&1 | tee build.log
+      - if: always()
+        run: |
+          mkdir -p /tmp/o && cp build.log android/out/popperzin-unsigned.apk android/out/apksigner.jar /tmp/o/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan apk-build && git rm -rfq --cached . && rm -rf ./* && cp /tmp/o/* .
+          git add -f build.log *.apk *.jar 2>/dev/null || git add -f build.log
+          git commit -qm "Unsigned Android build" && git push -f origin apk-build

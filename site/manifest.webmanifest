@@ -1,0 +1,19 @@
+{
+  "id": "popperzin",
+  "name": "PopperzIn crackers",
+  "short_name": "PopperzIn",
+  "description": "See the crackers in 3D, make a list and send an enquiry to the shop.",
+  "start_url": "./?from=webapp",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07090a",
+  "theme_color": "#07090a",
+  "lang": "en-IN",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
