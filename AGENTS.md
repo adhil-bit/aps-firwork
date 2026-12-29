@@ -116,7 +116,8 @@ To make a new version: raise `versionCode` in `android/AndroidManifest.xml`, pus
 
 ## Not done yet
 
-- [ ] `CLOUDFLARE_API_TOKEN` and `ADMIN_SETUP_CODE` in Vercel, then Redeploy, then make the owner's login at `/admin`
+- [x] The three settings are in Vercel (29 December 2026)
+- [ ] Make the owner's login at `/admin`
 - [ ] Try the real database: add a product with a photo, send a test enquiry (so far tested only on the fake Cloudflare)
 - [ ] Phone, WhatsApp, address and opening hours (dashboard, Shop)
 - [ ] The shop's own product photos, names, variants, combos
