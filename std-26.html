@@ -566,7 +566,7 @@ function draw(){
   if(a<0&&b<0){if(firstOK&&shown<0&&s===0){blit(first,1,0);ctx.globalAlpha=1;if(fading){fading=false;cv.style.opacity='';}}return;}
   if(a<0)a=b;if(b<0)b=a;var t=b>a?(cur-a)/(b-a):0;t=t<0?0:t>1?1:t;
   /* neighbouring frames melt into each other; a wider gap switches instead, so nothing shows double */
-  if(b-a>1)t=t<0.5?0:1;else{t=(t-0.15)/0.7;t=t<0?0:t>1?1:t;}
+  if(b-a>1)t=t<0.5?0:1;else{t=(t-0.3)/0.4;t=t<0?0:t>1?1:t;}
   var key=a+t+(b-a)*1000+cur*1e-3;if(key===lastDraw)return;
   blit(drawable(a),1,a);if(t>0.01&&b!==a)blit(drawable(b),t,b);
   /* scenes change through black */
