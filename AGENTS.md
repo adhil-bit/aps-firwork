@@ -32,7 +32,8 @@ PopperzIn is a firecracker shop in India. This repository holds its website, its
 - **Fonts:** Poppins for everything, headings in SemiBold. The wide letters belong to the logo only; the owner did not like them for headings (30 December 2026).
 - **Colours:** green `#17803a` on white, `#55cc72` on dark `#0a0f0c`, soft yellow `#fbf6cf` for the enquiry part. All set as variables at the top of `index.html` and `admin.css`.
 - Realistic 3D motion; the opening film stays **under 10 seconds** and must never lag.
-- Dashboard has a **left side menu** with an outlined active item. On phones it opens from the menu button.
+- Dashboard look (30 December 2026, after a picture from the owner): floating rounded bars. On top the logo, the most used pages and the tools (add product, sun and moon switch, search, bell, shop); at the left a **rail of icons**, the active one in a filled circle; on phones the rail is a bar at the bottom. Then number cards, a line chart and a ring chart.
+- The dashboard numbers are real enquiries. Money there is an **estimate from the private shop prices**, never called sales, revenue or orders. Chart colours `--c1` to `--c7` were checked for colour-blind readers; keep their order.
 - The owner works on a phone. Check every change at 390 and 360 px wide, with no sideways scroll. Plain, short English.
 
 ## Folders
@@ -53,7 +54,7 @@ api/                  Vercel functions, Node 22, no npm packages
   admin/[action].js   everything behind the dashboard
   _lib/               db (Cloudflare D1), auth, http helpers, catalogue rules
 android/              Android app source (one WebView activity), build.sh, README
-tools/test/           local server, fake Cloudflare and 60 server checks
+tools/test/           local server, fake Cloudflare and 62 server checks
 tools/film3d/         C ray marcher that rendered the 3D film
 tools/sample-catalogue.json   the sample products, variants, modifiers and combos put into the live dashboard on 29 December 2026
 vercel.json           output folder, /admin address, security headers
@@ -95,7 +96,7 @@ The product list is one JSON document in table `pz_doc`:
 | `GET /api/catalogue` | everyone | products, combos, modifiers, shop details |
 | `POST /api/enquiry` `{name,phone,message,lines[{kind,id,variant,options["modifier:option"],qty}]}` | everyone | saves an enquiry; 8 an hour for one address |
 | `GET /api/image/<id>` | everyone | photo |
-| `/api/admin/session, setup, login, logout, password, catalogue, enquiries, image` | owner | needs the header `X-Admin: 1`, and the sign-in cookie except for session, setup and login |
+| `/api/admin/session, setup, login, logout, password, catalogue, enquiries, stats, image` | owner | needs the header `X-Admin: 1`, and the sign-in cookie except for session, setup and login |
 
 Sign-in: scrypt password, HttpOnly SameSite=Strict cookie for 7 days, limits on wrong tries.
 
@@ -104,7 +105,7 @@ Sign-in: scrypt password, HttpOnly SameSite=Strict cookie for 7 days, limits on 
 ```
 git clone https://github.com/adhil-bit/aps-firwork
 cd aps-firwork
-tools/test/run.sh          # runs the 60 server checks
+tools/test/run.sh          # runs the 62 server checks
 tools/test/run.sh serve    # website and dashboard at http://127.0.0.1:8200 (setup code: test-code-123)
 ```
 

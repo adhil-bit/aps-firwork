@@ -10,7 +10,7 @@
   var ILAB = { active: 'Active', soldout: 'Sold out', hidden: 'Hidden' };
   var PRIVATE = 'Shop price, not shown on the website';
   var PAGES = [
-    { id: 'home', label: 'Home', icon: 'home' },
+    { id: 'home', label: 'Dashboard', icon: 'grid' },
     { id: 'enquiries', label: 'Enquiries', icon: 'inbox' },
     { id: 'products', label: 'Products', icon: 'box' },
     { id: 'combos', label: 'Combos', icon: 'layers' },
@@ -18,6 +18,7 @@
     { id: 'shop', label: 'Shop', icon: 'shop' }
   ];
   var ICONS = {
+    grid: 'M4 4h6.5v6.5H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z', rupee: 'M7 4h10M7 9h10M7 4h3a5 5 0 010 10H7l7 6', clock: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3.500 2', users: 'M9 4a4 4 0 100 8 4 4 0 000-8zM2 20c0-4 3-6 7-6s7 2 7 6M16 4.500a4 4 0 010 7M18 14.500c2.500.700 4 2.500 4 5.500',
     home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
     inbox: 'M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5',
     box: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
@@ -178,6 +179,7 @@
       var q = 'enquiries?status=' + encodeURIComponent(p.status || 'all') + '&q=' + encodeURIComponent(p.q || '') + '&before=' + encodeURIComponent(p.before == null ? '' : p.before);
       return authed(req('GET', q));
     },
+    stats: function () { return authed(req('GET', 'stats')); },
     patchEnquiry: function (b) { return authed(req('PATCH', 'enquiries', b)); },
     deleteEnquiry: function (id) { return authed(req('DELETE', 'enquiries', { id: id })); },
     uploadImage: function (blob) {
@@ -223,6 +225,10 @@
       });
       var page = list.slice(0, 30);
       return later({ list: page, next: list.length > 30 ? page[29].createdAt : null, counts: counts });
+    },
+    stats: function () {
+      var from = Date.now() - 62 * 864e5;
+      return later({ rows: demoRead().enquiries.filter(function (e) { return e.createdAt > from; }).map(function (e) { return { t: e.createdAt, s: e.status, who: String(e.phone).replace(/\D/g, '').slice(-10), lines: e.lines || [] }; }) });
     },
     patchEnquiry: function (b) {
       var d = demoRead(), e = byId(d.enquiries, b.id);
@@ -892,50 +898,178 @@
   function pageHead(title, sub, acts) { return h('div', { class: 'ph' }, h('div', null, h('h1', null, title), sub ? h('p', null, sub) : null), acts ? h('div', { class: 'ph-acts' }, acts) : null); }
 
   var homeData = null;
+  /* numbers for the dashboard, worked out here from the last 62 days of enquiries */
+  var DAY = 864e5, statRows = null, statErr = '';
+  function dayStart(back) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - back); return d.getTime(); }
+  function between(from, to) { return (statRows || []).filter(function (e) { return e.t >= from && e.t < to; }); }
+  function lastDays(n, skip) { return between(dayStart(n - 1 + (skip || 0)), dayStart((skip || 0) - 1)); }
+  function worth(rows) { return rows.reduce(function (s, e) { return e.s === 'cancelled' ? s : s + e.lines.reduce(function (a, l) { return a + (typeof l.price === 'number' ? l.price * l.qty : 0); }, 0); }, 0); }
+  function people(rows) { var o = {}; rows.forEach(function (e) { o[e.who] = 1; }); return Object.keys(o); }
+  function svg(tag, attrs, kids) {
+    var e = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function (k) { if (k) e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k); }); return e;
+  }
+  function delta(now, before, words, money) {
+    var d = now - before, txt = d === 0 ? 'Same' : (money ? rupee(Math.abs(d)) : String(Math.abs(d))) + (d > 0 ? ' more' : ' fewer');
+    if (d !== 0 && money) txt = rupee(Math.abs(d)) + (d > 0 ? ' more' : ' less');
+    return [h('span', { class: 'delta' + (d > 0 ? ' up' : d < 0 ? ' dn' : '') }, d ? icon(d > 0 ? 'up' : 'down') : null, h('span', { style: d ? null : 'padding-left:3px' }, txt)), h('small', null, d ? words : words.replace('than', 'as'))];
+  }
+  function kpi(o) {
+    return h('section', { class: 'kpi', style: '--k:var(--' + o.color + ')' },
+      h('div', { class: 'k-top' }, h('span', { class: 'k-ic' }, icon(o.icon)), h('h2', null, o.href ? h('a', { href: o.href, onclick: o.onclick || null }, o.title) : o.title)),
+      h('div', { class: 'k-now' }, h('b', null, o.value), o.extra || null),
+      h('dl', { class: 'k-sub' }, o.sub.map(function (x) { return h('div', null, h('dt', null, x[0]), h('dd', null, x[1])); })),
+      o.note ? h('p', { class: 'k-note' }, o.note) : null);
+  }
+  /* a smooth line that never dips below or above its points */
+  function curve(p) {
+    if (p.length < 2) return '';
+    var n = p.length, m = [], s = [], i, d = 'M' + p[0].join(' ');
+    for (i = 0; i < n - 1; i++) s.push((p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]));
+    for (i = 0; i < n; i++) m.push(i === 0 ? s[0] : i === n - 1 ? s[n - 2] : s[i - 1] * s[i] <= 0 ? 0 : 2 * s[i - 1] * s[i] / (s[i - 1] + s[i]));
+    for (i = 0; i < n - 1; i++) { var w = (p[i + 1][0] - p[i][0]) / 3; d += 'C' + [p[i][0] + w, p[i][1] + m[i] * w, p[i + 1][0] - w, p[i + 1][1] - m[i + 1] * w, p[i + 1][0], p[i + 1][1]].map(function (v) { return Math.round(v * 10) / 10; }).join(' '); }
+    return d;
+  }
+  function lineChart(host, now, before, days) {
+    var n = now.length, W = Math.max(280, host.clientWidth || 600), H = W < 520 ? 220 : 300, L = 34, R = 22, T = 12, B = 34;
+    var top = Math.max(4, Math.max.apply(null, now.concat(before))), step = Math.ceil(top / 4); top = step * 4;
+    function X(i) { return L + (W - L - R) * i / (n - 1); } function Y(v) { return T + (H - T - B) * (1 - v / top); }
+    var kids = [], i, every = n > 7 ? (W < 520 ? 7 : 4) : 1, id = uid();
+    for (i = 0; i <= 4; i++) kids.push(svg('line', { class: 'g', x1: L, x2: W - R, y1: Y(i * step), y2: Y(i * step) }), svg('text', { x: L - 12, y: Y(i * step) + 4.5, 'text-anchor': 'end' }, [String(i * step)]));
+    for (i = n - 1; i >= 0; i -= every) kids.push(svg('text', { x: X(i), y: H - 8, 'text-anchor': n > 7 && i === n - 1 ? 'end' : 'middle', class: i === n - 1 ? 'on' : '' }, [i === n - 1 ? 'Today' : n > 7 ? days[i].toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : days[i].toLocaleDateString('en-IN', { weekday: 'short' })]));
+    var pa = now.map(function (v, k) { return [X(k), Y(v)]; }), pb = before.map(function (v, k) { return [X(k), Y(v)]; }), d = curve(pa);
+    kids.push(svg('defs', {}, [svg('linearGradient', { id: id, x1: 0, x2: 0, y1: 0, y2: 1 }, [svg('stop', { offset: 0, style: 'stop-color:var(--accent);stop-opacity:.22' }), svg('stop', { offset: 1, style: 'stop-color:var(--accent);stop-opacity:0' })])]),
+      svg('path', { d: d + 'L' + X(n - 1) + ' ' + Y(0) + 'L' + X(0) + ' ' + Y(0) + 'Z', fill: 'url(#' + id + ')' }), svg('path', { class: 'p', d: curve(pb) }), svg('path', { class: 'a', d: d }));
+    if (n <= 7) pa.forEach(function (q) { kids.push(svg('circle', { class: 'd', cx: q[0], cy: q[1], r: 5 })); });
+    var hair = svg('line', { class: 'x', y1: T, y2: Y(0), visibility: 'hidden' }), dot = svg('circle', { class: 'd', r: 6, visibility: 'hidden' }); kids.push(hair, dot);
+    var sum = function (a) { return a.reduce(function (s, v) { return s + v; }, 0); };
+    var el = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, tabindex: 0, role: 'img', 'aria-label': 'Enquiries a day. Last ' + n + ' days: ' + sum(now) + '. The ' + n + ' days before: ' + sum(before) + '. Use the left and right arrow keys to read each day.' }, kids);
+    var tip = h('div', { class: 'tip', role: 'status', hidden: true }), at = -1;
+    function show(k) {
+      at = Math.max(0, Math.min(n - 1, k)); hair.setAttribute('x1', X(at)); hair.setAttribute('x2', X(at)); hair.setAttribute('visibility', 'visible'); dot.setAttribute('cx', X(at)); dot.setAttribute('cy', Y(now[at])); dot.setAttribute('visibility', 'visible');
+      tip.textContent = ''; add(tip, [h('b', null, days[at].toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })), plural(now[at], 'enquiry', 'enquiries'), h('br'), n + ' days before: ' + before[at]]); tip.hidden = false;
+      var x = X(at) * host.clientWidth / W, w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(host.clientWidth - w, x < host.clientWidth / 2 ? x + 14 : x - w - 14)) + 'px';
+    }
+    function hide() { at = -1; tip.hidden = true; hair.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); }
+    el.addEventListener('pointermove', function (e) { var b = el.getBoundingClientRect(); show(Math.round(((e.clientX - b.left) * W / b.width - L) / (W - L - R) * (n - 1))); });
+    el.addEventListener('pointerdown', function (e) { var b = el.getBoundingClientRect(); show(Math.round(((e.clientX - b.left) * W / b.width - L) / (W - L - R) * (n - 1))); });
+    el.addEventListener('pointerleave', hide); el.addEventListener('blur', hide);
+    el.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(at < 0 ? n - 1 : at + (e.key === 'ArrowLeft' ? -1 : 1)); } else if (e.key === 'Escape') hide(); });
+    host.textContent = ''; host.appendChild(el); host.appendChild(tip);
+    if (!sum(now) && !sum(before)) host.appendChild(h('p', { class: 'none' }, 'No enquiries in this time. The line starts with the first one.'));
+  }
+  /* what was asked for, by category; a category keeps its colour whatever the period */
+  function asked(rows) {
+    var d = S.doc, names = d.categories.slice(0, 6).map(function (c, i) { return { id: c.id, name: c.name, color: 'c' + (i + 1), n: 0 }; });
+    var combos = { name: 'Combos', color: 'c7', n: 0 }, other = { name: 'Other', color: 'c0', n: 0 };
+    rows.forEach(function (e) { e.lines.forEach(function (l) {
+      if (l.kind === 'combo') { combos.n += l.qty; return; }
+      var it = byId(d.items, l.id), c = it && names.filter(function (x) { return x.id === it.category; })[0]; (c || other).n += l.qty;
+    }); });
+    return names.concat([combos, other]).filter(function (x) { return x.n > 0; });
+  }
+  function ringChart(host, list) {
+    var total = list.reduce(function (s, x) { return s + x.n; }, 0), C = 2 * Math.PI * 50, gap = list.length > 1 ? 2.2 : 0, at = 0;
+    var parts = list.map(function (x) { var len = C * x.n / total, c = svg('circle', { cx: 60, cy: 60, r: 50, style: 'stroke:var(--' + x.color + ')', 'stroke-dasharray': Math.max(.6, len - gap) + ' ' + C, 'stroke-dashoffset': -at }, [svg('title', {}, [x.name + ': ' + x.n])]); at += len; return c; });
+    if (!total) parts = [svg('circle', { cx: 60, cy: 60, r: 50, style: 'stroke:var(--sunk)' })];
+    host.textContent = '';
+    add(host, [h('div', { class: 'ring', role: 'img', 'aria-label': total ? 'Total ' + total + ' pieces: ' + list.map(function (x) { return x.name + ' ' + x.n; }).join(', ') : 'Nothing asked for yet' }, svg('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true' }, parts), h('div', null, h('b', null, String(total)), h('small', null, total ? 'pieces' : 'Nothing yet'))),
+      total ? h('ul', { class: 'parts' }, list.slice().sort(function (a, b) { return b.n - a.n; }).map(function (x) { return h('li', null, h('i', { style: 'background:var(--' + x.color + ')' }), h('span', null, x.name), h('b', null, String(x.n)), h('em', null, Math.round(100 * x.n / total) + '%')); })) : null]);
+  }
+
+  var homeSize = null;
   function pageHome(main, reload) {
-    var d = S.doc, callList = h('div');
-    var active = d.items.filter(function (i) { return i.status === 'active'; }).length, sold = d.items.filter(function (i) { return i.status === 'soldout'; }).length, hid = d.items.filter(function (i) { return i.status === 'hidden'; }).length;
+    var d = S.doc, callList = h('div'), cards = h('div', { class: 'kpis' }), plot = h('div', { class: 'plot' }), sums = h('div', { class: 'sums' }), tbl = h('details', { class: 'astable' }), ring = h('div');
+    if (!S.ui.span) S.ui.span = 7; if (!S.ui.ring) S.ui.ring = 30;
+    function num(f) { return statRows ? f() : '\u2026'; }
+    function drawCards() {
+      var c = homeData && !homeData.error ? homeData.counts : null, today = lastDays(1), yest = lastDays(1, 1), week = lastDays(7), prev = lastDays(7, 7), month = lastDays(30);
+      var old = homeData && homeData.oldest, ps = people(week), seen = people(between(0, dayStart(6))), back = ps.filter(function (p) { return seen.indexOf(p) > -1; }).length;
+      function cnt(s) { return d.items.filter(function (i) { return i.status === s; }).length; }
+      function cv(k) { return c ? String(c[k] || 0) : '\u2026'; }
+      cards.textContent = '';
+      add(cards, [
+        kpi({ title: 'Enquiries today', icon: 'inbox', color: 'c1', href: '#enquiries', onclick: function () { S.ui.enqStatus = 'all'; S.ui.enqQ = ''; }, value: num(function () { return String(today.length); }), extra: statRows ? delta(today.length, yest.length, 'than yesterday') : null,
+          sub: [['7 days', num(function () { return String(week.length); })], ['30 days', num(function () { return String(month.length); })], ['Per day', num(function () { return String(Math.round(month.length / 3) / 10); })]] }),
+        kpi({ title: 'Estimate today', icon: 'rupee', color: 'c6', value: num(function () { return rupee(worth(today)); }), extra: statRows ? delta(worth(today), worth(yest), 'than yesterday. Not sales.', true) : null,
+          sub: [['7 days', num(function () { return rupee(worth(week)); })], ['30 days', num(function () { return rupee(worth(month)); })]] }),
+        kpi({ title: 'Waiting for a call', icon: 'clock', color: 'c2', href: '#enquiries', onclick: function () { S.ui.enqStatus = 'new'; S.ui.enqQ = ''; }, value: cv('new'), extra: old ? h('small', null, 'Oldest: ' + when(old)) : null,
+          sub: [['Contacted', cv('contacted')], ['Ready', cv('ready')], ['Done', cv('done')]] }),
+        kpi({ title: 'Customers, 7 days', icon: 'users', color: 'c7', value: num(function () { return String(ps.length); }), extra: statRows ? delta(ps.length, people(prev).length, 'than 7 days before') : null,
+          sub: [['New', num(function () { return String(ps.length - back); })], ['Came back', num(function () { return String(back); })]] }),
+        kpi({ title: 'Products on the website', icon: 'box', color: 'c3', href: '#products', value: String(cnt('active')), sub: [['Sold out', String(cnt('soldout'))], ['Hidden', String(cnt('hidden'))], ['Combos', String(d.combos.filter(function (x) { return x.status === 'active'; }).length)]] })
+      ]);
+    }
+    function perDay(n, skip) { var a = [], i; for (i = n - 1; i >= 0; i--) a.push(between(dayStart(i + skip), dayStart(i + skip - 1)).length); return a; }
+    function drawChart() {
+      var n = S.ui.span, now = perDay(n, 0), before = perDay(n, n), days = now.map(function (_, i) { return new Date(dayStart(n - 1 - i)); });
+      if (!statRows) { plot.textContent = ''; add(plot, statErr ? h('div', { class: 'alert', role: 'alert' }, h('p', null, 'Could not load the numbers. ' + statErr), h('button', { type: 'button', class: 'btn', onclick: function () { statErr = ''; fetchHome(); drawChart(); } }, 'Try again')) : h('p', { class: 'empty', role: 'status' }, 'Loading\u2026')); return; }
+      lineChart(plot, now, before, days);
+      var a = now.reduce(function (s, v) { return s + v; }, 0), b = before.reduce(function (s, v) { return s + v; }, 0);
+      sums.textContent = ''; add(sums, [h('dl', null, h('div', null, h('dt', null, 'Last ' + n + ' days'), h('dd', null, String(a))), h('div', null, h('dt', null, n + ' days before'), h('dd', null, String(b))), h('div', null, h('dt', null, 'Change'), h('dd', null, b ? (a >= b ? '+' : '\u2212') + Math.abs(Math.round(100 * (a - b) / b)) + '%' : '\u2013'))),
+        h('div', { class: 'legend' }, h('span', null, h('i'), 'Last ' + n + ' days'), h('span', null, h('i', { class: 'pv' }), n + ' days before'))]);
+      var open = tbl.open; tbl.textContent = ''; tbl.open = open;
+      add(tbl, [h('summary', null, 'Show as a table'), h('table', null, h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Day'), h('th', { scope: 'col' }, 'Enquiries'), h('th', { scope: 'col' }, n + ' days before'))), h('tbody', null, now.map(function (v, i) { return h('tr', null, h('th', { scope: 'row' }, days[i].toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })), h('td', null, String(v)), h('td', null, String(before[i]))); }).reverse()))]);
+    }
+    function drawRing() { ringChart(ring, asked(lastDays(S.ui.ring))); }
     function drawCalls() {
       callList.textContent = '';
       if (!homeData) { add(callList, h('p', { class: 'empty', role: 'status' }, 'Loading enquiries\u2026')); return; }
       if (homeData.error) { add(callList, h('div', { class: 'alert', role: 'alert' }, h('p', null, 'Could not load enquiries. ' + homeData.error), h('button', { type: 'button', class: 'btn', onclick: function () { homeData = null; drawCalls(); fetchHome(); } }, 'Try again'))); return; }
       var n = homeData.counts.new || 0;
       if (!homeData.list.length) add(callList, h('p', { class: 'empty' }, 'No new enquiries. Nobody is waiting for a call.'));
-      else add(callList, [h('ul', { class: 'list' }, homeData.list.slice(0, 6).map(enqRow)),
-        n > 6 ? h('p', { style: 'margin-top:8px' }, h('a', { class: 'linkbtn', href: '#enquiries' }, 'See all ' + n + ' new enquiries')) : null]);
-      var c = homeData.counts, box = $('home-counts');
-      if (box) { box.textContent = ''; add(box, [['new', 'New'], ['contacted', 'Contacted'], ['ready', 'Ready to collect']].map(function (x) {
-        return h('a', { class: 'count', href: '#enquiries', onclick: function () { S.ui.enqStatus = x[0]; S.ui.enqQ = ''; } }, h('b', null, String(c[x[0]] || 0)), h('span', null, x[1]));
-      })); }
+      else add(callList, [h('ul', { class: 'list' }, homeData.list.slice(0, 6).map(enqRow)), n > 6 ? h('p', { style: 'margin-top:8px' }, h('a', { class: 'linkbtn', href: '#enquiries' }, 'See all ' + n + ' new enquiries')) : null]);
     }
+    function draw() { drawCards(); drawChart(); drawRing(); drawCalls(); }
     function fetchHome() {
-      api.enquiries({ status: 'new', q: '' }).then(function (r) { homeData = { list: r.list || [], counts: r.counts || {} }; setNewCount(homeData.counts); },
-        function (e) { homeData = { error: e.message, list: [], counts: {} }; }).then(function () { if (route() === 'home') drawCalls(); });
+      function here() { return route() === 'home' && main.contains(cards); }
+      api.enquiries({ status: 'new', q: '' }).then(function (r) { var l = r.list || []; homeData = { list: l, counts: r.counts || {}, oldest: l.length && !r.next ? l[l.length - 1].createdAt : null }; setNewCount(homeData.counts); },
+        function (e) { homeData = { error: e.message, list: [], counts: {} }; }).then(function () { if (here()) { drawCalls(); drawCards(); } });
+      api.stats().then(function (r) { statRows = r.rows || []; statErr = ''; }, function (e) { statErr = e.message; }).then(function () { if (here()) { drawCards(); drawChart(); drawRing(); } });
     }
+    var spans = h('div', { class: 'pick2', role: 'group', 'aria-label': 'Time shown' }, [[7, '7 days'], [30, '30 days']].map(function (x) {
+      return h('button', { type: 'button', 'aria-pressed': S.ui.span === x[0] ? 'true' : 'false', 'data-fk': 'span-' + x[0], onclick: function (e) { S.ui.span = x[0]; [].forEach.call(spans.children, function (b) { b.setAttribute('aria-pressed', b === e.currentTarget ? 'true' : 'false'); }); drawChart(); } }, x[1]); }));
+    var ringPick = h('select', { class: 'when2', 'aria-label': 'Time for what people ask for', onchange: function () { S.ui.ring = Number(ringPick.value); drawRing(); } }, [[1, 'Today'], [7, '7 days'], [30, '30 days']].map(function (x) { return h('option', { value: x[0], selected: S.ui.ring === x[0] }, x[1]); }));
     var todo = [];
     if (!d.shop.phone) todo.push('The shop phone number is not set.');
+    if (!d.shop.whatsapp) todo.push('The WhatsApp number is not set.');
     if (!d.shop.address) todo.push('The shop address is not set.');
-    add(main, [
-      pageHead('Home', S.mode === 'demo' ? 'Demo shop desk.' : (S.email ? 'Signed in as ' + S.email : null)),
-      h('div', { class: 'home-grid' },
-        h('section', { class: 'card callcard', 'aria-labelledby': 'h-call' }, h('div', { class: 'card-head' }, h('h2', { id: 'h-call' }, 'Waiting for a call'), h('a', { class: 'linkbtn', href: '#enquiries' }, 'All enquiries')), callList),
-        h('div', { class: 'side-stack' },
-          h('section', { class: 'card', 'aria-labelledby': 'h-enq' }, h('h2', { id: 'h-enq' }, 'Enquiries'), h('div', { class: 'counts', id: 'home-counts', style: 'margin-top:8px' }, h('p', { class: 'note' }, '\u2026'))),
-          h('section', { class: 'card', 'aria-labelledby': 'h-cat' }, h('h2', { id: 'h-cat' }, 'Catalogue'),
-            h('div', { class: 'counts', style: 'margin-top:8px' },
-              h('a', { class: 'count', href: '#products' }, h('b', null, String(active)), h('span', null, 'Products on the website')),
-              h('a', { class: 'count', href: '#products' }, h('b', null, String(sold)), h('span', null, 'Sold out')),
-              h('a', { class: 'count', href: '#combos' }, h('b', null, String(d.combos.length)), h('span', null, d.combos.length === 1 ? 'Combo' : 'Combos'))),
-            hid ? h('p', { class: 'note', style: 'margin-top:8px' }, plural(hid, 'product') + ' hidden from the website.') : null),
-          h('section', { class: 'card', 'aria-labelledby': 'h-add' }, h('h2', { id: 'h-add' }, 'Quick add'),
-            h('div', { class: 'quick', style: 'margin-top:8px' },
-              h('button', { type: 'button', class: 'btn', 'data-fk': 'qa-p', onclick: function () { editProduct(null); } }, icon('plus'), 'Add a product'),
-              h('button', { type: 'button', class: 'btn', 'data-fk': 'qa-c', onclick: function () { editCombo(null); } }, icon('plus'), 'Add a combo'),
-              h('button', { type: 'button', class: 'btn', 'data-fk': 'qa-m', onclick: function () { editModifier(null); } }, icon('plus'), 'Add a modifier'))),
-          todo.length ? h('section', { class: 'card', 'aria-labelledby': 'h-todo' }, h('h2', { id: 'h-todo' }, 'To finish'), h('ul', { class: 'uselist' }, todo.map(function (t) { return h('li', null, t); })), h('p', { style: 'margin-top:6px' }, h('a', { class: 'linkbtn', href: '#shop' }, 'Open shop details'))) : null))
+    add(main, [h('h1', { class: 'vh' }, 'Dashboard'), cards,
+      h('div', { class: 'dash' },
+        h('section', { class: 'card', 'aria-labelledby': 'h-ch' }, h('div', { class: 'card-head' }, h('div', null, h('h2', { id: 'h-ch' }, 'Enquiries a day'), h('p', null, 'Compared with the days before')), spans), plot, sums, tbl),
+        h('section', { class: 'card', 'aria-labelledby': 'h-as' }, h('div', { class: 'card-head' }, h('h2', { id: 'h-as' }, 'What people ask for'), ringPick), ring),
+        h('section', { class: 'card', 'aria-labelledby': 'h-call' }, h('div', { class: 'card-head' }, h('h2', { id: 'h-call' }, 'Waiting for a call'), h('a', { class: 'linkbtn', href: '#enquiries' }, 'All enquiries')), callList),
+        h('section', { class: 'card', 'aria-labelledby': 'h-add' }, h('h2', { id: 'h-add' }, 'Quick add'),
+          h('div', { class: 'quick' },
+            h('button', { type: 'button', class: 'btn', 'data-fk': 'qa-p', onclick: function () { editProduct(null); } }, icon('plus'), 'Add a product'),
+            h('button', { type: 'button', class: 'btn', 'data-fk': 'qa-c', onclick: function () { editCombo(null); } }, icon('plus'), 'Add a combo'),
+            h('button', { type: 'button', class: 'btn', 'data-fk': 'qa-m', onclick: function () { editModifier(null); } }, icon('plus'), 'Add a modifier')),
+          todo.length ? h('div', { style: 'margin-top:20px' }, h('h2', null, 'To finish'), h('ul', { class: 'uselist' }, todo.map(function (t) { return h('li', null, t); })), h('p', { style: 'margin-top:6px' }, h('a', { class: 'linkbtn', style: 'padding-left:0', href: '#shop' }, 'Open shop details'))) : null))
     ]);
-    drawCalls();
-    if (!homeData || reload) fetchHome();
+    draw();
+    if (homeSize) homeSize.disconnect();
+    if (window.ResizeObserver) { var w0 = plot.clientWidth; homeSize = new ResizeObserver(function () { if (!main.contains(plot)) { homeSize.disconnect(); return; } if (Math.abs(plot.clientWidth - w0) > 3) { w0 = plot.clientWidth; if (statRows) drawChart(); } }); homeSize.observe(plot); }
+    if (!homeData || !statRows || reload) fetchHome();
+  }
+
+  /* search everything */
+  function findAll() {
+    if (!S.doc || document.querySelector('dialog.find')) return;
+    var list = h('ul'), timer, turn = 0, input = h('input', { type: 'search', placeholder: 'Search products, combos or customers', 'aria-label': 'Search', maxlength: 60, onkeydown: function (e) { if (e.key === 'Escape') { e.preventDefault(); drop(d); } }, oninput: function () { draw([]); clearTimeout(timer); timer = setTimeout(ask2, 300); } });
+    var d = h('dialog', { class: 'ask find', 'aria-label': 'Search' }, h('div', { class: 'find-top' }, h('div', { class: 'search' }, icon('search'), input), h('button', { type: 'button', class: 'ib', 'aria-label': 'Close search', onclick: function () { drop(d); } }, icon('x'))), list);
+    function line(name, kind, run) { return h('li', null, h('button', { type: 'button', onclick: function () { drop(d); run(); } }, h('b', null, name), h('span', null, kind))); }
+    function draw(found) {
+      var q = input.value.trim().toLowerCase(), out = []; list.textContent = ''; if (!q) return;
+      function hit(x) { return x.name.toLowerCase().indexOf(q) > -1; }
+      S.doc.items.filter(hit).slice(0, 6).forEach(function (x) { out.push(line(x.name, 'Product', function () { location.hash = '#products'; editProduct(x.id); })); });
+      S.doc.combos.filter(hit).slice(0, 4).forEach(function (x) { out.push(line(x.name, 'Combo', function () { location.hash = '#combos'; editCombo(x.id); })); });
+      S.doc.modifiers.filter(hit).slice(0, 3).forEach(function (x) { out.push(line(x.name, 'Modifier', function () { location.hash = '#modifiers'; editModifier(x.id); })); });
+      found.slice(0, 6).forEach(function (e) { out.push(line(e.name || 'No name', ELAB[e.status] + ', ' + when(e.createdAt), function () { openEnquiry(e); })); });
+      add(list, out.length ? out : h('li', { class: 'empty', role: 'status' }, 'Nothing found yet.'));
+    }
+    function ask2() { var q = input.value.trim(), my = ++turn; if (q.length < 2) return; api.enquiries({ status: 'all', q: q }).then(function (r) { if (my === turn && d.open) draw(r.list || []); }, function () { /* products are still listed */ }); }
+    d.addEventListener('cancel', function (e) { e.preventDefault(); drop(d); }); d.addEventListener('click', function (e) { if (e.target === d) drop(d); });
+    document.body.appendChild(d); d.showModal(); input.focus();
   }
 
   function pageEnquiries(main, first) {
@@ -1121,19 +1255,13 @@
   function route() { var r = location.hash.replace('#', ''); return PAGES.some(function (p) { return p.id === r; }) ? r : 'home'; }
   function drawNav() {
     var r = route();
-    var nav = $('tabs'), n = S.newCount ? String(S.newCount > 99 ? '99+' : S.newCount) : ''; nav.textContent = '';
+    var nav = $('tabs'), views = $('views'), n = S.newCount ? String(S.newCount > 99 ? '99+' : S.newCount) : ''; nav.textContent = ''; views.textContent = '';
     PAGES.forEach(function (p) {
-      var badge = p.id === 'enquiries' && n ? h('span', { class: 'badge' }, n, h('span', { class: 'vh' }, ' new')) : null;
-      nav.appendChild(h('a', { href: '#' + p.id, 'aria-current': p.id === r ? 'page' : null }, icon(p.icon), h('span', null, p.label), badge));
+      var cur = p.id === r ? 'page' : null;
+      nav.appendChild(h('a', { href: '#' + p.id, 'aria-current': cur }, icon(p.icon), h('span', null, p.id === 'home' ? [h('span', { class: 'nm-l' }, 'Dashboard'), h('span', { class: 'nm-s' }, 'Home')] : p.label), p.id === 'enquiries' && n ? h('span', { class: 'badge' }, n, h('span', { class: 'vh' }, ' new')) : null));
+      if (['home', 'enquiries', 'products'].indexOf(p.id) > -1) views.appendChild(h('a', { href: '#' + p.id, 'aria-current': cur }, p.label));
     });
-    var mb = $('menu-badge'); mb.textContent = n; mb.hidden = !n;
-  }
-  /* the menu slides in on a phone and is always there on a wide screen */
-  function menu(open, back) {
-    var side = $('side'), was = side.classList.contains('open'); if (open === was) return;
-    side.classList.toggle('open', open); $('shade').hidden = !open; $('menu-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
-    $('main').inert = open; document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (open) $('menu-close').focus(); else if (back) $('menu-btn').focus();
+    var bb = $('bell-badge'); bb.textContent = n; bb.hidden = !n; $('bell').setAttribute('aria-label', n ? n + ' new enquiries' : 'New enquiries: none');
   }
   var shown = null;
   function refresh(reload) {
@@ -1176,9 +1304,9 @@
   function setTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem('popperzin-theme', t); } catch (e) { /* fine */ }
-    var k = t === 'dark'; $('mode-word').textContent = k ? 'Dark theme' : 'White theme';
+    var k = t === 'dark'; 
     [].forEach.call(document.querySelectorAll('[data-mode]'), function (b) { b.setAttribute('aria-pressed', k ? 'true' : 'false'); b.title = k ? 'Use the white theme' : 'Use the dark theme'; });
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = k ? '#0c120e' : '#ffffff';
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = k ? '#090a09' : '#f2f5f1';
   }
 
   /* ---------- sign in, setup, demo ---------- */
@@ -1249,7 +1377,7 @@
   function enter(mode) {
     S.mode = mode; api = mode === 'demo' ? demo : server;
     return api.getCatalogue().then(function (doc) {
-      S.doc = normalise(doc); homeData = null; S.newCount = null; shown = null;
+      S.doc = normalise(doc); homeData = null; statRows = null; statErr = ''; S.newCount = null; shown = null;
       $('gate').hidden = true; $('app').hidden = false; $('demo-strip').hidden = mode !== 'demo';
       $('site-link').setAttribute('href', mode === 'demo' ? './?demo=1' : './');
       refresh(true);
@@ -1290,18 +1418,10 @@
     var t = 'light'; try { t = localStorage.getItem('popperzin-theme') || 'light'; } catch (e) { /* fine */ }
     setTheme(t === 'dark' ? 'dark' : 'light');
     [].forEach.call(document.querySelectorAll('[data-mode]'), function (b) { b.addEventListener('click', function () { setTheme(theme() === 'dark' ? 'light' : 'dark'); }); });
-    $('menu-btn').addEventListener('click', function () { menu(true); });
-    $('menu-close').addEventListener('click', function () { menu(false, true); });
-    $('shade').addEventListener('click', function () { menu(false, true); });
-    $('side').addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
-    document.addEventListener('keydown', function (e) {
-      if (!$('side').classList.contains('open')) return;
-      if (e.key === 'Escape') { menu(false, true); return; }
-      if (e.key !== 'Tab') return;
-      var f = [].slice.call($('side').querySelectorAll('a,button')), i = f.indexOf(document.activeElement);
-      if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
-    });
-    if (window.matchMedia) { var wide = matchMedia('(min-width:900px)'); if (wide.addEventListener) wide.addEventListener('change', function () { menu(false); }); }
+    $('add-main').addEventListener('click', function () { if (S.doc) editProduct(null); });
+    $('find-btn').addEventListener('click', findAll);
+    $('bell').addEventListener('click', function () { S.ui.enqStatus = S.newCount ? 'new' : 'all'; S.ui.enqQ = ''; if (route() === 'enquiries') loadEnquiries(false).then(function () { refresh(); }); });
+    document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && S.doc && !$('app').hidden && !document.querySelector('dialog[open]')) { e.preventDefault(); findAll(); } });
     $('demo-reset').addEventListener('click', function () {
       ask({ title: 'Start the demo again?', body: 'Everything you changed in the demo will be put back to the examples.', actions: [{ label: 'Start again', kind: 'pri', value: 1 }, { label: 'Keep my changes', value: null }] }).then(function (v) {
         if (!v) return;
