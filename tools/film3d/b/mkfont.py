@@ -1,35 +1,19 @@
-from PIL import Image, ImageDraw, ImageFont
-import numpy as np
+import re,subprocess,io,numpy as np
+from PIL import Image,ImageDraw,ImageFont
 from scipy import ndimage as nd
-S=4; cap=96  # final px per cap height
-# find size so cap height == cap*S
-for sz in range(100,1200):
-    f=ImageFont.truetype("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", sz); f.set_variation_by_name("Bold")
-    b=f.getbbox("E")
-    if b[3]-b[1]>=cap*S: break
-txt="POPPERZIN"
-fs=ImageFont.truetype("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf", int(sz*.80)); fs.set_variation_by_name("Bold")
-for_ch=[f,fs,fs,fs,fs,fs,fs,f,fs]; track=int(0.045*cap*S)
-# lay out with tracking
-xs=[];x=0
-for ch,ff in zip(txt,for_ch):
-    xs.append(x); x+=ff.getlength(ch)+track
-tw=int(x-track); bb=f.getbbox("E"); top=bb[1]
-pad=int(0.45*cap*S)
-Wd=tw+2*pad; Ht=cap*S+2*pad
-im=Image.new("L",(Wd,Ht),0); d=ImageDraw.Draw(im)
-for ch,x0,ff in zip(txt,xs,for_ch): d.text((pad+x0,pad+cap*S),ch,font=ff,fill=255,anchor="ls")
+S=4;cap=96
+v=open('/tmp/lg/v2.svg').read()
+P=[p for p in re.findall(r'<path fill-rule="evenodd" fill="rgb\(100%, 100%, 100%\)"[^>]*d="([^"]+)"',v)]
+n=np.array([[float(a),float(b)] for p in P for a,b in re.findall(r'(-?[\d.]+) (-?[\d.]+)',p)]);x0,y0=n.min(0);x1,y1=n.max(0);print(len(P),x0,y0,x1,y1)
+C=cap*S;k=C/(y1-y0);pw=(x1-x0)*k
+f=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf',800);f.set_variation_by_axes([800]);b=f.getbbox('N');f=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf',int(800*1.5*C/(b[3]-b[1])));f.set_variation_by_axes([800])
+gap=int(.36*C);iw=f.getlength('IN');pad=int(.95*C);W=int(pw+gap+iw)+2*pad;H=C+2*pad
+svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}"><g transform="translate({pad-x0*k},{pad-y0*k}) scale({k})" fill="#fff" fill-rule="evenodd">'+''.join(f'<path d="{p}"/>' for p in P)+'</g></svg>'
+im=Image.open(io.BytesIO(subprocess.run(['rsvg-convert'],input=svg.encode(),capture_output=True).stdout)).split()[-1]
+ImageDraw.Draw(im).text((pad+pw+gap,pad+C),'IN',font=f,fill=255,anchor='ls')
 a=np.asarray(im)>127
-sd=nd.distance_transform_edt(~a)-nd.distance_transform_edt(a)   # positive outside
-sd=sd/(cap*S)  # in cap heights
-sd=nd.zoom(sd,1.0/S,order=1)
-h,w=sd.shape
+sd=(nd.distance_transform_edt(~a)-nd.distance_transform_edt(a))/C;sd=nd.zoom(sd,1/S,order=1);h,w=sd.shape
 q=np.clip(np.round(sd*32767/0.5),-32767,32767).astype(np.int16)
-with open("/tmp/m26/b/font.h","w") as o:
-    o.write("// POPPERZ in Lora Bold as a 2D signed distance field; units: value*0.5/32767 cap heights, positive outside\n")
-    o.write("#define FW %d\n#define FH %d\n#define FCAP %d\n#define FPAD %d\n"%(w,h,cap,pad//S))
-    o.write("static const short FSD[%d]={\n"%(w*h))
-    o.write(",".join(map(str,q.flatten())))
-    o.write("};\n")
-Image.fromarray(((sd<0)*255).astype(np.uint8)).save("/tmp/m26/b/font.png")
-print(w,h,(w-2*(pad//S))/cap)
+with open('/tmp/m26/b/font.h','w') as o:
+  o.write('// PopperzIn from the shop logo as a signed distance field; value*0.5/32767 cap heights, positive outside\n#define FW %d\n#define FH %d\n#define FCAP %d\n#define FPAD %d\nstatic const short FSD[%d]={\n'%(w,h,cap,pad//S,w*h)+','.join(map(str,q.flatten()))+'};\n')
+Image.fromarray(((sd<0)*255).astype(np.uint8)).save('/tmp/m26/b/font.png');print(w,h,(w-2*(pad//S))/cap)

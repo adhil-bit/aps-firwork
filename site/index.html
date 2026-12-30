@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,121 +7,138 @@
 <title>PopperzIn crackers</title>
 <meta name="description" content="PopperzIn cracker shop. Rockets, flower pots, ground chakkars, sparklers and multi-shot cakes. Choose what you like and send an enquiry.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#07090a">
-<link rel="icon" type="image/png" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" id="tc" content="#ffffff">
+<link rel="icon" type="image/png" href="icons/logo-48.png"><link rel="apple-touch-icon" href="icons/logo-180.png">
 <meta name="apple-mobile-web-app-title" content="PopperzIn">
+<script>try{if(localStorage.getItem('popperzin-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('tc').content='#0a0f0c';}}catch(e){}</script>
+<link rel="preload" href="fonts/goldman-bold.woff" as="font" type="font/woff" crossorigin>
 <style>
-@font-face{font-family:"Lora26";src:url(fonts/lora.woff) format("woff");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Lora26";src:url(fonts/lora-italic.woff) format("woff");font-weight:400 700;font-style:italic;font-display:swap}
-@font-face{font-family:"Sans26";src:url(fonts/dmsans.woff) format("woff");font-weight:400 700;font-display:swap}
-:root{--bk:#07090a;--slate:#11161a;--ink:#eef6f5;--aq:#b4ece6;--dim:#a9bcba;--line:rgba(180,236,230,.24);--hd:60px}
+@font-face{font-family:"Head";src:url(fonts/goldman-bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Body";src:url(fonts/poppins-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Body";src:url(fonts/poppins-500.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Body";src:url(fonts/poppins-600.woff) format("woff");font-weight:600 700;font-display:swap}
+/* white by default; the sun and moon button sets data-theme="dark" */
+:root{color-scheme:light;--bk:#fff;--slate:#f3f7f2;--ink:#14241a;--dim:#4f6156;--line:#dde6de;--ac:#17803a;--ac2:#0f6a2e;--on:#fff;--soft:#e9f5eb;--warn:#a2371a;
+  --pan:#fbf6cf;--pin:#14241a;--fld:#fff;--logo:#14241a;--swoosh:#efc21f;--hd:84px}
+:root[data-theme="dark"]{color-scheme:dark;--bk:#0a0f0c;--slate:#141c17;--ink:#eef5ef;--dim:#a7b7ac;--line:#28352c;--ac:#55cc72;--ac2:#7bdd92;--on:#06140b;--soft:#16281b;--warn:#ffc9a8;
+  --pan:#12241a;--pin:#eef5ef;--fld:#0a0f0c;--logo:#fff;--swoosh:#f6f5ba}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
-body{margin:0;background:var(--bk);color:var(--ink);font:400 17px/1.55 "Sans26",system-ui,sans-serif;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--hd)}
+body{margin:0;background:var(--bk);color:var(--ink);font:400 17px/1.55 "Body",system-ui,sans-serif;overflow-x:hidden}
 img,video,canvas{display:block;max-width:100%}
-h1,h2,h3{font-family:"Lora26",Georgia,serif;font-weight:600;line-height:1.12;margin:0;letter-spacing:-.005em}
+h1,h2,h3{font-family:"Head",system-ui,sans-serif;font-weight:700;line-height:1.18;margin:0;text-wrap:balance}
 p{margin:0}
-a{color:var(--aq);text-underline-offset:3px}
-:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:0;background:var(--aq);color:#000;padding:12px 16px;z-index:60}
+a{color:var(--ac);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ac);color:var(--on);padding:12px 16px;z-index:60}
 .skip:focus{left:8px;top:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--aq);background:var(--aq);color:#04110f;font:600 16px/1.2 "Sans26",system-ui,sans-serif;cursor:pointer;text-decoration:none}
-.btn:hover{background:#d6f7f3;border-color:#d6f7f3}
-.btn[aria-pressed="true"]{background:rgba(7,9,10,.72);color:var(--aq)}
-.btn.ghost{background:rgba(7,9,10,.6);color:var(--aq)}
-.btn.ghost:hover{background:rgba(180,236,230,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--ac);background:var(--ac);color:var(--on);font:600 16px/1.2 "Body",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--ac2);border-color:var(--ac2)}
+.btn[aria-pressed="true"],.btn.ghost{background:transparent;color:var(--ac)}
+.btn[aria-pressed="true"]:hover,.btn.ghost:hover{background:var(--soft)}
 
 /* header */
-.top{position:fixed;inset:0 0 auto 0;height:var(--hd);z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 16px;transition:background .25s}
-.top.solid{background:rgba(7,9,10,.94);border-bottom:1px solid var(--line)}
-.mark{font:italic 700 26px/1 "Lora26",Georgia,serif;color:var(--ink);text-decoration:none;padding:10px 4px;text-shadow:0 1px 10px #000}
-.mark b{color:var(--aq);font-weight:700}
-.top .btn{min-height:44px;padding:8px 16px;font-size:15px}
-.count{display:inline-block;min-width:24px;padding:2px 7px;border-radius:999px;background:var(--aq);color:#04110f;font-weight:700;text-align:center}
+.top{position:sticky;top:0;height:var(--hd);z-index:40;display:flex;align-items:center;gap:8px;padding:0 14px 0 16px;background:var(--bk);border-bottom:1px solid transparent}
+.top.solid{border-bottom-color:var(--line)}
+.home{display:block;margin-right:auto;border-radius:6px}
+.logo{display:block;width:142px;height:70px;overflow:visible}
+.lg-w{fill:var(--logo)}.lg-s{fill:var(--swoosh)}
+.sky .lg-w{fill:#fff}
+.top .btn{min-height:44px;padding:8px 14px;font-size:15px}
+.count{display:inline-block;min-width:24px;padding:2px 7px;border-radius:999px;background:var(--ac);color:var(--on);font-weight:600;text-align:center}
+.mode{display:grid;place-items:center;width:46px;height:46px;flex:none;border:1.5px solid var(--line);border-radius:50%;background:var(--slate);color:var(--ink);cursor:pointer}
+.mode:hover{border-color:var(--ac);color:var(--ac)}
+.mode svg{width:22px;height:22px}
+.mode .sun{display:none}
+[data-theme="dark"] .mode .sun{display:block}
+[data-theme="dark"] .mode .moon{display:none}
+@media (max-width:382px){.top{gap:6px;padding:0 10px 0 12px}.top .logo{width:118px;height:58px}.top .btn{padding:8px 11px}}
+@media (min-width:800px){:root{--hd:104px}.top{padding:0 40px;gap:12px}.logo{width:178px;height:88px}}
 
-/* opening film */
-.hero{position:relative;height:100vh;height:100svh;min-height:520px;max-height:1200px;overflow:hidden;background:#050607}
-.hero img.pic,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.hero video{opacity:0}
-.hero.live video{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(5,6,7,.55) 0,rgba(5,6,7,0) 14%,rgba(5,6,7,0) 58%,rgba(5,6,7,.8) 78%,rgba(5,6,7,.96) 100%)}
-.say{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 20px max(22px,env(safe-area-inset-bottom));max-width:1240px;margin:0 auto}
-.words{display:grid;align-items:end}
-.words>*{grid-area:1/1;text-shadow:0 1px 2px #000,0 0 18px rgba(0,0,0,.9);transition:opacity .16s linear}
-.words h1{font-size:clamp(31px,8.6vw,54px)}
-.words .sub{display:block;margin-top:8px;font:400 17px/1.45 "Sans26",system-ui,sans-serif;letter-spacing:0}
-.words .now{font:600 clamp(38px,11vw,68px)/1.05 "Lora26",Georgia,serif;opacity:0}
-.playing .words h1{opacity:0}
-.playing .words .now{opacity:1}
-.meter{display:flex;gap:5px;margin:16px 0 0}
-.meter i{flex:1;height:3px;border-radius:2px;background:rgba(238,246,245,.26);overflow:hidden}
-.meter i b{display:block;height:100%;background:var(--aq);transform:scaleX(0);transform-origin:0 50%}
+/* opening: the film in a frame, the words on the page below it */
+.hero{max-width:1360px;margin:0 auto;padding:0 12px 34px}
+.film{position:relative;height:calc(100vh - var(--hd) - 236px);height:calc(100svh - var(--hd) - 236px);min-height:300px;max-height:820px;overflow:hidden;border-radius:18px;background:#050607}
+.film img.pic,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%}
+.film video{opacity:0}
+.live .film video{opacity:1}
+.film::after{content:"";position:absolute;inset:auto 0 0 0;height:150px;pointer-events:none;background:linear-gradient(to top,rgba(5,6,7,.82),rgba(5,6,7,0))}
+.over{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;color:#fff}
+.now{font:700 clamp(23px,6.6vw,44px)/1.1 "Head",system-ui,sans-serif;text-shadow:0 1px 3px #000;opacity:0}
+.playing .now{opacity:1}
+.meter{grid-column:1/-1;display:flex;gap:5px}
+.meter i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.32);overflow:hidden}
+.meter i b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.pp{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);background:rgba(5,6,7,.62);color:#fff;font:600 15px "Body",system-ui,sans-serif;cursor:pointer}
+.pp:hover{background:#fff;color:#0a0f0c}
+.film :focus-visible{outline-color:#fff}
+.say{padding:20px 8px 0}
+.say h1{font-size:clamp(25px,7vw,46px)}
+.say p{margin-top:8px;color:var(--dim)}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.go .btn{flex:0 1 auto;padding-left:20px;padding-right:20px}
-.go #pp{min-width:118px}
-@media (min-width:800px){.say{padding:0 40px 36px}.meter{max-width:520px}}
+@media (min-width:800px){.hero{padding:0 40px 48px}.film{height:calc(100svh - var(--hd) - 150px);min-height:380px;border-radius:24px}.over{left:32px;right:32px;bottom:26px}
+  .say{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 32px;padding:26px 4px 0}.say .go{grid-column:2;grid-row:1/3;margin:0}}
 
 /* calm part */
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .sec{padding:72px 0;border-top:1px solid var(--line)}
-.sec h2{font-size:clamp(30px,6.4vw,46px);max-width:16em}
+.sec h2{font-size:clamp(26px,6vw,42px);max-width:16em}
 .lede{color:var(--dim);margin-top:12px;max-width:36em}
 .goods{list-style:none;margin:34px 0 0;padding:0}
 .goods li{display:grid;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
 .goods li:last-child{border-bottom:1px solid var(--line)}
-.goods img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--slate)}
-.goods h3{font-size:28px}
+.goods img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--slate)}
+.goods h3{font-size:23px}
 .goods p{margin-top:6px;color:var(--ink);max-width:30em}
 .goods .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.see{min-height:44px;padding:0 6px;border:0;background:none;color:var(--aq);font:400 17px "Sans26",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.see{min-height:44px;padding:0 6px;border:0;background:none;color:var(--ac);font:400 17px "Body",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (min-width:800px){
   .goods li{grid-template-columns:300px minmax(0,1fr) auto;gap:36px;align-items:center;padding:26px 0}
   .goods li:nth-child(even){grid-template-columns:auto minmax(0,1fr) 300px}
   .goods li:nth-child(even) img{order:3}
   .goods li:nth-child(even) .acts{order:1;justify-content:flex-start}
   .goods li:nth-child(even) .txt{order:2;text-align:right;justify-self:end}
-  .goods h3{font-size:36px}
+  .goods h3{font-size:28px}
   .goods .acts{flex-direction:column;align-items:stretch}
 }
 .steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0}
-.steps li{padding:20px 0 20px 22px;border-left:2px solid var(--aq)}
-.steps h3{font-size:24px}
+.steps li{padding:20px 0 20px 22px;border-left:2px solid var(--ac)}
+.steps h3{font-size:20px}
 .steps p{color:var(--dim);margin-top:4px}
 @media (min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:36px}.steps li{padding:6px 0 6px 22px}}
 .rules{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0 44px}
 .rules li{padding:16px 0;border-top:1px solid var(--line)}
-.rules b{display:block;font:600 20px/1.25 "Lora26",Georgia,serif;color:var(--aq)}
+.rules b{display:block;font:700 17px/1.3 "Head",system-ui,sans-serif;color:var(--ac)}
 .rules span{color:var(--ink)}
 @media (min-width:800px){.rules{grid-template-columns:1fr 1fr}}
 .note{margin-top:20px;color:var(--dim)}
 .apps{display:grid;gap:0 64px;margin-top:28px}
 .apps>div{padding:22px 0;border-top:1px solid var(--line)}
-.apps h3{font-size:26px}
+.apps h3{font-size:21px}
 .apps p{margin-top:6px;color:var(--dim);max-width:32em}
 .apps .btn{margin-top:16px}
 @media (min-width:800px){.apps{grid-template-columns:1fr 1fr}}
 .inapp #app{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 16px "Sans26",system-ui,sans-serif;cursor:pointer}
-.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#07090a}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 16px "Body",system-ui,sans-serif;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .h-combo{margin-top:64px}
 .goods .in{color:var(--dim);font-size:16px}
 .goods .out{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);font-weight:600}
-.pick{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:24px 20px;border:1px solid var(--line);border-radius:14px;background:var(--slate);color:var(--ink)}
+.pick{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:24px 20px;border:1px solid var(--line);border-radius:14px;background:var(--bk);color:var(--ink)}
 .pick::backdrop{background:rgba(0,0,0,.72)}
-.pick h2{font-size:30px}
+.pick h2{font-size:25px}
 .pick fieldset{border:0;margin:20px 0 0;padding:0;min-width:0}
 .pick legend{padding:0;font-weight:600}
 .pick legend small{display:block;font-size:15px;font-weight:400;color:var(--dim)}
 .pick label{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);cursor:pointer}
-.pick input{width:20px;height:20px;accent-color:var(--aq);flex:none}
+.pick input{width:20px;height:20px;accent-color:var(--ac);flex:none}
 .pick label.off{color:var(--dim);cursor:default}
 .qty{display:flex;align-items:center;gap:6px;margin-top:20px}
 .qty span{margin-right:auto;font-weight:600}
-.qty button{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;font:600 22px/1 "Sans26",system-ui,sans-serif;cursor:pointer}
+.qty button{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;font:600 22px/1 "Body",system-ui,sans-serif;cursor:pointer}
 .qty output{min-width:40px;text-align:center;font-weight:700;font-size:19px}
-.pk-msg{margin-top:12px;min-height:1.5em;color:#ffd9a8;font-weight:600}
+.pk-msg{margin-top:12px;min-height:1.5em;color:var(--warn);font-weight:600}
 .pick .go{margin-top:6px}
 .list li{align-items:flex-start;padding:14px 0}
 .list .what small{display:block;font-weight:400;font-size:15px}
@@ -129,35 +146,38 @@ a{color:var(--aq);text-underline-offset:3px}
 .list .qty button{width:44px;height:44px;border:0;border-radius:8px}
 .list .qty output{min-width:28px;font-size:17px}
 .hp{position:absolute;left:-9999px}
-.send.wa{display:inline-flex;align-items:center;text-decoration:none;background:transparent;color:#06100f;margin-top:14px}
+.send.wa{display:inline-flex;align-items:center;text-decoration:none;background:transparent;color:var(--ac);margin-top:14px}
 .send[disabled]{opacity:.6}
+.foot{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 26px;margin-bottom:26px}
+.foot .logo{width:230px;height:114px}
+.tag{display:block;width:190px;height:11px;fill:var(--ink)}
 .demo{position:relative;z-index:41;padding:10px 16px;background:#ffd9a8;color:#1c1204;font-weight:600;text-align:center;font-size:15px}
 .demo a{color:#1c1204}
-.light{background:var(--aq);color:#06100f}
+.light{background:var(--pan);color:var(--pin)}
 .light .sec{border-top:0}
-.light h2{color:#06100f}
-.light a{color:#06100f}
-.light :focus-visible{outline-color:#06100f}
+.light h2{color:var(--pin)}
+.light a:not(.send){color:var(--ac)}
+.light :focus-visible{outline-color:var(--pin)}
 .enq{display:grid;gap:36px;margin-top:28px}
 @media (min-width:800px){.enq{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
-.enq h3{font-size:24px;margin-bottom:10px}
+.enq h3{font-size:20px;margin-bottom:10px}
 .list{list-style:none;margin:0;padding:0}
-.list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(6,16,15,.28);font-weight:600}
-.list button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #06100f;background:transparent;color:#06100f;font:600 15px "Sans26",system-ui,sans-serif;cursor:pointer}
-.list button:hover{background:#06100f;color:var(--aq)}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
+.list button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--pin);background:transparent;color:var(--pin);font:600 15px "Body",system-ui,sans-serif;cursor:pointer}
+.list button:hover{background:var(--ac);color:var(--on)}
 .empty{padding:8px 0}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.quick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px dashed #06100f;background:transparent;color:#06100f;font:500 15px "Sans26",system-ui,sans-serif;cursor:pointer}
-.quick button[aria-pressed="true"]{border-style:solid;background:#06100f;color:var(--aq)}
+.quick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px dashed var(--pin);background:transparent;color:var(--pin);font:500 15px "Body",system-ui,sans-serif;cursor:pointer}
+.quick button[aria-pressed="true"]{border-style:solid;background:var(--ac);color:var(--on)}
 form label{display:block;font-weight:600;margin:14px 0 6px}
-form input,form textarea{width:100%;min-height:48px;padding:11px 14px;border:2px solid #06100f;border-radius:8px;background:#f2fdfb;color:#06100f;font:400 17px/1.4 "Sans26",system-ui,sans-serif}
+form input,form textarea{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--dim);border-radius:8px;background:var(--fld);color:var(--pin);font:400 17px/1.4 "Body",system-ui,sans-serif}
 form textarea{min-height:104px;resize:vertical}
-.send{margin-top:18px;min-height:50px;padding:0 28px;border-radius:999px;border:2px solid #06100f;background:#06100f;color:var(--aq);font:600 17px "Sans26",system-ui,sans-serif;cursor:pointer}
-.send:hover{background:#17302d}
+.send{margin-top:18px;min-height:50px;padding:0 28px;border-radius:999px;border:2px solid var(--ac);background:var(--ac);color:var(--on);font:600 17px "Body",system-ui,sans-serif;cursor:pointer}
+.send:hover{background:var(--ac2)}
 .status{margin-top:14px;font-weight:600;min-height:1.5em}
 .blanks{display:grid;gap:0;margin:26px 0 0}
 .blanks div{padding:16px 0;border-top:1px solid var(--line)}
-.blanks dt{font:600 20px "Lora26",Georgia,serif;color:var(--aq)}
+.blanks dt{font:700 17px "Head",system-ui,sans-serif;color:var(--ac)}
 .blanks dd{margin:4px 0 0;color:var(--dim)}
 @media (min-width:800px){.blanks{grid-template-columns:repeat(4,1fr);gap:28px}}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);font-size:14.5px}
@@ -171,29 +191,38 @@ footer p+p{margin-top:12px}
 </head>
 <body>
 <a class="skip" href="#products">Skip to the crackers</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="logo" viewBox="154 260.2 385.2 189.8"><image href="media/brand/cart.webp" x="366.34" y="262.15" width="170.90" height="179.58"/><path class="lg-w" fill-rule="evenodd" d="M 198.75 409.53 C 196.38 405.81 196.35 398.02 202.41 397.16 C 207.29 396.48 213.96 396.68 217.37 398.46 C 218.25 402.34 218.23 407.07 216.94 410.54 C 212.8 411.6 202.27 413.04 198.75 409.53 Z M 198.57 390.39 C 185.76 392.78 190.66 411.4 191.29 412.87 C 194.02 419.22 208.67 419.56 217.35 417.88 C 222.29 416.92 224.22 415.11 224.95 410.27 C 225.51 406.57 225.48 398.32 224.14 395.18 C 221.08 388.03 203.04 389.56 198.57 390.39  M 326.84 396.94 L 351.02 397 L 351.06 402.9 L 335.5 403.8 C 331.68 404.32 334.22 401.15 332.96 398.75 L 326.96 398.83 C 326.71 403.18 327.07 413.42 327.05 417.71 L 334.07 417.98 C 334.04 416.08 333.75 411.92 333.89 410.48 C 333.89 410.45 333.87 410.41 333.9 410.4 C 334.54 410.22 336.55 410.3 337.82 410.2 C 339.5 410.12 341.38 411.9 342.86 413.05 C 347.18 416.22 348.26 417.05 350.45 418.27 C 350.46 418.28 350.48 418.27 350.5 418.28 C 350.52 418.28 350.54 418.28 350.56 418.29 C 352.37 418.49 355.44 418.41 359.91 418.23 C 357.32 415.17 355.61 414.14 351.98 411.55 L 348.81 409.37 C 354.26 408.66 357.11 408.48 358.45 403.79 C 363.59 385.82 342.32 389.94 327.11 390.25 Z M 326.84 396.94  M 361.86 396.6 L 381.23 396.95 C 378.31 402.14 361.64 408.25 361.75 418 L 394.7 418.04 L 394.98 411.65 L 375.66 411.53 C 377.93 405.6 395.68 399.75 394.5 390.25 L 362.02 390.16 Z M 361.86 396.6  M 157.02 396.73 C 164.84 396.76 173.72 395.64 180.55 397.42 C 181.96 405.71 176.77 403.86 163.77 403.83 L 163.59 397.79 C 159.83 397.7 157.39 397.84 156.87 397.91 C 156.63 397.95 156.83 402.51 156.83 402.73 C 156.89 405.65 156.87 410.27 157.13 417.55 L 164.02 417.78 L 164.38 410.58 C 177.57 410.12 191.12 414.18 188.12 396.84 C 187.05 390.67 182.87 390.27 176.17 390.22 C 170.29 390.17 162.84 389.77 157.13 390.34 Z M 157.02 396.73  M 295.3 405.26 L 295.39 417.64 L 323.7 418.12 L 323.53 411.98 L 302.92 411.76 L 302.85 407.34 L 322.86 407.2 L 322.73 401.23 L 303.45 401.2 C 303.33 400.99 303.17 400.45 303.12 400.58 C 302.57 402.01 302.61 399.56 302.52 399.36 C 302.08 398.4 302.39 398.8 301.77 397.55 C 293.95 397.64 295.34 397.4 295.3 405.26  M 295.47 396.87 L 323.48 396.64 L 323.62 390.34 L 295.73 390.17 Z M 295.47 396.87  M 227.58 396.73 C 235.41 396.76 244.28 395.64 251.11 397.42 C 252.52 405.71 247.34 403.86 234.32 403.83 L 234.16 397.79 C 230.39 397.7 227.95 397.84 227.43 397.91 C 227.19 397.95 227.39 402.51 227.39 402.73 C 227.45 405.65 227.43 410.27 227.7 417.55 L 234.57 417.78 L 234.94 410.58 C 248.14 410.12 261.68 414.18 258.68 396.84 C 257.61 390.67 253.43 390.27 246.73 390.22 C 240.86 390.17 233.4 389.77 227.69 390.34 Z M 227.58 396.73  M 261.54 396.73 C 269.36 396.76 278.24 395.64 285.07 397.42 C 286.48 405.71 281.3 403.86 268.29 403.83 L 268.12 397.79 C 264.35 397.7 261.91 397.84 261.39 397.91 C 261.15 397.95 261.35 402.51 261.35 402.73 C 261.41 405.65 261.39 410.27 261.65 417.55 L 268.54 417.78 L 268.9 410.58 C 282.09 410.12 295.64 414.18 292.64 396.84 C 291.57 390.67 287.39 390.27 280.69 390.22 C 274.81 390.17 267.36 389.77 261.65 390.34 Z M 261.54 396.73 "/><path class="lg-s" d="M 178.38 447.3 C 178.38 447.3 169.85 450.38 174.46 453.75 L 178.07 456.14 C 178.07 456.14 204.15 441.64 254.16 434.22 C 304.17 426.8 371.29 426.18 380.45 426.87 C 380.45 426.87 315.81 421.88 267.25 427.7 C 218.7 433.53 198.18 439.77 178.38 447.3 "/></symbol>
+<symbol id="tagline" viewBox="251.3 451.6 168.3 10.4"><path d="M 256.96 452.75 L 256.96 453.61 L 253.39 453.61 L 253.39 456.45 L 256.42 456.45 L 256.42 457.27 L 253.39 457.27 L 253.39 460.93 L 252.34 460.93 L 252.34 452.75 Z M 260.23 452.75 L 260.23 460.93 L 259.17 460.93 L 259.17 452.75 Z M 267.21 460.93 L 265.07 457.59 L 263.93 457.59 L 263.93 460.93 L 262.87 460.93 L 262.87 452.75 L 265.56 452.75 C 266.49 452.75 267.19 452.98 267.65 453.42 C 268.11 453.87 268.35 454.46 268.35 455.19 C 268.35 455.86 268.16 456.39 267.79 456.8 C 267.42 457.2 266.88 457.46 266.18 457.56 L 268.4 460.93 Z M 263.93 456.82 L 265.47 456.82 C 266.67 456.82 267.27 456.3 267.27 455.25 C 267.27 454.2 266.67 453.67 265.47 453.67 L 263.93 453.67 Z M 271.64 453.61 L 271.64 456.41 L 274.75 456.41 L 274.75 457.22 L 271.64 457.22 L 271.64 460.07 L 275.1 460.07 L 275.1 460.93 L 270.59 460.93 L 270.59 452.75 L 275.1 452.75 L 275.1 453.61 Z M 287.46 452.75 L 285.39 460.93 L 284.1 460.93 L 282.21 454.25 L 280.32 460.93 L 279.03 460.93 L 276.95 452.75 L 278.12 452.75 L 279.68 459.7 L 281.62 452.75 L 282.79 452.75 L 284.73 459.68 L 286.3 452.75 Z M 293.41 452.65 C 294.16 452.65 294.84 452.83 295.45 453.18 C 296.06 453.54 296.54 454.04 296.88 454.68 C 297.23 455.31 297.41 456.04 297.41 456.84 C 297.41 457.64 297.23 458.36 296.88 459 C 296.54 459.64 296.06 460.14 295.45 460.49 C 294.84 460.85 294.16 461.02 293.41 461.02 C 292.65 461.02 291.96 460.85 291.34 460.49 C 290.73 460.14 290.25 459.64 289.9 459 C 289.55 458.36 289.38 457.64 289.38 456.84 C 289.38 456.04 289.55 455.31 289.9 454.68 C 290.25 454.04 290.73 453.54 291.34 453.18 C 291.96 452.83 292.65 452.65 293.41 452.65 Z M 293.41 453.64 C 292.84 453.64 292.34 453.77 291.89 454.02 C 291.45 454.29 291.1 454.66 290.85 455.14 C 290.59 455.62 290.47 456.19 290.47 456.84 C 290.47 457.48 290.59 458.04 290.85 458.53 C 291.1 459.02 291.45 459.39 291.89 459.65 C 292.34 459.91 292.84 460.04 293.41 460.04 C 293.96 460.04 294.46 459.91 294.91 459.64 C 295.35 459.38 295.7 459.01 295.95 458.53 C 296.2 458.04 296.33 457.48 296.33 456.84 C 296.33 456.19 296.2 455.62 295.95 455.14 C 295.7 454.66 295.35 454.29 294.91 454.02 C 294.46 453.77 293.96 453.64 293.41 453.64 Z M 304.12 460.93 L 301.99 457.59 L 300.84 457.59 L 300.84 460.93 L 299.79 460.93 L 299.79 452.75 L 302.48 452.75 C 303.4 452.75 304.1 452.98 304.56 453.42 C 305.03 453.87 305.26 454.46 305.26 455.19 C 305.26 455.86 305.07 456.39 304.7 456.8 C 304.33 457.2 303.79 457.46 303.09 457.56 L 305.32 460.93 Z M 300.84 456.82 L 302.38 456.82 C 303.58 456.82 304.18 456.3 304.18 455.25 C 304.18 454.2 303.58 453.67 302.38 453.67 L 300.84 453.67 Z M 309.53 456.8 L 313.27 460.93 L 311.96 460.93 L 308.55 457.12 L 308.55 460.93 L 307.5 460.93 L 307.5 452.75 L 308.55 452.75 L 308.55 456.55 L 311.98 452.75 L 313.27 452.75 Z M 324.03 460.93 L 322.24 458.96 C 322.24 459.08 322.22 459.24 322.18 459.43 C 322.09 459.89 321.86 460.28 321.49 460.57 C 321.12 460.87 320.67 461.01 320.14 461.01 C 319.66 461.01 319.24 460.91 318.87 460.71 C 318.5 460.5 318.21 460.21 318 459.85 C 317.79 459.48 317.68 459.06 317.68 458.58 C 317.68 458.1 317.78 457.68 317.97 457.33 C 318.16 456.98 318.41 456.71 318.73 456.53 C 319.05 456.35 319.4 456.26 319.79 456.26 C 319.85 456.26 319.93 456.27 320.04 456.28 L 319.87 456.06 C 319.65 455.8 319.48 455.55 319.38 455.31 C 319.26 455.08 319.2 454.8 319.2 454.48 C 319.2 454.17 319.29 453.87 319.44 453.59 C 319.6 453.32 319.84 453.1 320.16 452.93 C 320.47 452.76 320.85 452.67 321.29 452.67 C 321.96 452.67 322.46 452.84 322.82 453.17 C 323.17 453.5 323.38 453.92 323.44 454.43 C 323.48 454.59 323.51 454.77 323.51 454.95 C 323.51 455.02 323.5 455.08 323.5 455.12 L 322.5 455.12 C 322.51 455.07 322.51 455 322.5 454.93 C 322.5 454.86 322.5 454.8 322.5 454.77 C 322.49 454.39 322.38 454.09 322.18 453.88 C 321.96 453.66 321.68 453.55 321.3 453.55 C 320.96 453.55 320.7 453.66 320.5 453.86 C 320.3 454.06 320.2 454.3 320.2 454.59 C 320.2 454.83 320.25 455.03 320.34 455.2 C 320.43 455.37 320.57 455.57 320.77 455.8 L 325.11 460.93 Z M 320.14 460.11 C 320.57 460.11 320.92 459.97 321.2 459.7 C 321.47 459.43 321.61 459.08 321.61 458.66 C 321.61 458.36 321.53 458.1 321.38 457.86 C 321.22 457.62 321.02 457.43 320.77 457.29 C 320.52 457.15 320.27 457.08 319.99 457.08 C 319.59 457.08 319.26 457.21 319 457.46 C 318.74 457.72 318.61 458.08 318.61 458.55 C 318.61 459.04 318.76 459.41 319.05 459.69 C 319.35 459.97 319.71 460.11 320.14 460.11 Z M 333.47 452.67 C 334.47 452.67 335.29 452.92 335.95 453.41 C 336.59 453.9 337.04 454.57 337.29 455.42 L 336.18 455.42 C 335.97 454.88 335.63 454.45 335.17 454.13 C 334.7 453.81 334.13 453.65 333.46 453.65 C 332.93 453.65 332.45 453.78 332.03 454.04 C 331.61 454.3 331.27 454.67 331.03 455.15 C 330.79 455.63 330.67 456.2 330.67 456.85 C 330.67 457.49 330.79 458.05 331.03 458.53 C 331.27 459.01 331.61 459.38 332.03 459.64 C 332.45 459.9 332.93 460.03 333.46 460.03 C 334.13 460.03 334.7 459.87 335.17 459.55 C 335.63 459.23 335.97 458.79 336.18 458.25 L 337.29 458.25 C 337.04 459.1 336.59 459.77 335.95 460.27 C 335.29 460.76 334.47 461 333.47 461 C 332.71 461 332.03 460.82 331.45 460.47 C 330.86 460.12 330.4 459.63 330.07 459 C 329.74 458.37 329.57 457.65 329.57 456.85 C 329.57 456.04 329.74 455.31 330.07 454.68 C 330.4 454.05 330.86 453.55 331.45 453.2 C 332.03 452.85 332.71 452.67 333.47 452.67 Z M 340.71 453.61 L 340.71 456.41 L 343.82 456.41 L 343.82 457.22 L 340.71 457.22 L 340.71 460.07 L 344.17 460.07 L 344.17 460.93 L 339.66 460.93 L 339.66 452.75 L 344.17 452.75 L 344.17 453.61 Z M 347.54 460.11 L 350.43 460.11 L 350.43 460.93 L 346.48 460.93 L 346.48 452.75 L 347.54 452.75 Z M 353.52 453.61 L 353.52 456.41 L 356.63 456.41 L 356.63 457.22 L 353.52 457.22 L 353.52 460.07 L 356.98 460.07 L 356.98 460.93 L 352.46 460.93 L 352.46 452.75 L 356.98 452.75 L 356.98 453.61 Z M 363.28 456.7 C 363.78 456.81 364.19 457.05 364.5 457.42 C 364.81 457.79 364.97 458.23 364.97 458.73 C 364.97 459.39 364.75 459.93 364.29 460.33 C 363.84 460.73 363.18 460.93 362.32 460.93 L 359.29 460.93 L 359.29 452.75 L 362.28 452.75 C 363.1 452.75 363.72 452.94 364.15 453.3 C 364.57 453.66 364.79 454.16 364.79 454.8 C 364.79 455.32 364.64 455.75 364.36 456.07 C 364.08 456.4 363.72 456.61 363.28 456.7 Z M 360.34 456.34 L 362.11 456.34 C 362.62 456.34 363.02 456.22 363.29 455.98 C 363.57 455.74 363.71 455.4 363.71 454.97 C 363.71 454.55 363.57 454.22 363.3 453.98 C 363.03 453.75 362.62 453.62 362.06 453.62 L 360.34 453.62 Z M 362.13 460.05 C 362.68 460.05 363.12 459.92 363.42 459.67 C 363.73 459.41 363.88 459.05 363.88 458.59 C 363.88 458.13 363.72 457.77 363.41 457.52 C 363.1 457.26 362.66 457.13 362.11 457.13 L 360.34 457.13 L 360.34 460.05 Z M 371.58 460.93 L 369.45 457.59 L 368.3 457.59 L 368.3 460.93 L 367.25 460.93 L 367.25 452.75 L 369.94 452.75 C 370.86 452.75 371.56 452.98 372.02 453.42 C 372.49 453.87 372.72 454.46 372.72 455.19 C 372.72 455.86 372.54 456.39 372.16 456.8 C 371.79 457.2 371.25 457.46 370.55 457.56 L 372.78 460.93 Z M 368.3 456.82 L 369.84 456.82 C 371.04 456.82 371.64 456.3 371.64 455.25 C 371.64 454.2 371.04 453.67 369.84 453.67 L 368.3 453.67 Z M 379.75 459.04 L 376.16 459.04 L 375.47 460.93 L 374.33 460.93 L 377.36 452.91 L 378.55 452.91 L 381.57 460.93 L 380.43 460.93 Z M 379.45 458.22 L 377.95 454.09 L 376.46 458.22 Z M 388.6 452.75 L 388.6 453.61 L 386.29 453.61 L 386.29 460.93 L 385.24 460.93 L 385.24 453.61 L 382.93 453.61 L 382.93 452.75 Z M 391.65 452.75 L 391.65 460.93 L 390.6 460.93 L 390.6 452.75 Z M 398.05 452.65 C 398.8 452.65 399.49 452.83 400.09 453.18 C 400.7 453.54 401.18 454.04 401.53 454.68 C 401.88 455.31 402.05 456.04 402.05 456.84 C 402.05 457.64 401.88 458.36 401.53 459 C 401.18 459.64 400.7 460.14 400.09 460.49 C 399.49 460.85 398.8 461.02 398.05 461.02 C 397.29 461.02 396.6 460.85 395.99 460.49 C 395.38 460.14 394.89 459.64 394.54 459 C 394.2 458.36 394.02 457.64 394.02 456.84 C 394.02 456.04 394.2 455.31 394.54 454.68 C 394.89 454.04 395.38 453.54 395.99 453.18 C 396.6 452.83 397.29 452.65 398.05 452.65 Z M 398.05 453.64 C 397.48 453.64 396.98 453.77 396.53 454.02 C 396.09 454.29 395.74 454.66 395.49 455.14 C 395.24 455.62 395.11 456.19 395.11 456.84 C 395.11 457.48 395.24 458.04 395.49 458.53 C 395.74 459.02 396.09 459.39 396.53 459.65 C 396.98 459.91 397.48 460.04 398.05 460.04 C 398.61 460.04 399.11 459.91 399.55 459.64 C 399.99 459.38 400.34 459.01 400.59 458.53 C 400.84 458.04 400.97 457.48 400.97 456.84 C 400.97 456.19 400.84 455.62 400.59 455.14 C 400.34 454.66 399.99 454.29 399.55 454.02 C 399.11 453.77 398.61 453.64 398.05 453.64 Z M 410.79 460.93 L 409.73 460.93 L 405.48 454.47 L 405.48 460.93 L 404.43 460.93 L 404.43 452.75 L 405.48 452.75 L 409.73 459.23 L 409.73 452.75 L 410.79 452.75 Z M 418.6 458.81 C 418.6 459.2 418.51 459.55 418.32 459.89 C 418.14 460.22 417.86 460.49 417.48 460.7 C 417.1 460.91 416.63 461.01 416.07 461.01 C 415.54 461.01 415.05 460.91 414.63 460.72 C 414.21 460.52 413.87 460.25 413.62 459.91 C 413.37 459.56 413.23 459.17 413.19 458.73 L 414.31 458.73 C 414.34 458.96 414.41 459.19 414.55 459.41 C 414.68 459.63 414.88 459.81 415.13 459.95 C 415.38 460.09 415.68 460.17 416.04 460.17 C 416.5 460.17 416.86 460.04 417.11 459.8 C 417.36 459.55 417.48 459.23 417.48 458.84 C 417.48 458.51 417.39 458.24 417.22 458.03 C 417.04 457.82 416.83 457.66 416.57 457.54 C 416.32 457.42 415.97 457.29 415.53 457.15 C 415.01 456.98 414.59 456.82 414.28 456.67 C 413.97 456.52 413.7 456.29 413.48 455.99 C 413.26 455.69 413.15 455.29 413.15 454.8 C 413.15 454.37 413.25 454 413.46 453.67 C 413.66 453.35 413.96 453.09 414.34 452.92 C 414.72 452.74 415.17 452.65 415.69 452.65 C 416.5 452.65 417.13 452.84 417.61 453.23 C 418.08 453.62 418.35 454.12 418.43 454.73 L 417.29 454.73 C 417.23 454.4 417.06 454.12 416.79 453.87 C 416.52 453.62 416.16 453.5 415.69 453.5 C 415.27 453.5 414.93 453.61 414.67 453.83 C 414.41 454.05 414.29 454.36 414.29 454.76 C 414.29 455.08 414.37 455.34 414.54 455.53 C 414.7 455.73 414.91 455.88 415.16 456 C 415.41 456.11 415.75 456.23 416.18 456.38 C 416.7 456.54 417.13 456.71 417.45 456.86 C 417.77 457.02 418.04 457.25 418.27 457.56 C 418.49 457.88 418.6 458.29 418.6 458.81 "/></symbol>
+</defs></svg>
 <header class="top" id="top">
-  <a class="mark" href="#journey" aria-label="PopperzIn, back to the start">Popperz<b>In</b></a>
+  <a class="home" href="#journey" aria-label="PopperzIn, back to the start"><svg class="logo" role="img" aria-label="PopperzIn"><use href="#logo"/></svg></a>
+  <button class="mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.500 1.500M17.200 17.200l1.500 1.500M18.700 5.300l-1.500 1.500M6.800 17.200l-1.500 1.500"/></svg>
+  </button>
   <a class="btn ghost" href="#enquiry">Enquiry <span class="count" data-count>0</span><span class="sr"> items</span></a>
 </header>
 
 <main>
-<section class="hero" id="journey" aria-label="PopperzIn crackers in 3D">
-  <picture><source media="(min-aspect-ratio:9/10)" srcset="media/intro/end-l.webp"><img class="pic" id="pic" src="media/intro/end-p.webp" width="720" height="1280" alt="The name PopperzIn in large 3D letters under gold, red and blue-green fireworks"></picture>
-  <video id="hv" muted playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>
+<section class="hero" id="journey" aria-label="PopperzIn crackers">
+  <div class="film">
+    <picture><source media="(min-aspect-ratio:9/10)" srcset="media/film/end-l.webp"><img class="pic" id="pic" src="media/film/end-p.webp" width="720" height="1280" alt="The name PopperzIn in large 3D letters under gold, red and blue-green fireworks"></picture>
+    <video id="hv" muted playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>
+    <div class="over"><p class="now" id="now" aria-hidden="true">Rockets</p><button class="pp" id="pp" type="button">Play 3D film</button>
+      <div class="meter" id="meter" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+  </div>
   <div class="say">
-    <div class="words">
-      <h1>Choose your crackers.<span class="sub">Send an enquiry here, then collect at the shop.</span></h1>
-      <p class="now" id="now" aria-hidden="true">Rockets</p>
-    </div>
-    <div class="meter" id="meter" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-    <div class="go"><a class="btn" href="#products">See the crackers</a><button class="btn ghost" id="pp" type="button">Play 3D film</button></div>
+    <h1>Choose your crackers</h1>
+    <p>Send an enquiry here, then collect at the shop.</p>
+    <div class="go"><a class="btn" href="#products">See the crackers</a></div>
   </div>
 </section>
 <script>
 /* before the first paint: open on the film's first frame if it is going to play */
 (function(){var m=window.matchMedia,c=navigator.connection||{},h=document.getElementById('journey');
 window.HERO={auto:!(m&&m('(prefers-reduced-motion:reduce)').matches)&&!c.saveData&&!/(^|-)2g$/.test(c.effectiveType||''),o:innerWidth/innerHeight<.9?'p':'l'};
-if(window.HERO.auto){h.classList.add('playing');var p=document.getElementById('pic');p.parentNode.querySelector('source').srcset=p.src='media/intro/first-'+window.HERO.o+'.webp';}})();
+if(window.HERO.auto){h.classList.add('playing');var p=document.getElementById('pic');p.parentNode.querySelector('source').srcset=p.src='media/film/first-'+window.HERO.o+'.webp';}})();
 </script>
 
 <section id="products" aria-labelledby="h-products">
@@ -335,6 +364,7 @@ if(window.HERO.auto){h.classList.add('playing');var p=document.getElementById('p
 
 <footer>
   <div class="wrap">
+    <div class="foot"><svg class="logo" role="img" aria-label="PopperzIn"><use href="#logo"/></svg><svg class="tag" role="img" aria-label="Firework and celebrations"><use href="#tagline"/></svg></div>
     <p>The 3D pictures and the film on this page are computer-made illustrations, not photographs of our stock. Real packs differ in size, wrap and colour.</p>
     <p>Sample photos from Wikimedia Commons, cropped to fit:
       <a href="https://commons.wikimedia.org/wiki/File:Flares_arrows_Sri_Lanka.JPG">rockets</a> by Peter van der Sluijs, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>;
@@ -477,9 +507,14 @@ if(demo){var D0=store('popperzin-demo'),bar=el('p','demo',D0&&D0.doc?'Demo: you 
   if(D0&&D0.doc)use(D0.doc);else json('data/catalogue.json').then(use,function(){});}
 else json('api/catalogue').then(function(c){server=true;store('popperzin-cat',c);use(c);},function(){var old=store('popperzin-cat');if(old){server=true;use(old);}else json('data/catalogue.json').then(use,function(){});});
 
+/* ---------- light and dark ---------- */
+var mode=$('#mode');
+function paint(){var k=root.getAttribute('data-theme')==='dark';mode.setAttribute('aria-pressed',k?'true':'false');mode.title=k?'Use the white theme':'Use the dark theme';$('#tc').content=k?'#0a0f0c':'#ffffff';}
+mode.addEventListener('click',function(){var k=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',k);try{localStorage.setItem('popperzin-theme',k);}catch(e){}paint();});paint();
+
 /* ---------- header ---------- */
 var top=$('#top'),hero=$('#journey');
-function headState(){top.classList.toggle('solid',hero.getBoundingClientRect().bottom<hero.offsetHeight*.55);}
+function headState(){top.classList.toggle('solid',window.pageYOffset>8);}
 window.addEventListener('scroll',headState,{passive:true});headState();
 
 /* ---------- web app ---------- */
@@ -501,13 +536,13 @@ var CUT=[0,1.7,3.1,4.4,5.5,7,9],SAY=['Rockets','Flower pots','Ground chakkars','
 var v=$('#hv'),pp=$('#pp'),now=$('#now'),pic=$('#pic'),seg=$$('#meter b'),H=window.HERO||{auto:false,o:'p'};
 var state='idle',stopAt=9,scene=-1,raf=0,ready=null,lite=false,away=false;
 (function(){var c=navigator.connection||{};lite=/3g/.test(c.effectiveType||'')||(c.downlink&&c.downlink<1.5)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||false;})();
-function still(n){var s=pic.parentNode.querySelector('source');if(s)s.srcset='media/intro/'+n+'-l.webp';pic.src='media/intro/'+n+'-p.webp';}
+function still(n){var s=pic.parentNode.querySelector('source');if(s)s.srcset='media/film/'+n+'-l.webp';pic.src='media/film/'+n+'-p.webp';}
 function label(){pp.textContent=state==='playing'?'Pause':state==='paused'?'Continue':state==='loading'?'Loading':ready&&v.currentTime>0?'Play again':'Play 3D film';}
 function set(s){state=s;hero.classList.toggle('playing',s!=='idle'&&s!=='done');label();}
 /* the whole film is fetched before it starts, so it can never stop half way to load */
 function get(){
   if(ready)return ready;
-  var src='media/intro/popperzin-intro-'+H.o+(lite?'-lite':'')+'.mp4';
+  var src='media/film/popperzin-intro-'+H.o+(lite?'-lite':'')+'.mp4';
   ready=(window.fetch&&window.URL&&URL.createObjectURL?fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){return URL.createObjectURL(new Blob([b],{type:'video/mp4'}));}):Promise.resolve(src)).then(function(u){
     return new Promise(function(ok,no){v.onloadeddata=function(){v.onloadeddata=null;ok();};v.onerror=function(){no();};v.preload='auto';v.muted=true;v.src=u;v.load();setTimeout(ok,2500);});});
   ready.catch(function(){ready=null;});
@@ -535,7 +570,7 @@ pp.addEventListener('click',function(){
   else if(state!=='loading')run(0,9);
 });
 d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-scene]');if(!b)return;var i=+b.getAttribute('data-scene');
-  hero.scrollIntoView();pp.focus({preventScroll:true});run(CUT[i]+.02,CUT[i+1]-.12);});
+  window.scrollTo(0,0);pp.focus({preventScroll:true});run(CUT[i]+.02,CUT[i+1]-.12);});
 if(window.IntersectionObserver)new IntersectionObserver(function(en){var on=en[en.length-1].isIntersecting;
   if(!on&&state==='playing'){v.pause();away=true;set('paused');}else if(on&&away){away=false;if(state==='paused'){v.play();set('playing');loop();}}},{threshold:.15}).observe(hero);
 if(H.auto){run(0,9);

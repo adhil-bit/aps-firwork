@@ -13,7 +13,7 @@ static V orbit(float az,float dist,float y){return v3(sinf(az)*dist,y,cosf(az)*d
 static V rvec(unsigned seed,unsigned i,unsigned k){float cz=1-2*hrand(seed,i,k),sz=sqrtf(fmaxf(1-cz*cz,0)),ph=hrand(seed,i,k+1)*6.2832f;return v3(sz*cosf(ph),cz,sz*sinf(ph));}
 /* ================= 3D letters: Lora Bold raster distance field, extruded, chamfered, on a gentle arc ================= */
 #define FWC ((FW-2*FPAD)/(float)FCAP)
-#define LCAP .106f
+#define LCAP .0775f
 #define LRA 1.7f
 #define LT .024f
 static float fsd(float X,float Y){float x=X*FCAP+FPAD-.5f,y=(1-Y)*FCAP+FPAD-.5f;float cx=cl(x,0,FW-1.001f),cy=cl(y,0,FH-1.001f);int i=(int)cx,j=(int)cy;float a=cx-i,b=cy-j;const short*p=FSD+j*FW+i;
@@ -24,12 +24,12 @@ static float letters_sdf(const Obj*o,V q,int*part){float u,dz;letters_uv(q,&u,&d
 static void letters_mat0(const Obj*o,V q,int part,Mat*m);
 static void letters_mat(const Obj*o,V q,int part,Mat*m){letters_mat0(o,q,part,m);m->a=mul(m->a,o->dim);}
 static void letters_mat0(const Obj*o,V q,int part,Mat*m){float u,dz;letters_uv(q,&u,&dz);
- if(part==0){V base=v3(.80f,.77f,.70f);V c=paper_tex(base,u,q.y);float bl=fbmn(u*18+3,q.y*18,4);c=mul(c,.86f+.28f*bl);
+ int isin=u/LCAP+FWC*.5f>7.25f;if(part==0){V base=isin?v3(.10f,.38f,.12f):v3(.84f,.80f,.62f);V c=paper_tex(base,u,q.y);float bl=fbmn(u*18+3,q.y*18,4);c=mul(c,.86f+.28f*bl);
   float d2=(fsd(u/LCAP+FWC*.5f,q.y/LCAP)-.010f)*LCAP;float edge=ss(-.0060f,-.0012f,d2);float fz=fbmn(u*520,q.y*520,3);c=mix(c,mul(v3(.50f,.43f,.33f),.7f+.6f*fz),edge*ss(.30f,.62f,fz+.35f*edge)*.85f);
   float st=ss(.62f,.75f,fbmn(u*9+40,q.y*30+7,3));c=mix(c,had(c,v3(.86f,.80f,.70f)),st*.5f);
   c=mul(c,.80f+.20f*ss(0,.03f,q.y));m->a=c;m->sp=.03f;m->gl=9;m->bump=.10f;}
- else{float lay=fr(dz/.0017f+.15f*ns(u*60,q.y*60));float g=ns(u*1300,q.y*1300+dz*700);V base=v3(.47f,.42f,.34f);
-  m->a=mul(base,(.66f+.34f*ss(.08f,.45f,lay)*ss(1,.7f,lay))*(.75f+.5f*g));if(fabsf(dz)>LT-.0012f)m->a=mul(v3(.78f,.75f,.68f),.85f+.2f*g);m->sp=.02f;m->gl=8;m->bump=.30f;}}
+ else{float lay=fr(dz/.0017f+.15f*ns(u*60,q.y*60));float g=ns(u*1300,q.y*1300+dz*700);V base=isin?v3(.05f,.27f,.09f):v3(.47f,.42f,.34f);
+  m->a=mul(base,(.66f+.34f*ss(.08f,.45f,lay)*ss(1,.7f,lay))*(.75f+.5f*g));if(fabsf(dz)>LT-.0012f)m->a=mul(isin?v3(.12f,.38f,.14f):v3(.78f,.75f,.68f),.85f+.2f*g);m->sp=.02f;m->gl=8;m->bump=.30f;}}
 /* ================= multi-shot cake: 16 kraft tubes in a printed wrap ================= */
 #define CKH .135f
 #define CKW .0705f

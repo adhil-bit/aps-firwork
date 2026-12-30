@@ -27,9 +27,12 @@ PopperzIn is a firecracker shop in India. This repository holds its website, its
 
 ## Taste and wording the owner asked for
 
-- Name is written **PopperzIn** ("Popperz" white, "In" aqua). Black `#07090a` with light aqua `#b4ece6`. Lora for headings, DM Sans for text.
+- **White theme by default**, with a sun and moon icon button for the dark theme. The choice is kept on the device (`popperzin-theme`) and shared by the website and the dashboard.
+- **Logo:** the owner's own (30 December 2026): POPPERZ in wide modern letters, IN on a green cart with coloured sparks, a yellow stroke, and "FIREWORK & CELEBRATIONS". In the pages it is the `#logo` symbol: letters as shapes from the owner's PDF, cart picture `site/media/brand/cart.webp`. Letters are dark on white and white on dark; never redraw it. In sentences the name is written PopperzIn.
+- **Fonts:** Goldman Bold for headings (the closest free match to the logo letters), Poppins for text.
+- **Colours:** green `#17803a` on white, `#55cc72` on dark `#0a0f0c`, soft yellow `#fbf6cf` for the enquiry part. All set as variables at the top of `index.html` and `admin.css`.
 - Realistic 3D motion; the opening film stays **under 10 seconds** and must never lag.
-- Dashboard has a **left side menu**, dark, with an outlined active item. On phones it opens from the menu button.
+- Dashboard has a **left side menu** with an outlined active item. On phones it opens from the menu button.
 - The owner works on a phone. Check every change at 390 and 360 px wide, with no sideways scroll. Plain, short English.
 
 ## Folders
@@ -39,7 +42,8 @@ site/                 what visitors get (Vercel serves this folder)
   index.html          the whole website: markup, styles and script in one file
   admin.html/.css/.js the dashboard (no inline script allowed: strict CSP)
   data/catalogue.json starting products, used until the dashboard saves for the first time
-  media/intro/        9-second film: p = phone, l = wide, -lite = slow phones; first/end pictures
+  media/brand/        the cart from the logo
+  media/film/         9-second film: p = phone, l = wide, -lite = slow phones; first/end pictures
   sw.js, manifest.webmanifest   web app (installable, opens offline)
   download/popperzin.apk        signed Android app
 api/                  Vercel functions, Node 22, no npm packages
@@ -119,7 +123,7 @@ To make a new version: raise `versionCode` in `android/AndroidManifest.xml`, pus
 
 - [x] The three settings are in Vercel (29 December 2026)
 - [x] Make the owner's login at `/admin`
-- [ ] Try the real database: add a product with a photo, send a test enquiry (so far tested only on the fake Cloudflare)
+- [ ] Try the real database: add a product with a photo, send a test enquiry (saving products already works on the real one)
 - [ ] Phone, WhatsApp, address and opening hours (dashboard, Shop)
 - [ ] Replace the sample products, prices, variants, modifiers and combos with the shop's own (the site says they are samples while sample photos are in use)
 - [ ] Try the website and the Android app on real phones

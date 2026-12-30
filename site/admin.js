@@ -1107,8 +1107,6 @@
     add(main, [pageHead('Shop', null),
       shopCard,
       h('section', { class: 'card', 'aria-labelledby': 's-c' }, h('h2', { id: 's-c' }, 'Categories'), h('p', null, 'Groups for your products, in the order the website shows them.'), catWrap, catSave.node),
-      h('section', { class: 'card', 'aria-labelledby': 's-l' }, h('h2', { id: 's-l' }, 'Look'), h('p', null, 'How this shop desk looks on this device.'),
-        segmented('Colours', 'th', [['light', 'Light'], ['dark', 'Dark']], theme(), function (v) { setTheme(v); })),
       S.mode === 'demo' ?
         h('section', { class: 'card', 'aria-labelledby': 's-a' }, h('h2', { id: 's-a' }, 'Account'), h('p', null, 'The demo has no account or password. Changes stay in this browser.'),
           h('div', { class: 'card-foot', style: 'margin-top:0' }, h('a', { class: 'btn', href: './?demo=1' }, 'See the website'), h('button', { type: 'button', class: 'btn', onclick: leaveDemo }, 'Leave the demo'))) :
@@ -1177,9 +1175,10 @@
   function theme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
   function setTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem('popperzin-desk-look', t); } catch (e) { /* fine */ }
-    var b = $('theme-btn'); b.textContent = t === 'dark' ? 'Light colours' : 'Dark colours'; b.setAttribute('aria-label', t === 'dark' ? 'Use light colours' : 'Use dark colours');
-    b.removeAttribute('aria-pressed');
+    try { localStorage.setItem('popperzin-theme', t); } catch (e) { /* fine */ }
+    var k = t === 'dark'; $('mode-word').textContent = k ? 'Dark theme' : 'White theme';
+    [].forEach.call(document.querySelectorAll('[data-mode]'), function (b) { b.setAttribute('aria-pressed', k ? 'true' : 'false'); b.title = k ? 'Use the white theme' : 'Use the dark theme'; });
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = k ? '#0c120e' : '#ffffff';
   }
 
   /* ---------- sign in, setup, demo ---------- */
@@ -1288,9 +1287,9 @@
 
   /* ---------- start ---------- */
   (function () {
-    var t = 'dark'; try { t = localStorage.getItem('popperzin-desk-look') || 'dark'; } catch (e) { /* fine */ }
+    var t = 'light'; try { t = localStorage.getItem('popperzin-theme') || 'light'; } catch (e) { /* fine */ }
     setTheme(t === 'dark' ? 'dark' : 'light');
-    $('theme-btn').addEventListener('click', function () { setTheme(theme() === 'dark' ? 'light' : 'dark'); if (route() === 'shop' && S.doc) refresh(); });
+    [].forEach.call(document.querySelectorAll('[data-mode]'), function (b) { b.addEventListener('click', function () { setTheme(theme() === 'dark' ? 'light' : 'dark'); }); });
     $('menu-btn').addEventListener('click', function () { menu(true); });
     $('menu-close').addEventListener('click', function () { menu(false, true); });
     $('shade').addEventListener('click', function () { menu(false, true); });

@@ -36,9 +36,9 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         final FrameLayout box = new FrameLayout(this);
-        box.setBackgroundColor(0xff07090a);
+        box.setBackgroundColor(0xffffffff);
         web = new WebView(this);
-        web.setBackgroundColor(0xff07090a);
+        web.setBackgroundColor(0xffffffff);
         box.addView(web, new FrameLayout.LayoutParams(-1, -1));
         setContentView(box);
         if (Build.VERSION.SDK_INT >= 30) { // keep the page clear of the status bar, notch and keyboard
