@@ -1,7 +1,7 @@
 /* PopperzIn web app: opens without internet after the first visit.
    Change V whenever a file under fonts/, media/ or icons/ is replaced. */
-var V = 'popperzin-3';
-var SHELL = ['./', 'manifest.webmanifest', 'fonts/goldman-bold.woff', 'fonts/poppins-400.woff', 'fonts/poppins-500.woff', 'fonts/poppins-600.woff',
+var V = 'popperzin-4';
+var SHELL = ['./', 'manifest.webmanifest', 'fonts/poppins-400.woff', 'fonts/poppins-500.woff', 'fonts/poppins-600.woff',
   'icons/logo-192.png', 'media/brand/cart.webp', 'media/film/first-p.webp', 'media/film/end-p.webp', 'media/film/first-l.webp', 'media/film/end-l.webp',
   'media/rockets.webp', 'media/flowerpot.jpg', 'media/chakkar.webp', 'media/sparkler.jpg', 'media/cake.webp', 'data/catalogue.json'];
 self.addEventListener('install', function (e) {

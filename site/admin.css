@@ -1,5 +1,4 @@
 /* PopperzIn shop desk. White by default; the sun and moon button sets data-theme="dark". */
-@font-face{font-family:"Head";src:url(fonts/goldman-bold.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"Body";src:url(fonts/poppins-400.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"Body";src:url(fonts/poppins-500.woff) format("woff");font-weight:500;font-display:swap}
 @font-face{font-family:"Body";src:url(fonts/poppins-600.woff) format("woff");font-weight:600 700;font-display:swap}
@@ -124,7 +123,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 14px 60px;outline:none}
 
 /* page header */
 .ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
-.ph h1{font:700 26px/1.15 "Head",system-ui,sans-serif;letter-spacing:-.01em}
+.ph h1{font:600 28px/1.2 "Body",system-ui,sans-serif;letter-spacing:-.01em}
 .ph p{color:var(--dim);margin-top:4px;max-width:38em}
 .ph-acts{display:flex;gap:8px;flex-wrap:wrap}
 @media (min-width:900px){.ph h1{font-size:36px}}
@@ -182,7 +181,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 14px 60px;outline:none}
 .counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .count{display:block;padding:12px 10px;border-radius:10px;background:var(--sunk);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:72px}
 .count:hover{border-color:var(--line-strong)}
-.count b{display:block;font:700 28px/1.1 "Head",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.count b{display:block;font:600 28px/1.1 "Body",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .count span{font-size:13px;color:var(--dim);line-height:1.25;display:block;margin-top:2px}
 .quick{display:grid;gap:8px}
 .quick .btn{justify-content:flex-start}
@@ -212,7 +211,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 14px 60px;outline:none}
 .prow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .prow.nothumb{grid-template-columns:minmax(0,1fr)}
 .thumb{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--sunk);border:1px solid var(--line)}
-div.thumb{display:flex;align-items:center;justify-content:center;color:var(--dim);font:700 20px "Head",system-ui,sans-serif}
+div.thumb{display:flex;align-items:center;justify-content:center;color:var(--dim);font:600 20px "Body",system-ui,sans-serif}
 .prow .ttl{font-weight:600;overflow-wrap:anywhere}
 .prow .sub{font-size:14px;color:var(--dim);overflow-wrap:anywhere}
 .prow .ctl{grid-column:1/-1;display:flex;gap:6px;align-items:center}
@@ -284,7 +283,7 @@ dialog::backdrop{background:rgba(4,8,9,.56)}
 dialog.sheet{position:fixed;inset:0 0 0 auto;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--bg);overflow:hidden}
 dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet-in .16s ease-out}
 .sheet-head{flex:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 8px 6px 16px;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
-.sheet-head h2{flex:1;min-width:0;font:700 20px/1.2 "Head",system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-head h2{flex:1;min-width:0;font:600 20px/1.2 "Body",system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sheet-head .ib{background:none;color:var(--ink)}
 .sheet-head .ib:hover{background:var(--hover)}
 .sheet-head :focus-visible{outline-color:var(--focus)}
@@ -304,7 +303,7 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet-in .16s ea
 /* small dialog */
 dialog.ask{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:20px;border:0;border-radius:14px;background:var(--card);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:auto}
 dialog.ask[open]{animation:ask-in .14s ease-out}
-dialog.ask h2{font:700 21px/1.25 "Head",system-ui,sans-serif;margin-bottom:8px}
+dialog.ask h2{font:600 21px/1.25 "Body",system-ui,sans-serif;margin-bottom:8px}
 dialog.ask .ask-body{color:var(--ink);font-size:16px;overflow-wrap:anywhere}
 dialog.ask .ask-body p + p,.ask-body p + ul,.ask-body ul + p{margin-top:8px}
 .ask-acts{display:flex;flex-direction:column;gap:8px;margin-top:18px}
@@ -312,7 +311,7 @@ dialog.ask .ask-body p + p,.ask-body p + ul,.ask-body ul + p{margin-top:8px}
 @keyframes ask-in{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 
 /* enquiry detail */
-.who-big{font:700 24px/1.2 "Head",system-ui,sans-serif;overflow-wrap:anywhere}
+.who-big{font:600 24px/1.2 "Body",system-ui,sans-serif;overflow-wrap:anywhere}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .msg{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--sunk);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
 .lines > li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
@@ -322,14 +321,14 @@ dialog.ask .ask-body p + p,.ask-body p + ul,.ask-body ul + p{margin-top:8px}
 .lines .lq{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .lines .lp{grid-column:2;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .total{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:6px;padding-top:12px;border-top:2px solid var(--ink);font-weight:600}
-.total b{font:700 22px/1 "Head",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.total b{font:600 22px/1 "Body",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 
 /* gate (sign in) */
 .gate{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 14px}
 .gate-card{width:100%;max-width:420px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:28px 22px;border-top:5px solid var(--ink)}
 :root[data-theme="dark"] .gate-card{border-top-color:var(--accent)}
 .gate-sub{color:var(--dim);margin:2px 0 20px;font-size:15px;letter-spacing:.02em}
-.gate-card h1,.gate-card h2{font:700 22px/1.25 "Head",system-ui,sans-serif;margin-bottom:6px}
+.gate-card h1,.gate-card h2{font:600 22px/1.25 "Body",system-ui,sans-serif;margin-bottom:6px}
 .gate-card .btn{width:100%;margin-top:18px}
 .gate-card .btn + .btn{margin-top:8px}
 

@@ -29,7 +29,7 @@ PopperzIn is a firecracker shop in India. This repository holds its website, its
 
 - **White theme by default**, with a sun and moon icon button for the dark theme. The choice is kept on the device (`popperzin-theme`) and shared by the website and the dashboard.
 - **Logo:** the owner's own (30 December 2026): POPPERZ in wide modern letters, IN on a green cart with coloured sparks, a yellow stroke, and "FIREWORK & CELEBRATIONS". In the pages it is the `#logo` symbol: letters as shapes from the owner's PDF, cart picture `site/media/brand/cart.webp`. Letters are dark on white and white on dark; never redraw it. In sentences the name is written PopperzIn.
-- **Fonts:** Goldman Bold for headings (the closest free match to the logo letters), Poppins for text.
+- **Fonts:** Poppins for everything, headings in SemiBold. The wide letters belong to the logo only; the owner did not like them for headings (30 December 2026).
 - **Colours:** green `#17803a` on white, `#55cc72` on dark `#0a0f0c`, soft yellow `#fbf6cf` for the enquiry part. All set as variables at the top of `index.html` and `admin.css`.
 - Realistic 3D motion; the opening film stays **under 10 seconds** and must never lag.
 - Dashboard has a **left side menu** with an outlined active item. On phones it opens from the menu button.
