@@ -33,6 +33,8 @@ function price(v, what) {
   const n = Number(v); if (!Number.isInteger(n) || n < 0 || n > 10000000) throw new Say(400, `The shop price of "${what}" must be a whole number of rupees.`);
   return n;
 }
+/* the Malayalam text beside an English one; kept only when it is filled in */
+const ml = (x, key, max) => { const s = str(x && x[key], max); return s ? { [key]: s } : {}; };
 const pick = (v, ok, d) => (ok.includes(v) ? v : d);
 function image(v) {
   const s = str(v, 120);
@@ -43,18 +45,18 @@ function image(v) {
 function tidy(d) {
   const S = ['active', 'soldout', 'hidden'], V = ['active', 'soldout'], c = new Set(), m = new Set(), i = new Set(), b = new Set(), sh = d.shop || {};
   const out = { shop: { phone: str(sh.phone, 40), whatsapp: str(sh.whatsapp, 40), address: str(sh.address, 300), hours: str(sh.hours, 200) } };
-  out.categories = list(d.categories, 20, 'categories').map((x) => ({ id: id(x && x.id, c, 'category'), name: name(x.name, 'category') }));
+  out.categories = list(d.categories, 20, 'categories').map((x) => ({ id: id(x && x.id, c, 'category'), name: name(x.name, 'category'), ...ml(x, 'nameMl', 80) }));
   out.modifiers = list(d.modifiers, 40, 'modifiers').map((x) => {
-    const o = new Set(), g = { id: id(x && x.id, m, 'modifier'), name: name(x.name, 'modifier'), help: str(x.help, 160) };
-    g.options = list(x.options, 20, 'options').map((y) => { const n = name(y && y.name, 'option'); return { id: id(y.id, o, 'option'), name: n, price: price(y.price, n) }; });
+    const o = new Set(), g = { id: id(x && x.id, m, 'modifier'), name: name(x.name, 'modifier'), help: str(x.help, 160), ...ml(x, 'nameMl', 80), ...ml(x, 'helpMl', 160) };
+    g.options = list(x.options, 20, 'options').map((y) => { const n = name(y && y.name, 'option'); return { id: id(y.id, o, 'option'), name: n, ...ml(y, 'nameMl', 80), price: price(y.price, n) }; });
     if (!g.options.length) throw new Say(400, `"${g.name}" needs at least one option.`);
     g.max = Math.min(g.options.length, Math.max(1, Math.trunc(Number(x.max)) || 1)); g.min = Math.min(g.max, Math.max(0, Math.trunc(Number(x.min)) || 0)); return g;
   });
   out.items = list(d.items, 200, 'products').map((x) => {
     const v = new Set(), n = name(x && x.name, 'product'), sc = Number(x.scene);
-    return { id: id(x.id, i, 'product'), name: n, category: c.has(x.category) ? x.category : '', desc: str(x.desc, 400), image: image(x.image), status: pick(x.status, S, 'hidden'),
+    return { id: id(x.id, i, 'product'), name: n, ...ml(x, 'nameMl', 80), category: c.has(x.category) ? x.category : '', desc: str(x.desc, 400), ...ml(x, 'descMl', 400), image: image(x.image), status: pick(x.status, S, 'hidden'),
       scene: x.scene !== null && x.scene !== undefined && Number.isInteger(sc) && sc >= 0 && sc <= 4 ? sc : null, price: price(x.price, n),
-      variants: list(x.variants, 20, 'variants').map((y) => { const vn = name(y && y.name, 'variant'); return { id: id(y.id, v, 'variant'), name: vn, price: price(y.price, n + ', ' + vn), status: pick(y.status, V, 'active') }; }),
+      variants: list(x.variants, 20, 'variants').map((y) => { const vn = name(y && y.name, 'variant'); return { id: id(y.id, v, 'variant'), name: vn, ...ml(y, 'nameMl', 80), price: price(y.price, n + ', ' + vn), status: pick(y.status, V, 'active') }; }),
       modifiers: [...new Set(list(x.modifiers, 40, 'modifiers').filter((y) => m.has(y)))] };
   });
   const find = new Map(out.items.map((x) => [x.id, x]));
@@ -66,7 +68,7 @@ function tidy(d) {
       return { item: it.id, variant: va, qty: Math.min(99, Math.max(1, Math.trunc(Number(y.qty)) || 1)) };
     });
     if (!lines.length) throw new Say(400, `The combo "${n}" needs at least one product.`);
-    return { id: id(x.id, b, 'combo'), name: n, desc: str(x.desc, 400), image: image(x.image), status: pick(x.status, S, 'hidden'), price: price(x.price, n), lines };
+    return { id: id(x.id, b, 'combo'), name: n, desc: str(x.desc, 400), ...ml(x, 'nameMl', 80), ...ml(x, 'descMl', 400), image: image(x.image), status: pick(x.status, S, 'hidden'), price: price(x.price, n), lines };
   });
   return out;
 }
@@ -74,9 +76,9 @@ function tidy(d) {
 function open(d) {
   const items = d.items.filter((x) => x.status !== 'hidden'), ids = new Set(items.map((x) => x.id));
   return { shop: d.shop, categories: d.categories,
-    modifiers: d.modifiers.map((g) => ({ id: g.id, name: g.name, help: g.help, min: g.min, max: g.max, options: g.options.map((o) => ({ id: o.id, name: o.name })) })),
-    items: items.map((x) => ({ id: x.id, name: x.name, category: x.category, desc: x.desc, image: x.image, status: x.status, scene: x.scene, modifiers: x.modifiers, variants: x.variants.map((v) => ({ id: v.id, name: v.name, status: v.status })) })),
-    combos: d.combos.filter((x) => x.status !== 'hidden' && x.lines.every((l) => ids.has(l.item))).map((x) => ({ id: x.id, name: x.name, desc: x.desc, image: x.image, status: x.status, lines: x.lines })) };
+    modifiers: d.modifiers.map((g) => ({ id: g.id, name: g.name, help: g.help, nameMl: g.nameMl, helpMl: g.helpMl, min: g.min, max: g.max, options: g.options.map((o) => ({ id: o.id, name: o.name, nameMl: o.nameMl })) })),
+    items: items.map((x) => ({ id: x.id, name: x.name, nameMl: x.nameMl, descMl: x.descMl, category: x.category, desc: x.desc, image: x.image, status: x.status, scene: x.scene, modifiers: x.modifiers, variants: x.variants.map((v) => ({ id: v.id, name: v.name, nameMl: v.nameMl, status: v.status })) })),
+    combos: d.combos.filter((x) => x.status !== 'hidden' && x.lines.every((l) => ids.has(l.item))).map((x) => ({ id: x.id, name: x.name, nameMl: x.nameMl, desc: x.desc, descMl: x.descMl, image: x.image, status: x.status, lines: x.lines })) };
 }
 /** Turns what a visitor picked into lines with names and the shop's private prices, from our own list. */
 function resolve(d, picks) {

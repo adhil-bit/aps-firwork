@@ -228,7 +228,7 @@
     },
     stats: function () {
       var from = Date.now() - 62 * 864e5;
-      return later({ rows: demoRead().enquiries.filter(function (e) { return e.createdAt > from; }).map(function (e) { return { t: e.createdAt, s: e.status, who: String(e.phone).replace(/\D/g, '').slice(-10), lines: e.lines || [] }; }) });
+      return later({ rows: demoRead().enquiries.filter(function (e) { return e.createdAt > from; }).map(function (e) { return { t: e.createdAt, s: e.status, who: String(e.phone || '').replace(/\D/g, '').slice(-10) || String(e.name).toLowerCase(), lines: e.lines || [] }; }) });
     },
     patchEnquiry: function (b) {
       var d = demoRead(), e = byId(d.enquiries, b.id);
@@ -425,6 +425,13 @@
     return h(o.area ? 'textarea' : 'input', { type: o.area ? null : (o.type || 'text'), value: obj[key] || '', maxlength: o.max, autocomplete: o.auto || 'off', inputmode: o.inputmode, 'data-first': o.first, rows: o.area ? 3 : null, placeholder: o.placeholder,
       oninput: function (e) { obj[key] = e.target.value; } });
   }
+  /* optional Malayalam text; left out of the data while it is empty */
+  function mlInput(obj, key, o) {
+    o = o || {};
+    return h(o.area ? 'textarea' : 'input', { type: o.area ? null : 'text', lang: 'ml', value: obj[key] || '', maxlength: o.max || LIM.name, autocomplete: 'off', rows: o.area ? 3 : null, placeholder: '\u0D2E\u0D32\u0D2F\u0D3E\u0D33\u0D02',
+      oninput: function (e) { if (e.target.value.trim()) obj[key] = e.target.value; else delete obj[key]; } });
+  }
+  var ML_HINT = 'Optional. Shown when a visitor picks Malayalam. If empty, the English shows.';
   function priceInput(obj, key, small) {
     var inp = h('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: 7, placeholder: small ? 'No price' : 'Leave empty if no price', value: obj[key] == null ? '' : String(obj[key]), 'data-price': true });
     inp.addEventListener('input', function () {
@@ -586,6 +593,7 @@
             return h('div', { class: 'row-main' },
               rf('Variant name', h('input', { type: 'text', maxlength: LIM.name, autocomplete: 'off', value: v.name, placeholder: 'Such as Small or Box of 10', oninput: function (e) { v.name = e.target.value; } })),
               rf('Shop price (\u20B9)', priceInput(v, 'price', true)),
+              rf('In Malayalam (optional)', mlInput(v, 'nameMl'), 'wide'),
               h('label', { class: 'check wide' }, h('input', { type: 'checkbox', checked: v.status === 'soldout', onchange: function (e) { v.status = e.target.checked ? 'soldout' : 'active'; } }), 'Sold out'));
           },
           beforeRemove: function (v) {
@@ -604,10 +612,12 @@
         var used = orig ? combosUsingItem(S.doc, orig.id) : [];
         add(body, h('div', { class: 'card' },
           field('Name', nameInp),
+          field('Name in Malayalam', mlInput(draft, 'nameMl'), ML_HINT),
           h('div', { class: 'f' }, h('label', { for: (catSel.id = uid()) }, 'Category'), catSel,
             h('button', { type: 'button', class: 'linkbtn', onclick: function () { newCatBox.hidden = false; newCat.focus(); } }, 'Add a new category')),
           newCatBox,
           field('Description', textInput(draft, 'desc', { area: true, max: LIM.desc }), 'Shown on the website.'),
+          field('Description in Malayalam', mlInput(draft, 'descMl', { area: true, max: LIM.desc })),
           photoField(draft, ctx),
           segmented('Status', 'st', [['active', 'Active'], ['soldout', 'Sold out'], ['hidden', 'Hidden']], draft.status, function (v) { draft.status = v; }, 'Hidden products do not appear on the website.'),
           priceBox,
@@ -697,7 +707,9 @@
         drawSum();
         add(body, h('div', { class: 'card' },
           field('Name', nameInp),
+          field('Name in Malayalam', mlInput(draft, 'nameMl'), ML_HINT),
           field('Description', textInput(draft, 'desc', { area: true, max: LIM.desc }), 'Shown on the website.'),
+          field('Description in Malayalam', mlInput(draft, 'descMl', { area: true, max: LIM.desc })),
           photoField(draft, ctx),
           segmented('Status', 'st', [['active', 'Active'], ['soldout', 'Sold out'], ['hidden', 'Hidden']], draft.status, function (v) { draft.status = v; }, 'Hidden combos do not appear on the website.'),
           h('div', { class: 'block' }, h('h3', null, 'What is in it'), h('p', null, 'Choose each product, its variant and how many.'), lines),
@@ -745,7 +757,8 @@
           row: function (o) {
             return h('div', { class: 'row-main' },
               rf('Choice', h('input', { type: 'text', maxlength: LIM.name, autocomplete: 'off', value: o.name, placeholder: 'Such as Gift box', oninput: function (e) { o.name = e.target.value; } })),
-              rf('Extra (\u20B9)', priceInput(o, 'price', true)));
+              rf('Extra (\u20B9)', priceInput(o, 'price', true)),
+              rf('In Malayalam (optional)', mlInput(o, 'nameMl'), 'wide'));
           }
         });
         var prods = S.doc.items.length ? h('div', { class: 'checks' }, S.doc.items.map(function (it) {
@@ -756,7 +769,9 @@
         add(body, h('div', { class: 'card' },
           h('p', { class: 'note', style: 'margin-bottom:14px' }, 'Choices a customer can add to a product, such as gift packing.'),
           field('Name', nameInp),
+          field('Name in Malayalam', mlInput(draft, 'nameMl'), ML_HINT),
           field('Short help text', textInput(draft, 'help', { max: LIM.help, placeholder: 'Such as Choose how it is packed' }), 'Shown to the customer under the name.'),
+          field('Help text in Malayalam', mlInput(draft, 'helpMl', { max: LIM.help })),
           segmented('Does the customer have to choose?', 'req', [['0', 'Optional'], ['1', 'Required']], draft.min > 0 ? '1' : '0', function (v) { draft.min = v === '1' ? 1 : 0; ctx.touch(); }),
           segmented('How many can they pick?', 'many', [['one', 'Pick one'], ['several', 'Pick several']], several ? 'several' : 'one', function (v) {
             several = v === 'several'; maxBox.hidden = !several;
@@ -858,8 +873,8 @@
         add(body, [
           h('div', { class: 'card' },
             h('p', { class: 'who-big' }, e.name || 'No name given'),
-            h('p', { class: 'muted' }, (e.phone || 'No phone number') + ' \u00B7 ' + when(e.createdAt)),
-            h('div', { class: 'contact' },
+            h('p', { class: 'muted' }, (e.phone ? e.phone + ' \u00B7 ' : '') + when(e.createdAt)),
+            !digits ? h('p', { class: 'note', style: 'margin-top:10px' }, 'Sent on WhatsApp. Look for the chat with this name and list, and reply there.') : h('div', { class: 'contact' },
               digits ? h('a', { class: 'btn pri', href: 'tel:' + digits, 'data-first': true }, icon('phone'), 'Call') : h('button', { class: 'btn', disabled: true, type: 'button' }, icon('phone'), 'Call'),
               wa ? h('a', { class: 'btn', href: wa, target: '_blank', rel: 'noopener noreferrer' }, icon('chat'), 'WhatsApp') : h('button', { class: 'btn', disabled: true, type: 'button' }, icon('chat'), 'WhatsApp')),
             e.message ? h('p', { class: 'msg' }, e.message) : null),
@@ -1015,7 +1030,7 @@
           sub: [['7 days', num(function () { return String(week.length); })], ['30 days', num(function () { return String(month.length); })], ['Per day', num(function () { return String(Math.round(month.length / 3) / 10); })]] }),
         kpi({ title: 'Estimate today', icon: 'rupee', color: 'c6', value: num(function () { return rupee(worth(today)); }), extra: statRows ? delta(worth(today), worth(yest), 'than yesterday. Not sales.', true) : null,
           sub: [['7 days', num(function () { return rupee(worth(week)); })], ['30 days', num(function () { return rupee(worth(month)); })]] }),
-        kpi({ title: 'Waiting for a call', icon: 'clock', color: 'c2', href: '#enquiries', onclick: function () { S.ui.enqStatus = 'new'; S.ui.enqQ = ''; }, value: cv('new'), extra: old ? h('small', null, 'Oldest: ' + when(old)) : null,
+        kpi({ title: 'Waiting for a reply', icon: 'clock', color: 'c2', href: '#enquiries', onclick: function () { S.ui.enqStatus = 'new'; S.ui.enqQ = ''; }, value: cv('new'), extra: old ? h('small', null, 'Oldest: ' + when(old)) : null,
           sub: [['Contacted', cv('contacted')], ['Ready', cv('ready')], ['Done', cv('done')]] }),
         kpi({ title: 'Customers, 7 days', icon: 'users', color: 'c7', value: num(function () { return String(ps.length); }), extra: statRows ? delta(ps.length, people(prev).length, 'than 7 days before') : null,
           sub: [['New', num(function () { return String(ps.length - back); })], ['Came back', num(function () { return String(back); })]] }),
@@ -1039,7 +1054,7 @@
       if (!homeData) { add(callList, h('p', { class: 'empty', role: 'status' }, 'Loading enquiries\u2026')); return; }
       if (homeData.error) { add(callList, h('div', { class: 'alert', role: 'alert' }, h('p', null, 'Could not load enquiries. ' + homeData.error), h('button', { type: 'button', class: 'btn', onclick: function () { homeData = null; drawCalls(); fetchHome(); } }, 'Try again'))); return; }
       var n = homeData.counts.new || 0;
-      if (!homeData.list.length) add(callList, h('p', { class: 'empty' }, 'No new enquiries. Nobody is waiting for a call.'));
+      if (!homeData.list.length) add(callList, h('p', { class: 'empty' }, 'No new enquiries. Nobody is waiting for a reply.'));
       else add(callList, [h('ul', { class: 'list' }, homeData.list.slice(0, 6).map(enqRow)), n > 6 ? h('p', { style: 'margin-top:8px' }, h('a', { class: 'linkbtn', href: '#enquiries' }, 'See all ' + n + ' new enquiries')) : null]);
     }
     function draw() { drawCards(); drawChart(); drawRing(); drawCalls(); }
@@ -1054,13 +1069,13 @@
     var ringPick = h('select', { class: 'when2', 'aria-label': 'Time for what people ask for', onchange: function () { S.ui.ring = Number(ringPick.value); drawRing(); } }, [[1, 'Today'], [7, '7 days'], [30, '30 days']].map(function (x) { return h('option', { value: x[0], selected: S.ui.ring === x[0] }, x[1]); }));
     var todo = [];
     if (!d.shop.phone) todo.push('The shop phone number is not set.');
-    if (!d.shop.whatsapp) todo.push('The WhatsApp number is not set.');
+    if (!d.shop.whatsapp) todo.push('The WhatsApp number is not set. Customers cannot send their list until you add it.');
     if (!d.shop.address) todo.push('The shop address is not set.');
     add(main, [h('h1', { class: 'vh' }, 'Dashboard'), note, cards,
       h('div', { class: 'dash' },
         h('section', { class: 'card', 'aria-labelledby': 'h-ch' }, h('div', { class: 'card-head' }, h('div', null, h('h2', { id: 'h-ch' }, 'Enquiries a day'), h('p', null, 'Compared with the days before')), spans), plot, sums, tbl),
         h('section', { class: 'card', 'aria-labelledby': 'h-as' }, h('div', { class: 'card-head' }, h('h2', { id: 'h-as' }, 'What people ask for'), ringPick), ring),
-        h('section', { class: 'card', 'aria-labelledby': 'h-call' }, h('div', { class: 'card-head' }, h('h2', { id: 'h-call' }, 'Waiting for a call'), h('a', { class: 'linkbtn', href: '#enquiries' }, 'All enquiries')), callList),
+        h('section', { class: 'card', 'aria-labelledby': 'h-call' }, h('div', { class: 'card-head' }, h('h2', { id: 'h-call' }, 'Waiting for a reply'), h('a', { class: 'linkbtn', href: '#enquiries' }, 'All enquiries')), callList),
         h('section', { class: 'card', 'aria-labelledby': 'h-add' }, h('h2', { id: 'h-add' }, 'Quick add'),
           h('div', { class: 'quick' },
             h('button', { type: 'button', class: 'btn', 'data-fk': 'qa-p', onclick: function () { editProduct(null); } }, icon('plus'), 'Add a product'),
@@ -1082,7 +1097,7 @@
     function line(name, kind, run) { return h('li', null, h('button', { type: 'button', onclick: function () { drop(d); run(); } }, h('b', null, name), h('span', null, kind))); }
     function draw(found) {
       var q = input.value.trim().toLowerCase(), out = []; list.textContent = ''; if (!q) return;
-      function hit(x) { return x.name.toLowerCase().indexOf(q) > -1; }
+      function hit(x) { return (x.name + ' ' + (x.nameMl || '')).toLowerCase().indexOf(q) > -1; }
       S.doc.items.filter(hit).slice(0, 6).forEach(function (x) { out.push(line(x.name, 'Product', function () { location.hash = '#products'; editProduct(x.id); })); });
       S.doc.combos.filter(hit).slice(0, 4).forEach(function (x) { out.push(line(x.name, 'Combo', function () { location.hash = '#combos'; editCombo(x.id); })); });
       S.doc.modifiers.filter(hit).slice(0, 3).forEach(function (x) { out.push(line(x.name, 'Modifier', function () { location.hash = '#modifiers'; editModifier(x.id); })); });
@@ -1113,9 +1128,9 @@
         q.next ? h('div', { style: 'text-align:center;margin-top:12px' }, h('button', { type: 'button', class: 'btn', disabled: q.loading, onclick: function () { loadEnquiries(true).then(function () { drawList(); }); drawList(); } }, q.loading ? 'Loading\u2026' : 'Show older enquiries')) : null]);
     }
     function go() { var p = loadEnquiries(false); drawList(); p.then(function () { if (route() === 'enquiries') { drawChips(); drawList(); } }); }
-    var search = h('input', { type: 'search', value: S.ui.enqQ, placeholder: 'Search name, phone or product', 'aria-label': 'Search enquiries', maxlength: 80, 'data-fk': 'enq-q',
+    var search = h('input', { type: 'search', value: S.ui.enqQ, placeholder: 'Search name or product', 'aria-label': 'Search enquiries', maxlength: 80, 'data-fk': 'enq-q',
       oninput: function (e) { S.ui.enqQ = e.target.value.trim(); clearTimeout(timer); timer = setTimeout(go, 280); } });
-    add(main, [pageHead('Enquiries', 'Lists sent from the website. Call the customer, then move the enquiry along.'),
+    add(main, [pageHead('Enquiries', 'Copies of the lists sent to you on WhatsApp. Reply there, then move the enquiry along.'),
       h('div', { class: 'filters' }, chips, h('div', { class: 'search' }, icon('search'), search)),
       h('div', { class: 'card' }, listBox)]);
     drawChips();
@@ -1297,7 +1312,7 @@
       list: D.cats, max: LIM.cats, noun: 'category', addLabel: 'Add a category', empty: 'No categories yet.',
       nameOf: function (c) { return c.name; }, make: function () { return { id: '', name: '' }; },
       touch: function () { catSave.state.className = 'state'; catSave.state.textContent = S.shopDirty() ? 'Changes not saved yet' : ''; },
-      row: function (c) { return h('div', { class: 'row-main one' }, rf('Category name', h('input', { type: 'text', maxlength: LIM.name, autocomplete: 'off', value: c.name, oninput: function (e) { c.name = e.target.value; } }))); },
+      row: function (c) { return h('div', { class: 'row-main one' }, rf('Category name', h('input', { type: 'text', maxlength: LIM.name, autocomplete: 'off', value: c.name, oninput: function (e) { c.name = e.target.value; } })), rf('In Malayalam (optional)', mlInput(c, 'nameMl'))); },
       beforeRemove: function (c) {
         var used = c.id ? S.doc.items.filter(function (i) { return i.category === c.id; }) : [];
         if (!used.length) return true;
@@ -1313,7 +1328,7 @@
       return api.password({ current: cur.value, next: nxt.value }).then(function () { cur.value = nxt.value = again.value = ''; });
     });
     var shopCard = h('section', { class: 'card', 'aria-labelledby': 's-d' }, h('h2', { id: 's-d' }, 'Shop details'), h('p', null, 'Shown on the website so customers can reach you. Leave a box empty to show nothing.'),
-      h('div', { class: 'two' }, field('Phone', textInput(D.shop, 'phone', { type: 'tel', max: 30, inputmode: 'tel' })), field('WhatsApp number', textInput(D.shop, 'whatsapp', { type: 'tel', max: 30, inputmode: 'tel' }))),
+      h('div', { class: 'two' }, field('Phone', textInput(D.shop, 'phone', { type: 'tel', max: 30, inputmode: 'tel' })), field('WhatsApp number', textInput(D.shop, 'whatsapp', { type: 'tel', max: 30, inputmode: 'tel' }), 'Customers send their list to this number.')),
       field('Address', textInput(D.shop, 'address', { area: true, max: 300 })),
       field('Opening hours', textInput(D.shop, 'hours', { max: 160, placeholder: 'Such as 10 am to 9 pm, every day' })),
       shopSave.node);

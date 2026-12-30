@@ -10,7 +10,7 @@
 <meta name="theme-color" id="tc" content="#ffffff">
 <link rel="icon" type="image/png" href="icons/logo-48.png"><link rel="apple-touch-icon" href="icons/logo-180.png">
 <meta name="apple-mobile-web-app-title" content="PopperzIn">
-<script>try{if(localStorage.getItem('popperzin-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('tc').content='#0a0f0c';}}catch(e){}</script>
+<script>try{if(localStorage.getItem('popperzin-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('tc').content='#0a0f0c';}if(localStorage.getItem('popperzin-lang')==='ml'){document.documentElement.lang='ml';document.documentElement.className='wait';}}catch(e){}</script>
 <link rel="preload" href="fonts/poppins-600.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face{font-family:"Body";src:url(fonts/poppins-400.woff) format("woff");font-weight:400;font-display:swap}
@@ -46,14 +46,32 @@ a{color:var(--ac);text-underline-offset:3px}
 .sky .lg-w{fill:#fff}
 .top .btn{min-height:44px;padding:8px 14px;font-size:15px}
 .count{display:inline-block;min-width:24px;padding:2px 7px;border-radius:999px;background:var(--ac);color:var(--on);font-weight:600;text-align:center}
-.mode{display:grid;place-items:center;width:46px;height:46px;flex:none;border:1.5px solid var(--line);border-radius:50%;background:var(--slate);color:var(--ink);cursor:pointer}
-.mode:hover{border-color:var(--ac);color:var(--ac)}
-.mode svg{width:22px;height:22px}
+/* small round and long buttons; the invisible edge keeps them easy to tap */
+.mode,.lang{position:relative;flex:none;height:36px;border:1px solid var(--line);background:var(--slate);color:var(--ink);cursor:pointer;border-radius:999px}
+.mode::after,.lang::after{content:"";position:absolute;inset:-5px -2px}
+.mode{display:grid;place-items:center;width:36px;padding:0}
+.mode:hover,.lang:hover{border-color:var(--ac)}
+.mode svg{width:17px;height:17px}
 .mode .sun{display:none}
 [data-theme="dark"] .mode .sun{display:block}
 [data-theme="dark"] .mode .moon{display:none}
-@media (max-width:382px){.top{gap:6px;padding:0 10px 0 12px}.top .logo{width:118px;height:58px}.top .btn{padding:8px 11px}}
-@media (min-width:800px){:root{--hd:104px}.top{padding:0 max(40px,calc((100% - 1280px) / 2));gap:12px}.logo{width:178px;height:88px}}
+.lang{display:flex;align-items:center;padding:2px;font:600 13px/1 "Body",system-ui,sans-serif}
+.lang span{display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;color:var(--dim)}
+.lang i{font-style:normal}.lang .full{display:none}
+html:lang(en) .lang .en,html:lang(ml) .lang .ml{background:var(--ac);color:var(--on)}
+.top .btn{min-height:40px}
+/* Malayalam letters are taller and wider than English ones */
+html:lang(ml) body{font-size:16px;line-height:1.7}
+html:lang(ml) :is(h1,h2,h3,h4,.btn,.now,.tile h4){letter-spacing:0;line-height:1.45}
+html:lang(ml) :is(.say h1){font-size:clamp(25px,6.6vw,42px)}
+html:lang(ml) .sec h2{font-size:clamp(24px,5.6vw,36px)}
+html:lang(ml) :is(.goods,.tile) h4{font-size:15px}
+html:lang(ml) .cats a{font-size:13px;line-height:1.4}
+.wait :is(main,.top .btn){visibility:hidden}
+@media (max-width:440px){.top{gap:6px;padding:0 10px 0 12px}.top .logo{width:120px;height:59px}.top .btn{padding:7px 10px;font-size:14px}}
+@media (max-width:373px){.top .logo{width:106px;height:52px}}
+@media (max-width:340px){.top{gap:4px}.top .logo{width:82px;height:40px}.top .btn{padding:7px 8px}}
+@media (min-width:800px){:root{--hd:104px}.top{padding:0 max(40px,calc((100% - 1280px) / 2));gap:12px}.logo{width:178px;height:88px}.top .btn{min-height:44px}.mode,.lang{height:40px}.mode{width:40px}.lang span{height:34px;padding:0 12px}.lang .short{display:none}.lang .full{display:inline}}
 
 /* opening: the film in a frame, the words on the page below it */
 .hero{max-width:1360px;margin:0 auto;padding:0 12px 34px}
@@ -233,6 +251,7 @@ footer p+p{margin-top:12px}
 </defs></svg>
 <header class="top" id="top">
   <a class="home" href="#journey" aria-label="PopperzIn, back to the start"><svg class="logo" role="img" aria-label="PopperzIn"><use href="#logo"/></svg></a>
+  <button class="lang" id="lang" type="button"><span class="en"><i class="short">EN</i><i class="full">English</i></span><span class="ml" lang="ml"><i class="short">മ</i><i class="full">മലയാളം</i></span></button>
   <button class="mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false">
     <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
     <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.500 1.500M17.200 17.200l1.500 1.500M18.700 5.300l-1.500 1.500M6.800 17.200l-1.500 1.500"/></svg>
@@ -283,7 +302,7 @@ if(window.HERO.auto){h.classList.add('playing');var p=document.getElementById('p
     <h2 id="h-how">How it works</h2>
     <ol class="steps">
       <li><h3>Choose</h3><p>Add the crackers you are interested in to your enquiry list.</p></li>
-      <li><h3>Send</h3><p>Send the list with your name and phone number. Nothing is paid for on this site.</p></li>
+      <li><h3>Send</h3><p>Send the list to the shop on WhatsApp. Nothing is paid for on this site.</p></li>
       <li><h3>Collect at the shop</h3><p>We go through sizes and packs with you, and you collect in person.</p></li>
     </ol>
   </div>
@@ -338,16 +357,15 @@ if(window.HERO.auto){h.classList.add('playing');var p=document.getElementById('p
       </div>
       <form id="form" novalidate>
         <h3>Send it to the shop</h3>
+        <p class="lede">WhatsApp opens with your list already written. You only press send.</p>
         <label for="f-name">Your name</label>
         <input id="f-name" name="name" autocomplete="name">
-        <label for="f-phone">Phone number</label>
-        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
         <label for="f-msg">Message</label>
         <textarea id="f-msg" name="message" placeholder="For example: the occasion, and how many people"></textarea>
         <p class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></p>
-        <button class="send" id="send" type="submit">Send enquiry</button>
+        <button class="send" id="send" type="submit">Send on WhatsApp</button>
         <p class="status" id="status" role="status" aria-live="polite"></p>
-        <p id="wa" hidden><a class="send wa" id="walink" target="_blank" rel="noopener">Also send it on WhatsApp</a></p>
+        <p id="wa" hidden><a class="send wa" id="walink" target="_blank" rel="noopener">Open WhatsApp again</a></p>
       </form>
     </div>
   </div>
@@ -388,7 +406,7 @@ if(window.HERO.auto){h.classList.add('playing');var p=document.getElementById('p
   <div class="wrap">
     <div class="foot"><svg class="logo" role="img" aria-label="PopperzIn"><use href="#logo"/></svg><svg class="tag" role="img" aria-label="Firework and celebrations"><use href="#tagline"/></svg></div>
     <p>The 3D pictures and the film on this page are computer-made illustrations, not photographs of our stock. Real packs differ in size, wrap and colour.</p>
-    <p>Sample photos from Wikimedia Commons, cropped to fit:
+    <p lang="en">Sample photos from Wikimedia Commons, cropped to fit:
       <a href="https://commons.wikimedia.org/wiki/File:Flares_arrows_Sri_Lanka.JPG">rockets</a> by Peter van der Sluijs, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>;
       <a href="https://commons.wikimedia.org/wiki/File:Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg">flower pot</a> by Subhrajyoti07, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>;
       <a href="https://commons.wikimedia.org/wiki/File:Three_colors_flashing_wheel.jpg">chakkar</a> by Peter van der Sluijs, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>;
@@ -403,6 +421,49 @@ function fb(img,src){img.onerror=null;var p=img.parentNode;if(p&&p.tagName==='PI
 (function(){
 'use strict';
 var d=document,root=d.documentElement,$=function(s,c){return (c||d).querySelector(s)},$$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
+
+/* ---------- English and Malayalam ----------
+   The English text on the page is the key. A text without a line here stays English.
+   Names of products come from the dashboard: nameMl, descMl and helpMl. */
+var ML={
+'Skip to the crackers':'പടക്കങ്ങളിലേക്ക് പോകുക','Enquiry':'ലിസ്റ്റ്','items':'ഇനങ്ങൾ','PopperzIn crackers':'PopperzIn പടക്കങ്ങൾ',
+'Choose your crackers':'പടക്കങ്ങൾ തിരഞ്ഞെടുക്കൂ','Send an enquiry here, then collect at the shop.':'ഇവിടെ നിന്ന് അന്വേഷണം അയയ്ക്കൂ, കടയിൽ വന്ന് കൈപ്പറ്റാം.','See the crackers':'പടക്കങ്ങൾ കാണൂ',
+'Play 3D film':'3D വീഡിയോ കാണൂ','Pause':'നിർത്തുക','Continue':'തുടരുക','Loading':'ലോഡ് ചെയ്യുന്നു','Play again':'വീണ്ടും കാണൂ',
+'Rockets':'റോക്കറ്റുകൾ','Flower pots':'പൂക്കുറ്റി','Ground chakkars':'നിലച്ചക്രം','Sparklers':'കമ്പിത്തിരി','Multi-shot cakes':'മൾട്ടി ഷോട്ട്',
+'The crackers':'പടക്കങ്ങൾ','Tap + to put a cracker on your enquiry list. We go through sizes and packs with you at the shop.':'ലിസ്റ്റിൽ ചേർക്കാൻ + അമർത്തൂ. വലുപ്പവും പാക്കും കടയിൽ വച്ച് വിശദമായി പറഞ്ഞുതരാം.','The products and photos are samples for now.':'ഇപ്പോൾ കാണുന്ന ഇനങ്ങളും ചിത്രങ്ങളും സാമ്പിൾ മാത്രമാണ്.',
+'Categories':'വിഭാഗങ്ങൾ','Category':'വിഭാഗം','More crackers':'കൂടുതൽ പടക്കങ്ങൾ','Combo packs':'കോംബോ പാക്കുകൾ','See all':'എല്ലാം കാണൂ','{n} more':'{n} എണ്ണം കൂടി','{n} types':'{n} തരം','{n} pieces in the pack':'പാക്കിൽ {n} എണ്ണം','1 item':'1 ഇനം','{n} items':'{n} ഇനങ്ങൾ','Out of stock now':'ഇപ്പോൾ സ്റ്റോക്കില്ല','out of stock':'സ്റ്റോക്കില്ല','Out of stock now. Ask us at the shop.':'ഇപ്പോൾ സ്റ്റോക്കില്ല. കടയിൽ ചോദിക്കൂ.',
+'Add to enquiry list:':'ലിസ്റ്റിൽ ചേർക്കുക:','Choose and add:':'തിരഞ്ഞെടുത്ത് ചേർക്കുക:','On your list. Remove:':'ലിസ്റ്റിലുണ്ട്. മാറ്റുക:','On your list. Add another:':'ലിസ്റ്റിലുണ്ട്. ഒന്നുകൂടി ചേർക്കുക:','Add another':'ഒന്നുകൂടി ചേർക്കുക','Choose and add':'തിരഞ്ഞെടുത്ത് ചേർക്കുക','Added. Remove':'ചേർത്തു. മാറ്റുക','Add to enquiry':'ലിസ്റ്റിൽ ചേർക്കുക',
+'See it in 3D':'3D-യിൽ കാണൂ','Type':'തരം','Choose one':'ഒരെണ്ണം തിരഞ്ഞെടുക്കുക','Choose {n}':'{n} എണ്ണം തിരഞ്ഞെടുക്കുക','Optional, choose one':'വേണമെങ്കിൽ ഒരെണ്ണം തിരഞ്ഞെടുക്കാം','Optional, up to {n}':'വേണമെങ്കിൽ {n} എണ്ണം വരെ','Please choose a type.':'ഒരു തരം തിരഞ്ഞെടുക്കൂ.','Please choose:':'ദയവായി തിരഞ്ഞെടുക്കൂ:',
+'Quantity':'എണ്ണം','One less':'ഒന്ന് കുറയ്ക്കുക','One more':'ഒന്ന് കൂട്ടുക','Remove':'മാറ്റുക','Close':'അടയ്ക്കുക','Back':'തിരികെ','Your enquiry list:':'നിങ്ങളുടെ ലിസ്റ്റ്:',
+'How it works':'ഇങ്ങനെ ചെയ്താൽ മതി','Choose':'തിരഞ്ഞെടുക്കൂ','Add the crackers you are interested in to your enquiry list.':'ഇഷ്ടമുള്ള പടക്കങ്ങൾ ലിസ്റ്റിൽ ചേർക്കൂ.','Send':'അയയ്ക്കൂ','Send the list to the shop on WhatsApp. Nothing is paid for on this site.':'ലിസ്റ്റ് വാട്സാപ്പിൽ കടയിലേക്ക് അയയ്ക്കൂ. ഈ സൈറ്റിൽ പണമൊന്നും അടയ്ക്കേണ്ട.','Collect at the shop':'കടയിൽ നിന്ന് കൈപ്പറ്റൂ','We go through sizes and packs with you, and you collect in person.':'വലുപ്പവും പാക്കും ഞങ്ങൾ വിശദമായി പറഞ്ഞുതരാം. നേരിട്ട് വന്ന് കൈപ്പറ്റാം.',
+'Use them safely':'സുരക്ഷിതമായി ഉപയോഗിക്കൂ','Fireworks burn very hot and can injure. These rules apply to everything we sell.':'പടക്കങ്ങൾ അതിയായ ചൂടിൽ കത്തും, പരിക്കേൽക്കാം. ഇവിടെയുള്ള എല്ലാ പടക്കങ്ങൾക്കും ഈ നിയമങ്ങൾ ബാധകമാണ്.',
+'An adult lights it':'മുതിർന്നവർ മാത്രം കത്തിക്കുക','Children watch from a distance, with an adult beside them.':'കുട്ടികൾ മുതിർന്ന ഒരാളോടൊപ്പം ദൂരെ നിന്ന് കാണട്ടെ.',
+'Outdoors, with clear space':'തുറന്ന സ്ഥലത്ത് മാത്രം','Use open ground away from houses, vehicles, dry grass and overhead wires. Never light fireworks indoors.':'വീടുകൾ, വാഹനങ്ങൾ, ഉണങ്ങിയ പുല്ല്, വൈദ്യുതി കമ്പികൾ എന്നിവയിൽ നിന്ന് അകലെ തുറന്ന സ്ഥലം ഉപയോഗിക്കുക. വീടിനുള്ളിൽ ഒരിക്കലും പടക്കം കത്തിക്കരുത്.',
+'Water or sand within reach':'വെള്ളമോ മണലോ അരികിൽ വയ്ക്കുക','Keep a full bucket of water or sand next to you before you light anything.':'എന്തെങ്കിലും കത്തിക്കും മുമ്പ് ഒരു ബക്കറ്റ് നിറയെ വെള്ളമോ മണലോ അരികിൽ കരുതുക.',
+"One at a time, at arm's length":'ഒരു സമയം ഒന്നു മാത്രം, കൈ നീട്ടിപ്പിടിച്ച്','Light a single firework with your arm stretched out, then step well back straight away.':'കൈ നീട്ടിപ്പിടിച്ച് ഒരു പടക്കം മാത്രം കത്തിക്കുക, ഉടൻ തന്നെ നന്നായി പിന്നോട്ട് മാറുക.',
+'Never relight a dud':'കത്താത്തത് വീണ്ടും കത്തിക്കരുത്','If one does not go off, leave it alone for a while, then soak it in water. Do not try again.':'ഒരെണ്ണം പൊട്ടിയില്ലെങ്കിൽ കുറച്ചുനേരം തൊടാതെ വിടുക, പിന്നെ വെള്ളത്തിൽ മുക്കുക. വീണ്ടും കത്തിക്കാൻ ശ്രമിക്കരുത്.',
+'Cotton clothes, covered feet':'കോട്ടൺ വസ്ത്രം, മൂടിയ ചെരിപ്പ്','Wear close-fitting cotton and closed shoes. Loose or synthetic clothing catches fire easily.':'ശരീരത്തോട് ചേർന്ന കോട്ടൺ വസ്ത്രവും മൂടിയ ഷൂസും ധരിക്കുക. അയഞ്ഞതോ സിന്തറ്റിക്കോ ആയ വസ്ത്രങ്ങളിൽ വേഗം തീ പിടിക്കും.',
+'Hold nothing but a sparkler':'കമ്പിത്തിരി ഒഴികെ ഒന്നും കൈയിൽ പിടിക്കരുത്','Never hold a lit firework in your hand, and never point or throw one at anybody.':'കത്തിച്ച പടക്കം ഒരിക്കലും കൈയിൽ പിടിക്കരുത്, ആരുടെയും നേർക്ക് ചൂണ്ടുകയോ എറിയുകയോ ചെയ്യരുത്.',
+'Children and pets stay back':'കുട്ടികളും വളർത്തുമൃഗങ്ങളും അകലെ','Keep small children and animals well away. Pets are calmer indoors.':'ചെറിയ കുട്ടികളെയും മൃഗങ്ങളെയും നന്നായി അകലെ നിർത്തുക. വളർത്തുമൃഗങ്ങളെ വീടിനുള്ളിൽ ആക്കുന്നതാണ് നല്ലത്.',
+'Read and follow the instructions printed on each pack.':'ഓരോ പാക്കിലും അച്ചടിച്ചിരിക്കുന്ന നിർദ്ദേശങ്ങൾ വായിച്ച് അനുസരിക്കുക.',
+'Get the PopperzIn app':'PopperzIn ആപ്പ് എടുക്കൂ','Android app':'ആൻഡ്രോയിഡ് ആപ്പ്','Download the file, then open it to install. Android may ask you to allow installs from your browser first.':'ഫയൽ ഡൗൺലോഡ് ചെയ്ത് തുറന്ന് ഇൻസ്റ്റാൾ ചെയ്യൂ. ബ്രൗസറിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യാൻ ആദ്യം അനുവാദം ചോദിച്ചേക്കാം.','Download for Android':'ആൻഡ്രോയിഡിനായി ഡൗൺലോഡ്','Web app':'വെബ് ആപ്പ്','Works on iPhone, Android and computers, with no download. It opens from its own icon.':'ഐഫോണിലും ആൻഡ്രോയിഡിലും കമ്പ്യൂട്ടറിലും പ്രവർത്തിക്കും, ഡൗൺലോഡ് വേണ്ട. സ്വന്തം ഐക്കണിൽ നിന്ന് തുറക്കാം.','Install web app':'വെബ് ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യൂ',
+'Installed. Look for the PopperzIn icon on your home screen or in your apps.':'ഇൻസ്റ്റാൾ ചെയ്തു. ഹോം സ്ക്രീനിലോ ആപ്പുകളിലോ PopperzIn ഐക്കൺ നോക്കൂ.','On iPhone or iPad: open this page in Safari, tap the Share button, then tap Add to Home Screen.':'ഐഫോണിലോ ഐപാഡിലോ: ഈ പേജ് Safari-യിൽ തുറക്കുക, Share ബട്ടൺ അമർത്തുക, പിന്നെ Add to Home Screen അമർത്തുക.','Open your browser\u2019s menu, then tap Install app or Add to Home screen.':'ബ്രൗസറിന്റെ മെനു തുറന്ന് Install app അല്ലെങ്കിൽ Add to Home screen അമർത്തുക.',
+'Your enquiry':'നിങ്ങളുടെ അന്വേഷണം','On your list:':'ലിസ്റ്റിൽ ഉള്ളത്:','Nothing yet. Add the crackers you like and they show here.':'ഒന്നും ചേർത്തിട്ടില്ല. ഇഷ്ടമുള്ള പടക്കങ്ങൾ ചേർത്താൽ ഇവിടെ കാണാം.','Add crackers':'പടക്കങ്ങൾ ചേർക്കുക','Choose from all crackers':'എല്ലാ പടക്കങ്ങളിൽ നിന്നും തിരഞ്ഞെടുക്കൂ',
+'Send it to the shop':'കടയിലേക്ക് അയയ്ക്കൂ','WhatsApp opens with your list already written. You only press send.':'നിങ്ങളുടെ ലിസ്റ്റ് എഴുതി വാട്സാപ്പ് തുറക്കും. അവിടെ അയയ്ക്കുക അമർത്തിയാൽ മതി.','Your name':'നിങ്ങളുടെ പേര്','Message':'സന്ദേശം','For example: the occasion, and how many people':'ഉദാഹരണം: ആഘോഷം എന്താണ്, എത്ര പേരുണ്ട്','Send on WhatsApp':'വാട്സാപ്പിൽ അയയ്ക്കൂ','Open WhatsApp again':'വാട്സാപ്പ് വീണ്ടും തുറക്കൂ',
+'Please add at least one cracker to your list first.':'ആദ്യം ഒരു പടക്കമെങ്കിലും ലിസ്റ്റിൽ ചേർക്കൂ.','Please give your name.':'നിങ്ങളുടെ പേര് എഴുതൂ.','The shop\u2019s WhatsApp number is not added yet, so the list cannot be sent. Your list stays here.':'കടയുടെ വാട്സാപ്പ് നമ്പർ ഇതുവരെ ചേർത്തിട്ടില്ല, അതിനാൽ ലിസ്റ്റ് അയയ്ക്കാനാവില്ല. നിങ്ങളുടെ ലിസ്റ്റ് ഇവിടെത്തന്നെ ഉണ്ടാകും.','WhatsApp opens with your list. Press send there.':'നിങ്ങളുടെ ലിസ്റ്റുമായി വാട്സാപ്പ് തുറക്കും. അവിടെ അയയ്ക്കുക അമർത്തൂ.',
+'Find the shop':'കട കണ്ടെത്തൂ','Phone':'ഫോൺ','WhatsApp':'വാട്സാപ്പ്','Address':'വിലാസം','Hours':'സമയം','To be added':'ഉടൻ ചേർക്കും',
+'The 3D pictures and the film on this page are computer-made illustrations, not photographs of our stock. Real packs differ in size, wrap and colour.':'ഈ പേജിലെ 3D ചിത്രങ്ങളും വീഡിയോയും കമ്പ്യൂട്ടറിൽ നിർമ്മിച്ചവയാണ്, ഞങ്ങളുടെ സ്റ്റോക്കിന്റെ ഫോട്ടോകളല്ല. യഥാർത്ഥ പാക്കുകളുടെ വലുപ്പവും കവറും നിറവും വ്യത്യസ്തമായിരിക്കും.','PopperzIn. Enquiries only; nothing is sold through this page.':'PopperzIn. അന്വേഷണങ്ങൾ മാത്രം; ഈ പേജിലൂടെ ഒന്നും വിൽക്കുന്നില്ല.',
+'Dark mode':'ഇരുണ്ട തീം','Use the dark theme':'ഇരുണ്ട തീം ഉപയോഗിക്കുക','Use the white theme':'വെളുത്ത തീം ഉപയോഗിക്കുക'};
+function T(s,n){var t=root.lang==='ml'&&ML[s]||s;return n===undefined?t:t.replace('{n}',n);}
+function ml(x,k){return root.lang==='ml'&&x[k+'Ml']||x[k]||'';}
+function nm(x){return ml(x,'name');}
+/* the fixed texts of the page: remembered once in English, then set again for each language */
+var fixed=[];
+(function(){var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var s=n.nodeValue.trim();if(s&&ML[s])fixed.push([n,null,n.nodeValue,s]);}
+  $$('[aria-label],[placeholder],[title]').forEach(function(e){['aria-label','placeholder','title'].forEach(function(a){var s=e.getAttribute(a);if(s&&ML[s])fixed.push([e,a,s,s]);});});})();
+function speak(){fixed.forEach(function(f){var t=f[2].replace(f[3],function(){return T(f[3]);});if(f[1])f[0].setAttribute(f[1],t);else f[0].nodeValue=t;});
+  d.title=T('PopperzIn crackers');$('#lang').setAttribute('aria-label',root.lang==='ml'?'Read in English':'മലയാളത്തിൽ വായിക്കുക');root.classList.remove('wait');}
+speak();
 
 /* ---------- catalogue and enquiry ---------- */
 var SAMPLE={'rockets':'media/rockets.webp','flower-pots':'media/flowerpot.jpg','ground-chakkars':'media/chakkar.webp','sparklers':'media/sparkler.jpg','multi-shot-cakes':'media/cake.webp'};
@@ -422,28 +483,31 @@ function changed(){store(LOCAL,picked);status.textContent='';wa.hidden=true;rend
 /* small: the light picture for a tile. big: the one for the details */
 function photo(x,big){var im,k=/^sample:/.test(x.image)?x.image.slice(7):'';
   if(k&&keepLi[k]){im=keepLi[k].cloneNode();im.alt=big?im.alt:'';if(big)im.src=im.src.replace('/500px-','/960px-');return im;}
-  if(!x.image)return null;im=el('img');im.loading='lazy';im.decoding='async';im.width=im.height=400;im.alt=big?x.name:'';im.src=k?SAMPLE[k]||'media/'+(big?'sample/':'thumb/')+k+'.webp':x.image;return im;}
+  if(!x.image)return null;im=el('img');im.loading='lazy';im.decoding='async';im.width=im.height=400;im.alt=big?nm(x):'';im.src=k?SAMPLE[k]||'media/'+(big?'sample/':'thumb/')+k+'.webp':x.image;return im;}
 function svg(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>';}
 var PLUS=svg('M12 5v14M5 12h14'),TICK=svg('M5 12.500l4.500 4.500L19 7.500'),NEXT=svg('M9 5l7 7-7 7');
 function tile(x,kind){
-  var li=el('li','tile'+(x.status==='soldout'?' off':'')),ph=el('div','ph'),im=photo(x),h=el('h4'),o=el('button','',x.name),b,
+  var li=el('li','tile'+(x.status==='soldout'?' off':'')),ph=el('div','ph'),im=photo(x),h=el('h4'),o=el('button','',nm(x)),b,
     n=kind==='combo'?x.lines.reduce(function(s,l){return s+l.qty;},0):x.variants.length;
   if(im)ph.appendChild(im);o.type='button';o.setAttribute('data-open',kind+':'+x.id);h.appendChild(o);li.appendChild(ph);li.appendChild(h);
-  if(x.status==='soldout')li.appendChild(el('p','','Out of stock now'));else if(kind==='combo')li.appendChild(el('p','',n+' pieces in the pack'));else if(n>1)li.appendChild(el('p','',n+' types'));
-  if(x.status==='active'){b=el('button','plus');b.type='button';b.setAttribute('data-'+(kind==='combo'?'combo':'add'),x.id);b.setAttribute('data-tile',x.name);li.appendChild(b);}
+  if(x.status==='soldout')li.appendChild(el('p','',T('Out of stock now')));else if(kind==='combo')li.appendChild(el('p','',T('{n} pieces in the pack',n)));else if(n>1)li.appendChild(el('p','',T('{n} types',n)));
+  if(x.status==='active'){b=el('button','plus');b.type='button';b.setAttribute('data-'+(kind==='combo'?'combo':'add'),x.id);b.setAttribute('data-tile',nm(x));li.appendChild(b);}
   return li;}
-function lineText(l){var it=byId(cat.items,l.item),v=it&&byId(it.variants,l.variant);return l.qty+' × '+(it?it.name:'')+(v?', '+v.name:'');}
+/* English for the shop's WhatsApp message, the visitor's language on the page */
+function lineText(l,en){var it=byId(cat.items,l.item),v=it&&byId(it.variants,l.variant),f=en===true?function(x){return x.name;}:nm;return l.qty+' × '+(it?f(it):'')+(v?', '+f(v):'');}
+function labels(p){var x=byId(p.kind==='combo'?cat.combos:cat.items,p.id);if(!x)return p.labels||[];if(p.kind==='combo')return x.lines.map(function(l){return lineText(l);});
+  return (p.options||[]).map(function(k){var a=k.split(':'),g=byId(cat.modifiers,a[0]),o=g&&byId(g.options,a[1]);return o?nm(g)+': '+nm(o):'';}).filter(Boolean);}
 
 /* builds the product list from the shop's own data */
 function build(){
-  groups=cat.categories.map(function(c){return {key:c.id,name:c.name,kind:'item',list:cat.items.filter(function(i){return i.category===c.id;})};});
-  groups.push({key:'~other',name:'More crackers',kind:'item',list:cat.items.filter(function(i){return !byId(cat.categories,i.category);})},{key:'~combos',name:'Combo packs',kind:'combo',list:cat.combos});
+  groups=cat.categories.map(function(c){return {key:c.id,name:nm(c),kind:'item',list:cat.items.filter(function(i){return i.category===c.id;})};});
+  groups.push({key:'~other',name:T('More crackers'),kind:'item',list:cat.items.filter(function(i){return !byId(cat.categories,i.category);})},{key:'~combos',name:T('Combo packs'),kind:'combo',list:cat.combos});
   groups=groups.filter(function(g){return g.list.length;});
   var cs=$('#cats');cs.innerHTML='';cs.hidden=groups.length<3;shelves.innerHTML='';
   groups.forEach(function(g){var link='#c/'+encodeURIComponent(g.key),li=el('li'),a=el('a'),im=null;
     g.list.some(function(x){return im=photo(x);});a.href=link;a.appendChild(im||el('span','no'));a.appendChild(d.createTextNode(g.name));li.appendChild(a);cs.appendChild(li);
-    var s=el('section','shelf'),hd=el('div','sh-head'),h=el('h3','',g.name),m=el('a','more',g.list.length>4?g.list.length-4+' more':'See all'),u=el('ul','tiles');
-    m.href=link;m.setAttribute('aria-label',(g.list.length>4?g.list.length-4+' more, ':'')+'see all '+g.name);m.insertAdjacentHTML('beforeend',NEXT);hd.appendChild(h);hd.appendChild(m);s.appendChild(hd);
+    var s=el('section','shelf'),hd=el('div','sh-head'),h=el('h3','',g.name),m=el('a','more',g.list.length>4?T('{n} more',g.list.length-4):T('See all')),u=el('ul','tiles');
+    m.href=link;m.setAttribute('aria-label',T('See all')+': '+g.name);m.insertAdjacentHTML('beforeend',NEXT);hd.appendChild(h);hd.appendChild(m);s.appendChild(hd);
     g.list.slice(0,4).forEach(function(x){u.appendChild(tile(x,g.kind));});s.appendChild(u);shelves.appendChild(s);});
   $('#sample').hidden=!cat.items.concat(cat.combos).some(function(x){return /^sample:/.test(x.image);});
   var s=cat.shop||{},ph=(s.phone||'').replace(/[^\d+]/g,''),w=waNumber(s.whatsapp);
@@ -454,7 +518,7 @@ function build(){
 var groups=[],shown=null,inside=false;
 function sync(){var m=/^#c\/(.+)$/.exec(location.hash),g=null,key='';if(m){try{key=decodeURIComponent(m[1]);}catch(e){}g=groups.filter(function(x){return x.key===key;})[0];}
   if(!g){if(vw.open)vw.close();shown=null;return;}
-  if(shown===g.key)return;shown=g.key;$('#vw-name').textContent=g.name;$('#vw-n').textContent=g.list.length+(g.list.length===1?' item':' items');
+  if(shown===g.key)return;shown=g.key;$('#vw-name').textContent=g.name;$('#vw-n').textContent=g.list.length===1?T('1 item'):T('{n} items',g.list.length);
   var u=$('#vw-list'),ch=$('#chips');u.innerHTML='';g.list.forEach(function(x){u.appendChild(tile(x,g.kind));});ch.innerHTML='';ch.hidden=groups.length<2;
   groups.forEach(function(x){var b=el('button','',x.name);b.type='button';b.setAttribute('aria-pressed',x===g?'true':'false');b.addEventListener('click',function(){history.replaceState(null,'','#c/'+encodeURIComponent(x.key));sync();});ch.appendChild(b);});
   render();if(!vw.open){if(!vw.showModal){vw.setAttribute('open','');}else vw.showModal();$('#vw-name').focus();}
@@ -465,50 +529,50 @@ $('#vw-back').addEventListener('click',leave);vw.addEventListener('cancel',funct
 d.addEventListener('click',function(e){var t=e.target,a=t.closest&&t.closest('a[href^="#c/"]'),o=t.closest&&t.closest('[data-open]');if(a)inside=true;
   if(o){var k=o.getAttribute('data-open'),i=k.indexOf(':'),c=k.slice(0,i)==='combo',x=byId(c?cat.combos:cat.items,k.slice(i+1));if(x)choose(x,c?'combo':'item');}
   if(t.closest&&t.closest('[data-scene]')){closePick();if(vw.open){history.replaceState(null,'','#journey');inside=false;sync();}}},true);
-function put(k,v,href){var e=$('#s-'+k);e.textContent='';if(!v){e.textContent='To be added';return;}if(href){var a=el('a','',v);a.href=href;e.appendChild(a);}else{e.textContent=v;e.style.whiteSpace='pre-line';}}
+function put(k,v,href){var e=$('#s-'+k);e.textContent='';if(!v){e.textContent=T('To be added');return;}if(href){var a=el('a','',v);a.href=href;e.appendChild(a);}else{e.textContent=v;e.style.whiteSpace='pre-line';}}
 function waNumber(v){var n=String(v||'').replace(/\D/g,'').replace(/^0+/,'');return n.length===10?'91'+n:n.length>10?n:'';}
 function valid(p){var x=byId(p.kind==='combo'?cat.combos:cat.items,p.id);if(!x||x.status!=='active')return false;if(p.kind==='combo')return true;
   if(x.variants.length){var v=byId(x.variants,p.variant);if(!v||v.status!=='active')return false;p.variantName=v.name;}else if(p.variant)return false;p.name=x.name;return true;}
 
-function mark(b,o,c){var n=b.getAttribute('data-tile');b.setAttribute('aria-pressed',o?'true':'false');b.setAttribute('aria-label',(c?o?'On your list. Add another ':'Choose and add ':o?'On your list. Remove ':'Add to enquiry list: ')+n);b.innerHTML=o?TICK:PLUS;}
+function mark(b,o,c){var n=b.getAttribute('data-tile');b.setAttribute('aria-pressed',o?'true':'false');b.setAttribute('aria-label',T(c?o?'On your list. Add another:':'Choose and add:':o?'On your list. Remove:':'Add to enquiry list:')+' '+n);b.innerHTML=o?TICK:PLUS;}
 function render(){
   $$('[data-add]').forEach(function(b){var it=byId(cat.items,b.getAttribute('data-add')),o=on('item',b.getAttribute('data-add')),c=it&&hasChoice(it);
     if(b.hasAttribute('data-tile')){mark(b,o,c);return;}
     if(b.hasAttribute('data-short')){b.setAttribute('aria-pressed',o?'true':'false');return;}
-    if(c){b.removeAttribute('aria-pressed');b.textContent=o?'Add another':'Choose and add';}else{b.setAttribute('aria-pressed',o?'true':'false');b.textContent=o?'Added. Remove':'Add to enquiry';}});
+    if(c){b.removeAttribute('aria-pressed');b.textContent=T(o?'Add another':'Choose and add');}else{b.setAttribute('aria-pressed',o?'true':'false');b.textContent=T(o?'Added. Remove':'Add to enquiry');}});
   $$('[data-combo]').forEach(function(b){mark(b,on('combo',b.getAttribute('data-combo')));});
   $$('[data-count]').forEach(function(c){c.textContent=count();});
   list.innerHTML='';
-  picked.forEach(function(p,i){var li=el('li'),w=el('div','what',p.name),q=el('div','qty'),full=p.name+(p.variantName?', '+p.variantName:'');
-    if(p.variantName)w.appendChild(el('small','',p.variantName));(p.labels||[]).forEach(function(t){w.appendChild(el('small','',t));});
+  picked.forEach(function(p,i){var x=byId(p.kind==='combo'?cat.combos:cat.items,p.id),y=x&&p.variant&&byId(x.variants||[],p.variant),n1=x?nm(x):p.name,n2=y?nm(y):p.variantName,li=el('li'),w=el('div','what',n1),q=el('div','qty'),full=n1+(n2?', '+n2:'');
+    if(n2)w.appendChild(el('small','',n2));labels(p).forEach(function(t){w.appendChild(el('small','',t));});
     function step(n,sign,label){var b=el('button','',sign);b.type='button';b.setAttribute('aria-label',label+' '+full);b.addEventListener('click',function(){p.qty+=n;if(p.qty<1)picked.splice(i,1);if(p.qty>999)p.qty=999;changed();var r=list.children[Math.min(i,list.children.length-1)];(r?$$('button',r)[n<0?0:1]:$('#quick button')||status).focus();});return b;}
-    q.appendChild(step(-1,'\u2212',p.qty===1?'Remove':'One less'));q.appendChild(el('output','',p.qty));q.appendChild(step(1,'+','One more'));li.appendChild(w);li.appendChild(q);list.appendChild(li);});
+    q.appendChild(step(-1,'\u2212',T(p.qty===1?'Remove':'One less')));q.appendChild(el('output','',p.qty));q.appendChild(step(1,'+',T('One more')));li.appendChild(w);li.appendChild(q);list.appendChild(li);});
   empty.hidden=picked.length>0;
-  var qk=$('#quick');if(qk._for!==cat){qk._for=cat;qk.innerHTML='';
-    if(cat.items.length>8){var a=el('a','','Choose from all crackers');a.href='#products';qk.appendChild(a);}
-    else cat.items.forEach(function(x){if(x.status!=='active')return;var b=el('button','',x.name);b.type='button';b.setAttribute('data-add',x.id);b.setAttribute('data-short','');b.setAttribute('aria-pressed',on('item',x.id)?'true':'false');qk.appendChild(b);});}
+  var qk=$('#quick');if(qk._for!==cat||qk._l!==root.lang){qk._for=cat;qk._l=root.lang;qk.innerHTML='';
+    if(cat.items.length>8){var a=el('a','',T('Choose from all crackers'));a.href='#products';qk.appendChild(a);}
+    else cat.items.forEach(function(x){if(x.status!=='active')return;var b=el('button','',nm(x));b.type='button';b.setAttribute('data-add',x.id);b.setAttribute('data-short','');b.setAttribute('aria-pressed',on('item',x.id)?'true':'false');qk.appendChild(b);});}
 }
 d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-add],[data-combo]');if(!b)return;
   var kind=b.hasAttribute('data-combo')?'combo':'item',id=b.getAttribute('data-'+(kind==='combo'?'combo':'add')),x=byId(kind==='combo'?cat.combos:cat.items,id);if(!x)return;
   if(kind==='item'&&hasChoice(x)){choose(x,'item');return;}
   if(on(kind,id))picked=picked.filter(function(p){return !(p.kind===kind&&p.id===id);}),changed();
-  else add({kind:kind,id:id,name:x.name,variant:'',options:[],labels:kind==='combo'?x.lines.map(lineText):[],qty:1});});
+  else add({kind:kind,id:id,name:x.name,variant:'',options:[],labels:kind==='combo'?x.lines.map(function(l){return lineText(l,true);}):[],qty:1});});
 
 /* choices for one cracker: type, extras, quantity */
 var now2=null,kind2='item',qn=1;
 function setQ(n){qn=Math.max(1,Math.min(999,n));$('#pk-qty').textContent=qn;}
 function group(title,help,type,nameAttr,opts){var f=el('fieldset'),l=el('legend','',title);if(help)l.appendChild(el('small','',help));f.appendChild(l);
-  opts.forEach(function(o){var lb=el('label',o.off?'off':''),i=el('input');i.type=type;i.name=nameAttr;i.value=o.id;i.disabled=!!o.off;lb.appendChild(i);lb.appendChild(el('span','',o.name+(o.off?' (out of stock)':'')));f.appendChild(lb);});return f;}
-function choose(x,kind){now2=x;kind2=kind;$('#pk-name').textContent=x.name;var b=$('#pk-body'),im=photo(x,1),off=x.status!=='active',s;b.innerHTML='';$('#pk-msg').textContent=off?'Out of stock now. Ask us at the shop.':'';setQ(1);
+  opts.forEach(function(o){var lb=el('label',o.off?'off':''),i=el('input');i.type=type;i.name=nameAttr;i.value=o.id;i.disabled=!!o.off;lb.appendChild(i);lb.appendChild(el('span','',o.name+(o.off?' ('+T('out of stock')+')':'')));f.appendChild(lb);});return f;}
+function choose(x,kind){now2=x;kind2=kind;$('#pk-name').textContent=nm(x);var b=$('#pk-body'),im=photo(x,1),off=x.status!=='active',s;b.innerHTML='';$('#pk-msg').textContent=off?T('Out of stock now. Ask us at the shop.'):'';setQ(1);
   $('#pk-q').hidden=$('#pk-add').hidden=off;
-  if(im){im.className='big';im.loading='eager';b.appendChild(im);}if(x.desc)b.appendChild(el('p','',x.desc));
+  if(im){im.className='big';im.loading='eager';b.appendChild(im);}if(x.desc)b.appendChild(el('p','',ml(x,'desc')));
   if(kind==='combo'){s=el('ul','has');x.lines.forEach(function(l){s.appendChild(el('li','',lineText(l)));});b.appendChild(s);}
-  else if(x.scene!==null&&x.scene!==undefined){s=el('button','see','See it in 3D');s.type='button';s.setAttribute('data-scene',x.scene);b.appendChild(s);}
+  else if(x.scene!==null&&x.scene!==undefined){s=el('button','see',T('See it in 3D'));s.type='button';s.setAttribute('data-scene',x.scene);b.appendChild(s);}
   if(off||kind==='combo'){openPick();return;}
-  if(x.variants.length)b.appendChild(group('Type','','radio','v',x.variants.map(function(v){return {id:v.id,name:v.name,off:v.status!=='active'};})));
+  if(x.variants.length)b.appendChild(group(T('Type'),'','radio','v',x.variants.map(function(v){return {id:v.id,name:nm(v),off:v.status!=='active'};})));
   x.modifiers.forEach(function(gid){var g=byId(cat.modifiers,gid);if(!g)return;var one=g.min===1&&g.max===1;
-    var h=one?'Choose one':g.min?'Choose '+g.min+(g.max>g.min?' to '+g.max:''):g.max===1?'Optional, choose one':'Optional, up to '+g.max;
-    var f=group(g.name,(g.help?g.help+' ':'')+h,one?'radio':'checkbox','g-'+g.id,g.options);
+    var h=one?T('Choose one'):g.min?T('Choose {n}',g.min+(g.max>g.min?'-'+g.max:'')):g.max===1?T('Optional, choose one'):T('Optional, up to {n}',g.max);
+    var f=group(nm(g),(g.help?ml(g,'help')+' ':'')+h,one?'radio':'checkbox','g-'+g.id,g.options.map(function(o){return {id:o.id,name:nm(o)};}));
     if(!one)f.addEventListener('change',function(e){var c=$$('input:checked',f);if(c.length>g.max){if(g.max===1)c.forEach(function(i){i.checked=i===e.target;});else e.target.checked=false;}});
     b.appendChild(f);});
   openPick();}
@@ -518,32 +582,28 @@ $('#pk-less').addEventListener('click',function(){setQ(qn-1);});$('#pk-more').ad
 pk.addEventListener('click',function(e){if(e.target===pk)closePick();});
 $('#pkform').addEventListener('change',function(){$('#pk-msg').textContent='';});
 $('#pkform').addEventListener('submit',function(e){e.preventDefault();var x=now2,msg=$('#pk-msg'),v=null,ops=[],lab=[];if(x.status!=='active')return;
-  if(kind2==='combo'){closePick();add({kind:'combo',id:x.id,name:x.name,variant:'',options:[],labels:x.lines.map(lineText),qty:qn});return;}
-  if(x.variants.length){var r=$('input[name="v"]:checked',pk);if(!r){msg.textContent='Please choose a type.';return;}v=byId(x.variants,r.value);}
+  if(kind2==='combo'){closePick();add({kind:'combo',id:x.id,name:x.name,variant:'',options:[],labels:x.lines.map(function(l){return lineText(l,true);}),qty:qn});return;}
+  if(x.variants.length){var r=$('input[name="v"]:checked',pk);if(!r){msg.textContent=T('Please choose a type.');return;}v=byId(x.variants,r.value);}
   for(var i=0;i<x.modifiers.length;i++){var g=byId(cat.modifiers,x.modifiers[i]);if(!g)continue;var c=$$('input[name="g-'+g.id+'"]:checked',pk);
-    if(c.length<g.min){msg.textContent='Please choose '+g.name.toLowerCase()+'.';return;}
+    if(c.length<g.min){msg.textContent=T('Please choose:')+' '+nm(g);return;}
     c.forEach(function(n){ops.push(g.id+':'+n.value);lab.push(g.name+': '+byId(g.options,n.value).name);});}
   closePick();add({kind:'item',id:x.id,name:x.name,variant:v?v.id:'',variantName:v?v.name:'',options:ops,labels:lab,qty:qn});});
 
 /* sending the list to the shop */
-function waText(name){return 'Hello, my enquiry from the website:\n'+picked.map(function(p){return p.qty+' x '+p.name+(p.variantName?' ('+p.variantName+')':'')+(p.kind==='item'&&p.labels&&p.labels.length?', '+p.labels.join(', '):'');}).join('\n')+'\nName: '+name;}
+function waText(name,note){return 'Hello PopperzIn, my enquiry from the website:\n\n'+picked.map(function(p,i){return (i+1)+'. '+p.name+(p.variantName?' - '+p.variantName:'')+' x '+p.qty+(p.labels&&p.labels.length?'\n   '+p.labels.join('\n   '):'');}).join('\n')+'\n\nName: '+name+(note?'\nMessage: '+note:'');}
+/* WhatsApp opens with the list written; a copy goes to the dashboard in the background */
 $('#form').addEventListener('submit',function(e){e.preventDefault();
-  var f=e.target,name=f.name.value.trim(),phone=f.phone.value.trim(),digits=phone.replace(/\D/g,''),btn=$('#send');wa.hidden=true;
-  function bad(t,i){status.textContent=t;if(i)i.focus();}
+  var f=e.target,name=f.name.value.trim(),note=f.message.value.trim(),url,win;wa.hidden=true;
+  function bad(t,i){status.textContent=T(t);if(i)i.focus();}
   if(!picked.length)return bad('Please add at least one cracker to your list first.');
   if(name.length<2)return bad('Please give your name.',$('#f-name'));
-  if(digits.length<10||digits.length>15)return bad('Please give a phone number with at least 10 digits.',$('#f-phone'));
-  var w=waNumber(cat.shop&&cat.shop.whatsapp);
-  function sent(t){var msg=waText(name);picked=[];changed();f.reset();status.textContent=t;if(w){$('#walink').href='https://wa.me/'+w+'?text='+encodeURIComponent(msg);wa.hidden=false;}status.scrollIntoView({block:'nearest'});}
-  if(demo){var D=store('popperzin-demo');if(!D||!D.doc)return bad('Open the demo dashboard first.');
-    D.enquiries=D.enquiries||[];D.enquiries.unshift({id:Date.now(),createdAt:Date.now(),status:'new',note:'',name:name,phone:phone,message:f.message.value.trim(),lines:picked.map(function(p){return {kind:p.kind,id:p.id,name:p.name,variant:p.variantName||'',options:p.labels||[],qty:p.qty,price:priceOf(D.doc,p)};})});
-    store('popperzin-demo',D);return sent('Saved in the demo. Look under Enquiries in the demo dashboard.');}
-  if(!server){status.textContent='Not sent. '+(w?'Please send your list on WhatsApp instead.':'The shop\u2019s WhatsApp number is still to be added, so this form does not send or store anything yet.');if(w){$('#walink').href='https://wa.me/'+w+'?text='+encodeURIComponent(waText(name));wa.hidden=false;}return;}
-  btn.disabled=true;status.textContent='Sending\u2026';
-  fetch('api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,message:f.message.value,website:f.website.value,lines:picked.map(function(p){return {kind:p.kind,id:p.id,variant:p.variant,options:p.options,qty:p.qty};})})})
-    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');return j;});})
-    .then(function(){btn.disabled=false;sent('Sent. The shop will contact you on '+phone+'.');})
-    .catch(function(x){btn.disabled=false;status.textContent=(x&&x.message&&!/fetch|network|load|JSON|token/i.test(x.message)?x.message:'Not sent. Please check your internet and try again.');});
+  var w=waNumber(cat.shop&&cat.shop.whatsapp);if(!w)return bad('The shop\u2019s WhatsApp number is not added yet, so the list cannot be sent. Your list stays here.');
+  url='https://wa.me/'+w+'?text='+encodeURIComponent(waText(name,note));
+  if(demo){var D=store('popperzin-demo');if(D&&D.doc){D.enquiries=D.enquiries||[];D.enquiries.unshift({id:Date.now(),createdAt:Date.now(),status:'new',note:'',name:name,phone:'',message:note,lines:picked.map(function(p){return {kind:p.kind,id:p.id,name:p.name,variant:p.variantName||'',options:p.labels||[],qty:p.qty,price:priceOf(D.doc,p)};})});store('popperzin-demo',D);}}
+  else if(server&&window.fetch)fetch('api/enquiry',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,message:note,website:f.website.value,lines:picked.map(function(p){return {kind:p.kind,id:p.id,variant:p.variant,options:p.options,qty:p.qty};})})}).catch(function(){});
+  picked=[];changed();f.reset();$('#walink').href=url;wa.hidden=false;bad('WhatsApp opens with your list. Press send there.');status.scrollIntoView({block:'nearest'});
+  if(/PopperzInApp/.test(navigator.userAgent)){location.href=url;return;}
+  win=window.open(url,'_blank');if(win)win.opener=null;else location.href=url;
 });
 function priceOf(doc,p){var x=byId(p.kind==='combo'?doc.combos:doc.items,p.id),n;if(!x)return null;if(p.kind==='combo')return x.price;n=x.price;if(p.variant){var v=byId(x.variants,p.variant);n=v?v.price:null;}
   if(n===null||n===undefined)return null;(p.options||[]).forEach(function(k){var a=k.split(':'),g=byId(doc.modifiers,a[0]),o=g&&byId(g.options,a[1]);if(o&&o.price)n+=o.price;});return n;}
@@ -559,7 +619,7 @@ else json('api/catalogue').then(function(c){server=true;store('popperzin-cat',c)
 
 /* ---------- light and dark ---------- */
 var mode=$('#mode');
-function paint(){var k=root.getAttribute('data-theme')==='dark';mode.setAttribute('aria-pressed',k?'true':'false');mode.title=k?'Use the white theme':'Use the dark theme';$('#tc').content=k?'#0a0f0c':'#ffffff';}
+function paint(){var k=root.getAttribute('data-theme')==='dark';mode.setAttribute('aria-pressed',k?'true':'false');mode.title=T(k?'Use the white theme':'Use the dark theme');$('#tc').content=k?'#0a0f0c':'#ffffff';}
 mode.addEventListener('click',function(){var k=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',k);try{localStorage.setItem('popperzin-theme',k);}catch(e){}paint();});paint();
 
 /* ---------- header ---------- */
@@ -573,12 +633,12 @@ if(inApk||inWeb)root.classList.add('inapp');
 if(!inApk&&'serviceWorker' in navigator&&/^http/.test(location.protocol))window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
 var ask=null,how=$('#whow'),ios=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;});
-window.addEventListener('appinstalled',function(){ask=null;how.textContent='Installed. Look for the PopperzIn icon on your home screen or in your apps.';});
+window.addEventListener('appinstalled',function(){ask=null;how.textContent=T('Installed. Look for the PopperzIn icon on your home screen or in your apps.');});
 $('#winst').addEventListener('click',function(){
   if(ask){var a=ask;ask=null;a.prompt();return;}
-  how.textContent=ios?'On iPhone or iPad: open this page in Safari, tap the Share button, then tap Add to Home Screen.'
+  how.textContent=T(ios?'On iPhone or iPad: open this page in Safari, tap the Share button, then tap Add to Home Screen.'
     :/Android/.test(UA)?'Open your browser\u2019s menu, then tap Install app or Add to Home screen.'
-    :'In Chrome or Edge, use the install icon at the right of the address bar. In Safari on a Mac, choose File, then Add to Dock.';
+    :'In Chrome or Edge, use the install icon at the right of the address bar. In Safari on a Mac, choose File, then Add to Dock.');
 });
 
 /* ---------- opening film: 9 seconds, plays by itself once ---------- */
@@ -587,7 +647,7 @@ var v=$('#hv'),pp=$('#pp'),now=$('#now'),pic=$('#pic'),seg=$$('#meter b'),H=wind
 var state='idle',stopAt=9,scene=-1,raf=0,ready=null,lite=false,away=false;
 (function(){var c=navigator.connection||{};lite=/3g/.test(c.effectiveType||'')||(c.downlink&&c.downlink<1.5)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||false;})();
 function still(n){var s=pic.parentNode.querySelector('source');if(s)s.srcset='media/film/'+n+'-l.webp';pic.src='media/film/'+n+'-p.webp';}
-function label(){pp.textContent=state==='playing'?'Pause':state==='paused'?'Continue':state==='loading'?'Loading':ready&&v.currentTime>0?'Play again':'Play 3D film';}
+function label(){pp.textContent=T(state==='playing'?'Pause':state==='paused'?'Continue':state==='loading'?'Loading':ready&&v.currentTime>0?'Play again':'Play 3D film');}
 function set(s){state=s;hero.classList.toggle('playing',s!=='idle'&&s!=='done');label();}
 /* the whole film is fetched before it starts, so it can never stop half way to load */
 function get(){
@@ -599,7 +659,7 @@ function get(){
   return ready;
 }
 function meter(t){for(var i=0;i<6;i++){var x=(t-CUT[i])/(CUT[i+1]-CUT[i]);seg[i].style.transform='scaleX('+(x<0?0:x>1?1:x)+')';}
-  var s=0;while(s<5&&t>=CUT[s+1]-.02)s++;if(s!==scene){scene=s;now.textContent=SAY[s];}}
+  var s=0;while(s<5&&t>=CUT[s+1]-.02)s++;if(s!==scene){scene=s;now.textContent=T(SAY[s]);}}
 function loop(){raf=0;if(state!=='playing')return;var t=v.currentTime;meter(t);if(stopAt<9&&t>=stopAt){v.pause();set('held');label();return;}raf=requestAnimationFrame(loop);}
 function finish(){meter(9);still('end');set('done');}
 function run(from,to){
@@ -627,6 +687,9 @@ if(H.auto){run(0,9);
   /* on a very slow line do not keep people waiting */
   setTimeout(function(){if(state==='loading'){run.n++;still('end');set('idle');}},7000);
 }else label();
+
+function relang(){speak();if(cat.items.length)build();else render();paint();label();if(scene>=0)now.textContent=T(SAY[scene]);status.textContent='';how.textContent='';}
+$('#lang').addEventListener('click',function(){root.lang=root.lang==='ml'?'en':'ml';try{localStorage.setItem('popperzin-lang',root.lang);}catch(e){}relang();});
 })();
 </script>
 </body>

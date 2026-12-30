@@ -17,7 +17,7 @@ PopperzIn is a firecracker shop in India. This repository holds its website, its
 
 ## Rules that must not be broken
 
-1. **Enquiry only.** Online sale of firecrackers is not allowed in India. No cart, checkout, payment, order button or public price, and no words such as "buy now" or "order online". Visitors make a list, the shop calls them, they collect at the shop.
+1. **Enquiry only.** Online sale of firecrackers is not allowed in India. No cart, checkout, payment, order button or public price, and no words such as "buy now" or "order online". Visitors make a list and send it to the shop on WhatsApp; they collect at the shop.
 2. **Prices in the dashboard are private.** `api/_lib/catalogue.js` `open()` removes them. Keep it that way.
 3. **No secrets in this repository; it is public.** Tokens, the setup code, passwords and the Android signing key stay out.
 4. **Do not invent facts** about the shop: address, phone, licence, reviews, years. Unknown details show as "To be added".
@@ -29,6 +29,8 @@ PopperzIn is a firecracker shop in India. This repository holds its website, its
 
 - **White theme by default**, with a sun and moon icon button for the dark theme. The choice is kept on the device (`popperzin-theme`) and shared by the website and the dashboard.
 - **Logo:** the owner's own (30 December 2026): POPPERZ in wide modern letters, IN on a green cart with coloured sparks, a yellow stroke, and "FIREWORK & CELEBRATIONS". In the pages it is the `#logo` symbol: letters as shapes from the owner's PDF, cart picture `site/media/brand/cart.webp`. Letters are dark on white and white on dark; never redraw it. In sentences the name is written PopperzIn.
+- **Languages** (30 December 2026): English by default, Malayalam with the EN / മ button in the header (`popperzin-lang` on the device). Page texts: the list `ML` in `index.html`, keyed by the English text; when an English text changes, change its key too. Shop texts: optional fields `nameMl`, `descMl`, `helpMl` beside the English ones, filled in the dashboard; when empty the English shows. The main name stays English, so enquiries, search and the WhatsApp message are in one language. The dashboard itself is in English.
+- **Sending:** no phone number box. "Send on WhatsApp" opens `wa.me/<shop WhatsApp number>` with the list written, and a copy is saved for the dashboard. Without a WhatsApp number in Shop, nothing can be sent.
 - **Fonts:** Poppins for everything, headings in SemiBold. The wide letters belong to the logo only; the owner did not like them for headings (30 December 2026).
 - **Colours:** green `#17803a` on white, `#55cc72` on dark `#0a0f0c`, soft yellow `#fbf6cf` for the enquiry part. All set as variables at the top of `index.html` and `admin.css`.
 - **Shop listing** (30 December 2026, "like Flipkart, Amazon, Meesho"): round category pictures, then one box for each category with 4 small square pictures and a More button. More opens the full category as its own screen, address `#c/<category id>` (`~combos` for combos, `~other` for products without a category), closed by the phone's back button. A tap on a picture shows the details, + adds to the enquiry list. No prices there.
@@ -58,7 +60,7 @@ api/                  Vercel functions, Node 22, no npm packages
   admin/[action].js   everything behind the dashboard
   _lib/               db (Cloudflare D1), auth, http helpers, catalogue rules
 android/              Android app source (one WebView activity), build.sh, README
-tools/test/           local server, fake Cloudflare and 62 server checks
+tools/test/           local server, fake Cloudflare and 65 server checks
 tools/film3d/         C ray marcher that rendered the 3D film
 tools/sample-catalogue.json   the sample products, variants, modifiers and combos put into the live dashboard on 29 December 2026
 vercel.json           output folder, /admin address, security headers
@@ -88,6 +90,8 @@ The product list is one JSON document in table `pz_doc`:
   combos[{id,name,desc,image,status,price,lines[{item,variant,qty}]}] }
 ```
 
+Every `name`, `desc` and `help` may have `nameMl`, `descMl`, `helpMl` beside it (Malayalam, left out when empty).
+
 - `status`: `active`, `soldout` or `hidden`. `price`: whole rupees or null, private. `scene` 0 to 4 links a product to its part of the 3D film.
 - `image`: `sample:<id>`, `api/image/<id>` or empty.
 - Saving sends the `rev` that was loaded; if someone saved in between, the server answers 409.
@@ -98,7 +102,7 @@ The product list is one JSON document in table `pz_doc`:
 | Call | Who | What |
 |---|---|---|
 | `GET /api/catalogue` | everyone | products, combos, modifiers, shop details |
-| `POST /api/enquiry` `{name,phone,message,lines[{kind,id,variant,options["modifier:option"],qty}]}` | everyone | saves an enquiry; 8 an hour for one address |
+| `POST /api/enquiry` `{name,message,phone?,lines[{kind,id,variant,options["modifier:option"],qty}]}` | everyone | saves an enquiry; 8 an hour for one address |
 | `GET /api/image/<id>` | everyone | photo |
 | `/api/admin/session, setup, login, logout, password, catalogue, enquiries, stats, image` | owner | needs the header `X-Admin: 1`, and the sign-in cookie except for session, setup and login |
 
@@ -109,7 +113,7 @@ Sign-in: scrypt password, HttpOnly SameSite=Strict cookie for 7 days, limits on 
 ```
 git clone https://github.com/adhil-bit/aps-firwork
 cd aps-firwork
-tools/test/run.sh          # runs the 62 server checks
+tools/test/run.sh          # runs the 65 server checks
 tools/test/run.sh serve    # website and dashboard at http://127.0.0.1:8200 (setup code: test-code-123)
 ```
 
@@ -129,7 +133,8 @@ To make a new version: raise `versionCode` in `android/AndroidManifest.xml`, pus
 - [x] The three settings are in Vercel (29 December 2026)
 - [x] Make the owner's login at `/admin`
 - [ ] Try the real database: add a product with a photo, send a test enquiry (saving products already works on the real one)
-- [ ] Phone, WhatsApp, address and opening hours (dashboard, Shop)
+- [ ] **WhatsApp number** (dashboard, Shop): enquiries cannot be sent until it is there. Also phone, address and opening hours
+- [ ] Have a Malayalam speaker read the Malayalam texts once
 - [ ] Replace the sample products, prices, variants, modifiers and combos with the shop's own (the site says they are samples while sample photos are in use)
 - [ ] Try the website and the Android app on real phones
 - [ ] Vercel's free Hobby plan is meant for personal, non-commercial use; check whether the shop needs the Pro plan

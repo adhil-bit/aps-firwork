@@ -1,18 +1,100 @@
 {
-  "rev": 0,
-  "shop": {"phone": "", "whatsapp": "", "address": "", "hours": ""},
-  "categories": [
-    {"id": "aerial", "name": "Sky"},
-    {"id": "ground", "name": "Ground"},
-    {"id": "handheld", "name": "Handheld"}
-  ],
-  "modifiers": [],
-  "items": [
-    {"id": "rockets", "name": "Rockets", "category": "aerial", "desc": "A paper tube on a long stick that climbs fast and breaks open high in the air.", "image": "sample:rockets", "status": "active", "scene": 0, "price": null, "variants": [], "modifiers": []},
-    {"id": "flower-pots", "name": "Flower pots", "category": "ground", "desc": "A paper cone that stands on the ground and throws up a fountain of gold sparks.", "image": "sample:flower-pots", "status": "active", "scene": 1, "price": null, "variants": [], "modifiers": []},
-    {"id": "ground-chakkars", "name": "Ground chakkars", "category": "ground", "desc": "A flat wound coil that spins on the ground inside its own ring of sparks.", "image": "sample:ground-chakkars", "status": "active", "scene": 2, "price": null, "variants": [], "modifiers": []},
-    {"id": "sparklers", "name": "Sparklers", "category": "handheld", "desc": "A coated wire, held at arm's length, that burns down slowly in fine white sparks.", "image": "sample:sparklers", "status": "active", "scene": 3, "price": null, "variants": [], "modifiers": []},
-    {"id": "multi-shot-cakes", "name": "Multi-shot cakes", "category": "aerial", "desc": "A block of tubes on one fuse that sends its shots into the sky one after another.", "image": "sample:multi-shot-cakes", "status": "active", "scene": 4, "price": null, "variants": [], "modifiers": []}
-  ],
-  "combos": []
+ "rev": 0,
+ "shop": {
+  "phone": "",
+  "whatsapp": "",
+  "address": "",
+  "hours": ""
+ },
+ "categories": [
+  {
+   "id": "aerial",
+   "name": "Sky",
+   "nameMl": "ആകാശം"
+  },
+  {
+   "id": "ground",
+   "name": "Ground",
+   "nameMl": "നിലം"
+  },
+  {
+   "id": "handheld",
+   "name": "Handheld",
+   "nameMl": "കൈയിൽ പിടിക്കുന്നവ"
+  }
+ ],
+ "modifiers": [],
+ "items": [
+  {
+   "id": "rockets",
+   "name": "Rockets",
+   "category": "aerial",
+   "desc": "A paper tube on a long stick that climbs fast and breaks open high in the air.",
+   "image": "sample:rockets",
+   "status": "active",
+   "scene": 0,
+   "price": null,
+   "variants": [],
+   "modifiers": [],
+   "nameMl": "റോക്കറ്റുകൾ",
+   "descMl": "നീണ്ട കമ്പിൽ ഘടിപ്പിച്ച കടലാസ് കുഴൽ. വേഗത്തിൽ ഉയർന്ന് ആകാശത്ത് വിരിയും."
+  },
+  {
+   "id": "flower-pots",
+   "name": "Flower pots",
+   "category": "ground",
+   "desc": "A paper cone that stands on the ground and throws up a fountain of gold sparks.",
+   "image": "sample:flower-pots",
+   "status": "active",
+   "scene": 1,
+   "price": null,
+   "variants": [],
+   "modifiers": [],
+   "nameMl": "പൂക്കുറ്റി",
+   "descMl": "നിലത്ത് വയ്ക്കുന്ന കടലാസ് കോൺ. സ്വർണ്ണപ്പൊരികളുടെ ജലധാര പോലെ മുകളിലേക്ക് ചീറ്റും."
+  },
+  {
+   "id": "ground-chakkars",
+   "name": "Ground chakkars",
+   "category": "ground",
+   "desc": "A flat wound coil that spins on the ground inside its own ring of sparks.",
+   "image": "sample:ground-chakkars",
+   "status": "active",
+   "scene": 2,
+   "price": null,
+   "variants": [],
+   "modifiers": [],
+   "nameMl": "നിലച്ചക്രം",
+   "descMl": "പരന്ന ചുരുൾ. പൊരികളുടെ വലയത്തിനുള്ളിൽ നിലത്ത് കറങ്ങും."
+  },
+  {
+   "id": "sparklers",
+   "name": "Sparklers",
+   "category": "handheld",
+   "desc": "A coated wire, held at arm's length, that burns down slowly in fine white sparks.",
+   "image": "sample:sparklers",
+   "status": "active",
+   "scene": 3,
+   "price": null,
+   "variants": [],
+   "modifiers": [],
+   "nameMl": "കമ്പിത്തിരി",
+   "descMl": "കൈ നീട്ടിപ്പിടിച്ച് ഉപയോഗിക്കുന്ന കമ്പിത്തിരി. നേർത്ത വെള്ളപ്പൊരികളോടെ മെല്ലെ കത്തും."
+  },
+  {
+   "id": "multi-shot-cakes",
+   "name": "Multi-shot cakes",
+   "category": "aerial",
+   "desc": "A block of tubes on one fuse that sends its shots into the sky one after another.",
+   "image": "sample:multi-shot-cakes",
+   "status": "active",
+   "scene": 4,
+   "price": null,
+   "variants": [],
+   "modifiers": [],
+   "nameMl": "മൾട്ടി ഷോട്ട്",
+   "descMl": "ഒറ്റത്തിരിയിൽ കൊളുത്തുന്ന കുഴലുകളുടെ കൂട്ടം. ഒന്നിനു പിറകെ ഒന്നായി ആകാശത്തേക്ക് ഉയരും."
+  }
+ ],
+ "combos": []
 }

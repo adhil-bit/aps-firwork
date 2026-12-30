@@ -9,23 +9,28 @@
  "categories": [
   {
    "id": "rockets",
-   "name": "Rockets"
+   "name": "Rockets",
+   "nameMl": "റോക്കറ്റുകൾ"
   },
   {
    "id": "flower-pots",
-   "name": "Flower pots"
+   "name": "Flower pots",
+   "nameMl": "പൂക്കുറ്റി"
   },
   {
    "id": "chakkars",
-   "name": "Chakkars"
+   "name": "Chakkars",
+   "nameMl": "ചക്രങ്ങൾ"
   },
   {
    "id": "sparklers",
-   "name": "Sparklers"
+   "name": "Sparklers",
+   "nameMl": "കമ്പിത്തിരി"
   },
   {
    "id": "cakes",
-   "name": "Multi-shot cakes"
+   "name": "Multi-shot cakes",
+   "nameMl": "മൾട്ടി ഷോട്ട്"
   }
  ],
  "modifiers": [
@@ -39,19 +44,24 @@
     {
      "id": "paper-bag",
      "name": "Paper bag",
-     "price": 0
+     "price": 0,
+     "nameMl": "പേപ്പർ ബാഗ്"
     },
     {
      "id": "gift-box",
      "name": "Gift box",
-     "price": 40
+     "price": 40,
+     "nameMl": "ഗിഫ്റ്റ് ബോക്സ്"
     },
     {
      "id": "gift-basket",
      "name": "Gift basket",
-     "price": 120
+     "price": 120,
+     "nameMl": "ഗിഫ്റ്റ് ബാസ്കറ്റ്"
     }
-   ]
+   ],
+   "nameMl": "പാക്കിംഗ്",
+   "helpMl": "എങ്ങനെ പാക്ക് ചെയ്യണം?"
   },
   {
    "id": "colour",
@@ -63,24 +73,29 @@
     {
      "id": "red",
      "name": "Red",
-     "price": null
+     "price": null,
+     "nameMl": "ചുവപ്പ്"
     },
     {
      "id": "green",
      "name": "Green",
-     "price": null
+     "price": null,
+     "nameMl": "പച്ച"
     },
     {
      "id": "gold",
      "name": "Gold",
-     "price": null
+     "price": null,
+     "nameMl": "സ്വർണ്ണം"
     },
     {
      "id": "mixed",
      "name": "Mixed",
-     "price": null
+     "price": null,
+     "nameMl": "പല നിറങ്ങൾ"
     }
-   ]
+   ],
+   "nameMl": "നിറം"
   },
   {
    "id": "extras",
@@ -92,19 +107,24 @@
     {
      "id": "incense-sticks-for-lighting",
      "name": "Incense sticks for lighting",
-     "price": 10
+     "price": 10,
+     "nameMl": "കത്തിക്കാൻ ചന്ദനത്തിരി"
     },
     {
      "id": "safety-glasses",
      "name": "Safety glasses",
-     "price": 60
+     "price": 60,
+     "nameMl": "സുരക്ഷാ കണ്ണട"
     },
     {
      "id": "water-spray-bottle",
      "name": "Water spray bottle",
-     "price": 45
+     "price": 45,
+     "nameMl": "വെള്ളം തളിക്കുന്ന കുപ്പി"
     }
-   ]
+   ],
+   "nameMl": "കൂടെ വേണ്ടവ",
+   "helpMl": "കൂടെ കരുതാൻ ഉപകരിക്കുന്നവ."
   }
  ],
  "items": [
@@ -122,25 +142,30 @@
      "id": "small-box-of-10",
      "name": "Small (box of 10)",
      "price": 120,
-     "status": "active"
+     "status": "active",
+     "nameMl": "ചെറുത് (10 എണ്ണത്തിന്റെ പെട്ടി)"
     },
     {
      "id": "medium-box-of-10",
      "name": "Medium (box of 10)",
      "price": 220,
-     "status": "active"
+     "status": "active",
+     "nameMl": "ഇടത്തരം (10 എണ്ണത്തിന്റെ പെട്ടി)"
     },
     {
      "id": "large-box-of-5",
      "name": "Large (box of 5)",
      "price": 260,
-     "status": "active"
+     "status": "active",
+     "nameMl": "വലുത് (5 എണ്ണത്തിന്റെ പെട്ടി)"
     }
    ],
    "modifiers": [
     "packing",
     "extras"
-   ]
+   ],
+   "nameMl": "റോക്കറ്റുകൾ",
+   "descMl": "നീണ്ട കമ്പിൽ ഘടിപ്പിച്ച കടലാസ് കുഴൽ. വേഗത്തിൽ ഉയർന്ന് ആകാശത്ത് വിരിയും."
   },
   {
    "id": "striped-rockets",
@@ -156,19 +181,23 @@
      "id": "box-of-5",
      "name": "Box of 5",
      "price": 150,
-     "status": "active"
+     "status": "active",
+     "nameMl": "5 എണ്ണത്തിന്റെ പെട്ടി"
     },
     {
      "id": "box-of-10",
      "name": "Box of 10",
      "price": 280,
-     "status": "active"
+     "status": "active",
+     "nameMl": "10 എണ്ണത്തിന്റെ പെട്ടി"
     }
    ],
    "modifiers": [
     "colour",
     "packing"
-   ]
+   ],
+   "nameMl": "വരയൻ റോക്കറ്റുകൾ",
+   "descMl": "കൂർത്ത തലപ്പുള്ള വർണ്ണ വരയൻ കുഴലുകൾ. വേഗത്തിൽ ഉയർന്ന് ഒറ്റ നിറത്തിൽ വിരിയും."
   },
   {
    "id": "red-burst-rockets",
@@ -184,19 +213,23 @@
      "id": "box-of-2",
      "name": "Box of 2",
      "price": 180,
-     "status": "active"
+     "status": "active",
+     "nameMl": "2 എണ്ണത്തിന്റെ പെട്ടി"
     },
     {
      "id": "box-of-5",
      "name": "Box of 5",
      "price": 420,
-     "status": "active"
+     "status": "active",
+     "nameMl": "5 എണ്ണത്തിന്റെ പെട്ടി"
     }
    ],
    "modifiers": [
     "packing",
     "extras"
-   ]
+   ],
+   "nameMl": "ചുവപ്പൻ റോക്കറ്റുകൾ",
+   "descMl": "ആകാശത്ത് ചുവന്ന ഗോളമായി വിരിയും, നടുവിൽ ഇളം നീല."
   },
   {
    "id": "golden-willow-rockets",
@@ -212,19 +245,23 @@
      "id": "box-of-2",
      "name": "Box of 2",
      "price": 240,
-     "status": "active"
+     "status": "active",
+     "nameMl": "2 എണ്ണത്തിന്റെ പെട്ടി"
     },
     {
      "id": "box-of-5",
      "name": "Box of 5",
      "price": 560,
-     "status": "active"
+     "status": "active",
+     "nameMl": "5 എണ്ണത്തിന്റെ പെട്ടി"
     }
    ],
    "modifiers": [
     "packing",
     "extras"
-   ]
+   ],
+   "nameMl": "സ്വർണ്ണമഴ റോക്കറ്റുകൾ",
+   "descMl": "നീണ്ട സ്വർണ്ണ വരകൾ ആകാശത്ത് തങ്ങി, മഴ പോലെ മെല്ലെ താഴേക്ക് വീഴും."
   },
   {
    "id": "violet-palm-rockets",
@@ -238,7 +275,9 @@
    "variants": [],
    "modifiers": [
     "packing"
-   ]
+   ],
+   "nameMl": "വയലറ്റ് പാം റോക്കറ്റുകൾ",
+   "descMl": "പന പോലെ പടരുന്ന കട്ടിയുള്ള വയലറ്റ് ശാഖകൾ."
   },
   {
    "id": "flower-pots",
@@ -254,25 +293,30 @@
      "id": "small-box-of-10",
      "name": "Small (box of 10)",
      "price": 110,
-     "status": "active"
+     "status": "active",
+     "nameMl": "ചെറുത് (10 എണ്ണത്തിന്റെ പെട്ടി)"
     },
     {
      "id": "big-box-of-10",
      "name": "Big (box of 10)",
      "price": 190,
-     "status": "active"
+     "status": "active",
+     "nameMl": "വലുത് (10 എണ്ണത്തിന്റെ പെട്ടി)"
     },
     {
      "id": "special-box-of-5",
      "name": "Special (box of 5)",
      "price": 240,
-     "status": "active"
+     "status": "active",
+     "nameMl": "സ്പെഷ്യൽ (5 എണ്ണത്തിന്റെ പെട്ടി)"
     }
    ],
    "modifiers": [
     "packing",
     "extras"
-   ]
+   ],
+   "nameMl": "പൂക്കുറ്റി",
+   "descMl": "നിലത്ത് വയ്ക്കുന്ന കടലാസ് കോൺ. സ്വർണ്ണപ്പൊരികളുടെ ജലധാര പോലെ മുകളിലേക്ക് ചീറ്റും."
   },
   {
    "id": "colour-cone-flower-pots",
@@ -288,19 +332,23 @@
      "id": "box-of-5",
      "name": "Box of 5",
      "price": 160,
-     "status": "active"
+     "status": "active",
+     "nameMl": "5 എണ്ണത്തിന്റെ പെട്ടി"
     },
     {
      "id": "box-of-10",
      "name": "Box of 10",
      "price": 300,
-     "status": "active"
+     "status": "active",
+     "nameMl": "10 എണ്ണത്തിന്റെ പെട്ടി"
     }
    ],
    "modifiers": [
     "colour",
     "packing"
-   ]
+   ],
+   "nameMl": "കളർ പൂക്കുറ്റി",
+   "descMl": "ചിത്രപ്പണിയുള്ള കടലാസ് കോണുകൾ. നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന നിറത്തിൽ പൊരികൾ ചീറ്റും."
   },
   {
    "id": "tall-gold-flower-pots",
@@ -316,19 +364,23 @@
      "id": "single-piece",
      "name": "Single piece",
      "price": 90,
-     "status": "active"
+     "status": "active",
+     "nameMl": "ഒരെണ്ണം"
     },
     {
      "id": "box-of-3",
      "name": "Box of 3",
      "price": 250,
-     "status": "active"
+     "status": "active",
+     "nameMl": "3 എണ്ണത്തിന്റെ പെട്ടി"
     }
    ],
    "modifiers": [
     "packing",
     "extras"
-   ]
+   ],
+   "nameMl": "ഉയരൻ സ്വർണ്ണ പൂക്കുറ്റി",
+   "descMl": "കൂടുതൽ ഉയരത്തിൽ ചീറ്റി മുകളിൽ പടരുന്ന സ്വർണ്ണപ്പൊരികൾ."
   },
   {
    "id": "ground-chakkars",
@@ -344,25 +396,30 @@
      "id": "small-box-of-10",
      "name": "Small (box of 10)",
      "price": 80,
-     "status": "active"
+     "status": "active",
+     "nameMl": "ചെറുത് (10 എണ്ണത്തിന്റെ പെട്ടി)"
     },
     {
      "id": "big-box-of-10",
      "name": "Big (box of 10)",
      "price": 150,
-     "status": "active"
+     "status": "active",
+     "nameMl": "വലുത് (10 എണ്ണത്തിന്റെ പെട്ടി)"
     },
     {
      "id": "deluxe-box-of-5",
      "name": "Deluxe (box of 5)",
      "price": 180,
-     "status": "active"
+     "status": "active",
+     "nameMl": "ഡീലക്സ് (5 എണ്ണത്തിന്റെ പെട്ടി)"
     }
    ],
    "modifiers": [
     "packing",
     "extras"
-   ]
+   ],
+   "nameMl": "നിലച്ചക്രം",
+   "descMl": "പരന്ന ചുരുൾ. പൊരികളുടെ വലയത്തിനുള്ളിൽ നിലത്ത് കറങ്ങും."
   },
   {
    "id": "striped-chakkars",
@@ -378,18 +435,22 @@
      "id": "box-of-10",
      "name": "Box of 10",
      "price": 130,
-     "status": "active"
+     "status": "active",
+     "nameMl": "10 എണ്ണത്തിന്റെ പെട്ടി"
     },
     {
      "id": "box-of-25",
      "name": "Box of 25",
      "price": 300,
-     "status": "active"
+     "status": "active",
+     "nameMl": "25 എണ്ണത്തിന്റെ പെട്ടി"
     }
    ],
    "modifiers": [
     "packing"
-   ]
+   ],
+   "nameMl": "വരയൻ ചക്രങ്ങൾ",
+   "descMl": "വർണ്ണ വരകളുള്ള പരന്ന കടലാസ് ചക്രങ്ങൾ. നിലത്തോട് ചേർന്ന് കറങ്ങും."
   },
   {
    "id": "big-wheel-chakkar",
@@ -405,19 +466,23 @@
      "id": "single-piece",
      "name": "Single piece",
      "price": 70,
-     "status": "active"
+     "status": "active",
+     "nameMl": "ഒരെണ്ണം"
     },
     {
      "id": "box-of-5",
      "name": "Box of 5",
      "price": 320,
-     "status": "active"
+     "status": "active",
+     "nameMl": "5 എണ്ണത്തിന്റെ പെട്ടി"
     }
    ],
    "modifiers": [
     "packing",
     "extras"
-   ]
+   ],
+   "nameMl": "വലിയ ചക്രം",
+   "descMl": "സ്വർണ്ണപ്പൊരികളുടെ വലിയ വലയമുള്ള വലിയ ചക്രം."
   },
   {
    "id": "sparklers",
@@ -433,24 +498,29 @@
      "id": "10-cm-box-of-10",
      "name": "10 cm (box of 10)",
      "price": 30,
-     "status": "active"
+     "status": "active",
+     "nameMl": "10 സെ.മീ. (10 എണ്ണത്തിന്റെ പെട്ടി)"
     },
     {
      "id": "15-cm-box-of-10",
      "name": "15 cm (box of 10)",
      "price": 50,
-     "status": "active"
+     "status": "active",
+     "nameMl": "15 സെ.മീ. (10 എണ്ണത്തിന്റെ പെട്ടി)"
     },
     {
      "id": "30-cm-box-of-5",
      "name": "30 cm (box of 5)",
      "price": 90,
-     "status": "active"
+     "status": "active",
+     "nameMl": "30 സെ.മീ. (5 എണ്ണത്തിന്റെ പെട്ടി)"
     }
    ],
    "modifiers": [
     "packing"
-   ]
+   ],
+   "nameMl": "കമ്പിത്തിരി",
+   "descMl": "കൈ നീട്ടിപ്പിടിച്ച് ഉപയോഗിക്കുന്ന കമ്പിത്തിരി. നേർത്ത വെള്ളപ്പൊരികളോടെ മെല്ലെ കത്തും."
   },
   {
    "id": "silver-sparklers",
@@ -466,18 +536,22 @@
      "id": "15-cm-box-of-10",
      "name": "15 cm (box of 10)",
      "price": 60,
-     "status": "active"
+     "status": "active",
+     "nameMl": "15 സെ.മീ. (10 എണ്ണത്തിന്റെ പെട്ടി)"
     },
     {
      "id": "30-cm-box-of-10",
      "name": "30 cm (box of 10)",
      "price": 160,
-     "status": "active"
+     "status": "active",
+     "nameMl": "30 സെ.മീ. (10 എണ്ണത്തിന്റെ പെട്ടി)"
     }
    ],
    "modifiers": [
     "packing"
-   ]
+   ],
+   "nameMl": "വെള്ളി കമ്പിത്തിരി",
+   "descMl": "അച്ചടിച്ച പെട്ടിയിൽ വരുന്ന കമ്പിത്തിരികൾ. തിളങ്ങുന്ന വെള്ളിപ്പൊരികൾ."
   },
   {
    "id": "long-sparklers",
@@ -493,19 +567,23 @@
      "id": "50-cm-box-of-5",
      "name": "50 cm (box of 5)",
      "price": 150,
-     "status": "active"
+     "status": "active",
+     "nameMl": "50 സെ.മീ. (5 എണ്ണത്തിന്റെ പെട്ടി)"
     },
     {
      "id": "75-cm-box-of-5",
      "name": "75 cm (box of 5)",
      "price": 240,
-     "status": "soldout"
+     "status": "soldout",
+     "nameMl": "75 സെ.മീ. (5 എണ്ണത്തിന്റെ പെട്ടി)"
     }
    ],
    "modifiers": [
     "packing",
     "extras"
-   ]
+   ],
+   "nameMl": "നീളൻ കമ്പിത്തിരി",
+   "descMl": "കൂടുതൽ നേരം കത്തുന്ന നീളൻ കമ്പിത്തിരികൾ. പൊരികൾ ദൂരേക്ക് പടരും."
   },
   {
    "id": "multi-shot-cakes",
@@ -521,24 +599,29 @@
      "id": "12-shots",
      "name": "12 shots",
      "price": 350,
-     "status": "active"
+     "status": "active",
+     "nameMl": "12 ഷോട്ട്"
     },
     {
      "id": "25-shots",
      "name": "25 shots",
      "price": 650,
-     "status": "active"
+     "status": "active",
+     "nameMl": "25 ഷോട്ട്"
     },
     {
      "id": "50-shots",
      "name": "50 shots",
      "price": 1200,
-     "status": "active"
+     "status": "active",
+     "nameMl": "50 ഷോട്ട്"
     }
    ],
    "modifiers": [
     "extras"
-   ]
+   ],
+   "nameMl": "മൾട്ടി ഷോട്ട്",
+   "descMl": "ഒറ്റത്തിരിയിൽ കൊളുത്തുന്ന കുഴലുകളുടെ കൂട്ടം. ഒന്നിനു പിറകെ ഒന്നായി ആകാശത്തേക്ക് ഉയരും."
   },
   {
    "id": "gold-crown-cake",
@@ -554,18 +637,22 @@
      "id": "25-shots",
      "name": "25 shots",
      "price": 750,
-     "status": "active"
+     "status": "active",
+     "nameMl": "25 ഷോട്ട്"
     },
     {
      "id": "50-shots",
      "name": "50 shots",
      "price": 1400,
-     "status": "active"
+     "status": "active",
+     "nameMl": "50 ഷോട്ട്"
     }
    ],
    "modifiers": [
     "extras"
-   ]
+   ],
+   "nameMl": "ഗോൾഡ് ക്രൗൺ ഷോട്ട്",
+   "descMl": "ഓരോ ഷോട്ടും സ്വർണ്ണക്കിരീടം പോലെ വിരിഞ്ഞ് തിളങ്ങി താഴേക്ക് വീഴും."
   },
   {
    "id": "festival-sky-cake",
@@ -581,18 +668,22 @@
      "id": "50-shots",
      "name": "50 shots",
      "price": 1500,
-     "status": "active"
+     "status": "active",
+     "nameMl": "50 ഷോട്ട്"
     },
     {
      "id": "100-shots",
      "name": "100 shots",
      "price": 2800,
-     "status": "active"
+     "status": "active",
+     "nameMl": "100 ഷോട്ട്"
     }
    ],
    "modifiers": [
     "extras"
-   ]
+   ],
+   "nameMl": "ഫെസ്റ്റിവൽ സ്കൈ ഷോട്ട്",
+   "descMl": "ഒറ്റപ്പെട്ടിയിൽ നിന്ന് ചുവപ്പ്, സ്വർണ്ണം, പച്ച, വയലറ്റ് നിറങ്ങൾ ഒന്നിനു പിറകെ ഒന്നായി."
   },
   {
    "id": "green-and-gold-cake",
@@ -608,18 +699,22 @@
      "id": "30-shots",
      "name": "30 shots",
      "price": 900,
-     "status": "active"
+     "status": "active",
+     "nameMl": "30 ഷോട്ട്"
     },
     {
      "id": "60-shots",
      "name": "60 shots",
      "price": 1700,
-     "status": "active"
+     "status": "active",
+     "nameMl": "60 ഷോട്ട്"
     }
    ],
    "modifiers": [
     "extras"
-   ]
+   ],
+   "nameMl": "പച്ചയും സ്വർണ്ണവും ഷോട്ട്",
+   "descMl": "പച്ച ഗോളങ്ങളും സ്വർണ്ണപ്പനകളും അടുത്തടുത്തായി വിരിയും."
   }
  ],
  "combos": [
@@ -656,7 +751,9 @@
      "variant": "12-shots",
      "qty": 1
     }
-   ]
+   ],
+   "nameMl": "ഫാമിലി ഈവനിംഗ് ബോക്സ്",
+   "descMl": "വീട്ടിലെ ഒരു സായാഹ്നത്തിന് എല്ലാം കുറച്ചു വീതം."
   },
   {
    "id": "ground-show-set",
@@ -686,7 +783,9 @@
      "variant": "15-cm-box-of-10",
      "qty": 2
     }
-   ]
+   ],
+   "nameMl": "ഗ്രൗണ്ട് ഷോ സെറ്റ്",
+   "descMl": "പൂക്കുറ്റി, ചക്രം, കമ്പിത്തിരി. ആകാശത്തേക്ക് ഉയരുന്നവ ഇല്ല."
   },
   {
    "id": "sky-show-set",
@@ -716,7 +815,9 @@
      "variant": "50-shots",
      "qty": 1
     }
-   ]
+   ],
+   "nameMl": "സ്കൈ ഷോ സെറ്റ്",
+   "descMl": "തുറന്ന സ്ഥലത്ത് കൂടുതൽ നേരം ആസ്വദിക്കാൻ റോക്കറ്റുകളും മൾട്ടി ഷോട്ടുകളും."
   },
   {
    "id": "small-starter-set",
@@ -741,7 +842,9 @@
      "variant": "15-cm-box-of-10",
      "qty": 2
     }
-   ]
+   ],
+   "nameMl": "ചെറിയ തുടക്ക സെറ്റ്",
+   "descMl": "തുടക്കക്കാർക്കുള്ള ചെറിയ സെറ്റ്."
   }
  ]
 }

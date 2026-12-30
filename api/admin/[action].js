@@ -30,9 +30,9 @@ const DO = {
   /* the last 62 days in short form, for the numbers and charts; a customer is only a code here */
   'GET stats': async (req) => {
     await auth.need(req);
-    const r = await q('SELECT created_at AS ms, status, phone, lines FROM pz_enquiry WHERE created_at > CAST(?1 AS INTEGER) ORDER BY id DESC LIMIT 3000', [Date.now() - 62 * 86400000]);
+    const r = await q('SELECT created_at AS ms, status, name, phone, lines FROM pz_enquiry WHERE created_at > CAST(?1 AS INTEGER) ORDER BY id DESC LIMIT 3000', [Date.now() - 62 * 86400000]);
     return { rows: r.map((x) => ({ t: Number(x.ms), s: x.status,
-      who: crypto.createHash('sha256').update(String(x.phone).replace(/\D/g, '').slice(-10)).digest('hex').slice(0, 12),
+      who: crypto.createHash('sha256').update(String(x.phone).replace(/\D/g, '').slice(-10) || 'name:' + String(x.name).trim().toLowerCase()).digest('hex').slice(0, 12),
       lines: (typeof x.lines === 'string' ? JSON.parse(x.lines) : x.lines).map((l) => ({ kind: l.kind, id: l.id, qty: l.qty, price: l.price })) })) };
   },
   'PATCH enquiries': async (req) => {
