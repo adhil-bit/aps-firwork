@@ -54,7 +54,7 @@ a{color:var(--ac);text-underline-offset:3px}
 [data-theme="dark"] .mode .sun{display:block}
 [data-theme="dark"] .mode .moon{display:none}
 @media (max-width:382px){.top{gap:6px;padding:0 10px 0 12px}.top .logo{width:118px;height:58px}.top .btn{padding:8px 11px}}
-@media (min-width:800px){:root{--hd:104px}.top{padding:0 40px;gap:12px}.logo{width:178px;height:88px}}
+@media (min-width:800px){:root{--hd:104px}.top{padding:0 max(40px,calc((100% - 1280px) / 2));gap:12px}.logo{width:178px;height:88px}}
 
 /* opening: the film in a frame, the words on the page below it */
 .hero{max-width:1360px;margin:0 auto;padding:0 12px 34px}
