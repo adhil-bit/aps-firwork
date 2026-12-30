@@ -83,23 +83,62 @@ a{color:var(--ac);text-underline-offset:3px}
 .sec{padding:72px 0;border-top:1px solid var(--line)}
 .sec h2{font-size:clamp(28px,6.4vw,42px);max-width:16em}
 .lede{color:var(--dim);margin-top:12px;max-width:36em}
-.goods{list-style:none;margin:34px 0 0;padding:0}
-.goods li{display:grid;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
-.goods li:last-child{border-bottom:1px solid var(--line)}
-.goods img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--slate)}
-.goods h3{font-size:23px}
-.goods p{margin-top:6px;color:var(--ink);max-width:30em}
-.goods .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.see{min-height:44px;padding:0 6px;border:0;background:none;color:var(--ac);font:400 17px "Body",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media (min-width:800px){
-  .goods li{grid-template-columns:300px minmax(0,1fr) auto;gap:36px;align-items:center;padding:26px 0}
-  .goods li:nth-child(even){grid-template-columns:auto minmax(0,1fr) 300px}
-  .goods li:nth-child(even) img{order:3}
-  .goods li:nth-child(even) .acts{order:1;justify-content:flex-start}
-  .goods li:nth-child(even) .txt{order:2;text-align:right;justify-self:end}
-  .goods h3{font-size:28px}
-  .goods .acts{flex-direction:column;align-items:stretch}
-}
+#products{background:var(--slate);--tile:var(--slate)}
+#products .sec{max-width:1320px}
+.cats{list-style:none;display:flex;gap:6px;margin:26px -20px 0;padding:4px 20px 8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:20px}
+.cats::-webkit-scrollbar{display:none}
+.cats li{flex:none;width:86px;scroll-snap-align:start}
+.cats a{display:block;color:var(--ink);text-align:center;text-decoration:none;font-size:14px;line-height:1.25;font-weight:500;padding:4px 2px}
+.cats img,.cats .no{display:block;width:68px;height:68px;margin:0 auto 7px;border-radius:50%;object-fit:cover;background:var(--bk);box-shadow:0 0 0 1px var(--line),0 0 0 4px var(--bk)}
+.cats a:hover{color:var(--ac)}
+.shelves{display:grid;gap:12px;margin:20px -10px 0}
+.shelf{min-width:0;padding:16px 12px 14px;border-radius:20px;background:var(--bk);box-shadow:0 0 0 1px var(--line)}
+.sh-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-bottom:10px;padding-left:4px}
+.sh-head h3{font-size:20px;line-height:1.2}
+.more{display:inline-flex;align-items:center;gap:9px;min-height:44px;flex:none;color:var(--ac);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.more svg{width:32px;height:32px;padding:7px;border-radius:50%;background:var(--ac);color:var(--on)}
+.more:hover svg{background:var(--ac2)}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.tile{position:relative;display:flex;flex-direction:column;min-width:0}
+.tile .ph{position:relative;border-radius:14px;overflow:hidden;background:var(--slate);aspect-ratio:1;box-shadow:inset 0 0 0 1px var(--line)}
+.tile .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.tile.off .ph img{opacity:.5}
+.tile h4{margin:9px 4px 0;font:600 15.5px/1.3 "Body",system-ui,sans-serif}
+.tile h4 button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.tile h4 button::after{content:"";position:absolute;inset:0;border-radius:14px}
+.tile h4 button:focus-visible{outline:none}.tile h4 button:focus-visible::after{outline:3px solid var(--ac);outline-offset:2px}
+.tile p{margin:2px 4px 0;font-size:14px;line-height:1.35;color:var(--dim)}
+.tile .plus{position:absolute;z-index:1;right:4px;top:0;width:48px;height:48px;padding:0;border:0;background:none;color:var(--ac);cursor:pointer;display:grid;place-items:center}
+.tile .plus svg{width:36px;height:36px;padding:8px;border-radius:50%;background:var(--bk);box-shadow:0 0 0 1px var(--line),0 2px 8px rgba(0,0,0,.22)}
+.tile .plus[aria-pressed="true"] svg{background:var(--ac);color:var(--on)}
+.tile .plus:hover svg{box-shadow:0 0 0 2px var(--ac)}
+@media (min-width:760px){.shelves{grid-template-columns:1fr 1fr;gap:18px;margin:30px 0 0}.shelf{padding:20px}.sh-head h3{font-size:22px}.cats{margin-left:0;margin-right:0;padding-left:4px;gap:18px;flex-wrap:wrap}.cats li{width:104px}.cats img,.cats .no{width:84px;height:84px}.cats a{font-size:15px}}
+@media (min-width:1120px){.shelves{grid-template-columns:repeat(3,1fr)}}
+
+/* one category, full list */
+.view{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--bk);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+html:has(.view[open]){overflow:hidden}
+.vw-top{position:sticky;top:0;z-index:3;background:var(--bk);border-bottom:1px solid var(--line)}
+.vw-bar{display:flex;align-items:center;gap:8px;max-width:1280px;margin:0 auto;padding:8px 20px 6px 8px}
+.vw-bar button{display:grid;place-items:center;flex:none;width:48px;height:48px;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.vw-bar button:hover{background:var(--soft)}
+.vw-bar svg{width:24px;height:24px}
+.vw-bar h2{flex:1;min-width:0;font-size:21px;line-height:1.2}
+.vw-bar span{color:var(--dim);font-size:15px;white-space:nowrap}
+.view .chips{flex-wrap:nowrap;max-width:1280px;margin:0 auto;padding:4px 20px 12px;overflow-x:auto;scrollbar-width:none}
+.view .chips::-webkit-scrollbar{display:none}
+.view .chips button{flex:none}
+.view .tiles{max-width:1280px;margin:0 auto;padding:18px 20px 104px;gap:20px 12px}
+.vw-foot{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:center;padding:10px 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bk) 34%)}
+.vw-foot .btn{width:100%;max-width:420px;min-height:52px}
+@media (min-width:640px){.view .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:960px){.view .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}.vw-bar h2{font-size:26px}}
+.pick .big{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--slate);margin:14px 0 12px}
+.pick .has{margin:10px 0 0;padding-left:20px}
+.see{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ac);font:600 16px "Body",system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pick form > .go{position:sticky;bottom:-24px;margin:6px -20px -24px;padding:12px 20px 20px;background:var(--bk);border-top:1px solid var(--line)}
+[data-theme="dark"] .tile .plus svg{background:#eef5ef;color:#0f6a2e}
+[data-theme="dark"] .tile .plus[aria-pressed="true"] svg{background:var(--ac);color:var(--on)}
 .steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0}
 .steps li{padding:20px 0 20px 22px;border-left:2px solid var(--ac)}
 .steps h3{font-size:20px}
@@ -122,8 +161,6 @@ a{color:var(--ac);text-underline-offset:3px}
 .chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 16px "Body",system-ui,sans-serif;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .h-combo{margin-top:64px}
-.goods .in{color:var(--dim);font-size:16px}
-.goods .out{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);font-weight:600}
 .pick{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:24px 20px;border:1px solid var(--line);border-radius:14px;background:var(--bk);color:var(--ink)}
 .pick::backdrop{background:rgba(0,0,0,.72)}
 .pick h2{font-size:25px}
@@ -227,38 +264,16 @@ if(window.HERO.auto){h.classList.add('playing');var p=document.getElementById('p
 <section id="products" aria-labelledby="h-products">
   <div class="wrap sec" style="border-top:0">
     <h2 id="h-products">The crackers</h2>
-    <p class="lede">Add what interests you and we will go through sizes and packs with you at the shop. <span id="sample">The products and photos are samples for now.</span></p>
-    <div class="chips" id="chips" role="group" aria-label="Show" hidden></div>
-    <ul class="goods" id="goods">
-      <li>
-        <img loading="lazy" width="960" height="720" alt="Striped paper rockets on sticks laid out on cloth" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flares_arrows_Sri_Lanka.JPG/960px-Flares_arrows_Sri_Lanka.JPG" style="object-position:40% 50%" onerror="fb(this,'media/rockets.webp')">
-        <div class="txt"><h3>Rockets</h3><p>A paper tube on a long stick that climbs fast and breaks open high in the air.</p></div>
-        <div class="acts"><button class="btn" type="button" data-add="rockets" aria-pressed="false">Add to enquiry</button><button class="see" type="button" data-scene="0">See it in 3D</button></div>
-      </li>
-      <li>
-        <img loading="lazy" width="960" height="1444" alt="A flower pot cracker throwing a tall gold fountain of sparks at night" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg/960px-Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg" style="object-position:50% 82%" onerror="fb(this,'media/flowerpot.jpg')">
-        <div class="txt"><h3>Flower pots</h3><p>A paper cone that stands on the ground and throws up a fountain of gold sparks.</p></div>
-        <div class="acts"><button class="btn" type="button" data-add="flower-pots" aria-pressed="false">Add to enquiry</button><button class="see" type="button" data-scene="1">See it in 3D</button></div>
-      </li>
-      <li>
-        <img loading="lazy" width="960" height="712" alt="A ground chakkar spinning as a red, white and green circle of sparks" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Three_colors_flashing_wheel.jpg/960px-Three_colors_flashing_wheel.jpg" onerror="fb(this,'media/chakkar.webp')">
-        <div class="txt"><h3>Ground chakkars</h3><p>A flat wound coil that spins on the ground inside its own ring of sparks.</p></div>
-        <div class="acts"><button class="btn" type="button" data-add="ground-chakkars" aria-pressed="false">Add to enquiry</button><button class="see" type="button" data-scene="2">See it in 3D</button></div>
-      </li>
-      <li>
-        <img loading="lazy" width="960" height="720" alt="Close view of a burning sparkler throwing gold sparks" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Sparkler.JPG/960px-Sparkler.JPG" onerror="fb(this,'media/sparkler.jpg')">
-        <div class="txt"><h3>Sparklers</h3><p>A coated wire, held at arm's length, that burns down slowly in fine white sparks.</p></div>
-        <div class="acts"><button class="btn" type="button" data-add="sparklers" aria-pressed="false">Add to enquiry</button><button class="see" type="button" data-scene="3">See it in 3D</button></div>
-      </li>
-      <li>
-        <img loading="lazy" width="960" height="720" alt="A multi-shot cake, a brown box with a red top, standing on gravel" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Firework_fan_cake_100_shots.jpg/960px-Firework_fan_cake_100_shots.jpg" onerror="fb(this,'media/cake.webp')">
-        <div class="txt"><h3>Multi-shot cakes</h3><p>A block of tubes on one fuse that sends its shots into the sky one after another.</p></div>
-        <div class="acts"><button class="btn" type="button" data-add="multi-shot-cakes" aria-pressed="false">Add to enquiry</button><button class="see" type="button" data-scene="4">See it in 3D</button></div>
-      </li>
-    </ul>
-    <div id="combos" hidden>
-      <h2 class="h-combo">Combo packs</h2>
-      <ul class="goods" id="combolist"></ul>
+    <p class="lede">Tap + to put a cracker on your enquiry list. We go through sizes and packs with you at the shop. <span id="sample">The products and photos are samples for now.</span></p>
+    <ul class="cats" id="cats" aria-label="Categories" hidden></ul>
+    <div class="shelves" id="shelves">
+      <div class="shelf"><ul class="tiles">
+        <li class="tile"><div class="ph"><img data-s="rockets" loading="lazy" decoding="async" width="960" height="720" alt="Striped paper rockets on sticks laid out on cloth" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flares_arrows_Sri_Lanka.JPG/500px-Flares_arrows_Sri_Lanka.JPG" style="object-position:40% 50%" onerror="fb(this,'media/rockets.webp')"></div><h4>Rockets</h4></li>
+        <li class="tile"><div class="ph"><img data-s="flower-pots" loading="lazy" decoding="async" width="960" height="1444" alt="A flower pot cracker throwing a tall gold fountain of sparks at night" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg/500px-Beautiful_large_flower_cracker_creating_brilliant_light_and_sparkles_at_night.jpg" style="object-position:50% 82%" onerror="fb(this,'media/flowerpot.jpg')"></div><h4>Flower pots</h4></li>
+        <li class="tile"><div class="ph"><img data-s="ground-chakkars" loading="lazy" decoding="async" width="960" height="712" alt="A ground chakkar spinning as a red, white and green circle of sparks" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Three_colors_flashing_wheel.jpg/500px-Three_colors_flashing_wheel.jpg" onerror="fb(this,'media/chakkar.webp')"></div><h4>Ground chakkars</h4></li>
+        <li class="tile"><div class="ph"><img data-s="sparklers" loading="lazy" decoding="async" width="960" height="720" alt="Close view of a burning sparkler throwing gold sparks" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Sparkler.JPG/500px-Sparkler.JPG" onerror="fb(this,'media/sparkler.jpg')"></div><h4>Sparklers</h4></li>
+        <li class="tile"><div class="ph"><img data-s="multi-shot-cakes" loading="lazy" decoding="async" width="960" height="720" alt="A multi-shot cake, a brown box with a red top, standing on gravel" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Firework_fan_cake_100_shots.jpg/500px-Firework_fan_cake_100_shots.jpg" onerror="fb(this,'media/cake.webp')"></div><h4>Multi-shot cakes</h4></li>
+      </ul></div>
     </div>
   </div>
 </section>
@@ -351,11 +366,19 @@ if(window.HERO.auto){h.classList.add('playing');var p=document.getElementById('p
 </section>
 </main>
 
+<dialog class="view" id="view" aria-labelledby="vw-name">
+  <div class="vw-top">
+    <div class="vw-bar"><button type="button" id="vw-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h2 id="vw-name" tabindex="-1"></h2><span id="vw-n"></span></div>
+    <div class="chips" id="chips" role="group" aria-label="Category"></div>
+  </div>
+  <ul class="tiles" id="vw-list"></ul>
+  <div class="vw-foot"><a class="btn" href="#enquiry">Your enquiry list: <span data-count>0</span></a></div>
+</dialog>
 <dialog class="pick" id="pick" aria-labelledby="pk-name">
   <form method="dialog" id="pkform" novalidate>
     <h2 id="pk-name"></h2>
     <div id="pk-body"></div>
-    <div class="qty"><span id="pk-ql">Quantity</span><button type="button" id="pk-less" aria-label="One less">&minus;</button><output id="pk-qty" aria-labelledby="pk-ql">1</output><button type="button" id="pk-more" aria-label="One more">+</button></div>
+    <div class="qty" id="pk-q"><span id="pk-ql">Quantity</span><button type="button" id="pk-less" aria-label="One less">&minus;</button><output id="pk-qty" aria-labelledby="pk-ql">1</output><button type="button" id="pk-more" aria-label="One more">+</button></div>
     <p class="pk-msg" id="pk-msg" role="alert"></p>
     <div class="go"><button class="btn" type="submit" id="pk-add">Add to enquiry</button><button class="btn ghost" type="button" id="pk-close">Close</button></div>
   </form>
@@ -383,9 +406,9 @@ var d=document,root=d.documentElement,$=function(s,c){return (c||d).querySelecto
 
 /* ---------- catalogue and enquiry ---------- */
 var SAMPLE={'rockets':'media/rockets.webp','flower-pots':'media/flowerpot.jpg','ground-chakkars':'media/chakkar.webp','sparklers':'media/sparkler.jpg','multi-shot-cakes':'media/cake.webp'};
-var demo=/[?&]demo=1/.test(location.search),server=false,cat={items:[],combos:[],modifiers:[],categories:[],shop:{}},picked=[],filter='',LOCAL='popperzin-list'+(demo?'-demo':'');
-var list=$('#list'),empty=$('#empty'),status=$('#status'),goods=$('#goods'),combolist=$('#combolist'),pk=$('#pick'),wa=$('#wa');
-var keepLi={};$$('li',goods).forEach(function(li){keepLi[$('[data-add]',li).getAttribute('data-add')]=$('img',li);});
+var demo=/[?&]demo=1/.test(location.search),server=false,cat={items:[],combos:[],modifiers:[],categories:[],shop:{}},picked=[],LOCAL='popperzin-list'+(demo?'-demo':'');
+var list=$('#list'),empty=$('#empty'),status=$('#status'),shelves=$('#shelves'),vw=$('#view'),pk=$('#pick'),wa=$('#wa');
+var keepLi={};$$('img[data-s]',shelves).forEach(function(i){keepLi[i.getAttribute('data-s')]=i;});
 function el(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){}return null;}
 function byId(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
@@ -396,43 +419,64 @@ function keyOf(p){return [p.kind,p.id,p.variant||''].concat((p.options||[]).slic
 function add(p){var k=keyOf(p),old=picked.filter(function(x){return keyOf(x)===k;})[0];if(old)old.qty=Math.min(999,old.qty+p.qty);else picked.push(p);changed();}
 function changed(){store(LOCAL,picked);status.textContent='';wa.hidden=true;render();}
 
-function photo(x,alt){var im;
-  if(/^sample:/.test(x.image)&&keepLi[x.image.slice(7)]){im=keepLi[x.image.slice(7)].cloneNode();return im;}
-  if(!x.image)return null;im=el('img');im.loading='lazy';im.width=960;im.height=720;im.alt=alt||x.name;im.src=x.image.indexOf('sample:')===0?SAMPLE[x.image.slice(7)]||'media/sample/'+x.image.slice(7)+'.webp':x.image;return im;}
-function card(x,kind){
-  var li=el('li'),im=photo(x),t=el('div','txt'),a=el('div','acts'),b;if(im)li.appendChild(im);else li.appendChild(el('span'));
-  t.appendChild(el('h3','',x.name));if(x.desc)t.appendChild(el('p','',x.desc));
-  if(kind==='combo')t.appendChild(el('p','in',x.lines.map(lineText).join(' \u00b7 ')));
-  else if(x.variants.length)t.appendChild(el('p','in',x.variants.map(function(v){return v.name;}).join(' \u00b7 ')));
-  if(x.status==='soldout')a.appendChild(el('span','out','Out of stock now'));
-  else{b=el('button','btn');b.type='button';b.setAttribute('data-'+(kind==='combo'?'combo':'add'),x.id);a.appendChild(b);}
-  if(kind!=='combo'&&x.scene!==null&&x.scene!==undefined){b=el('button','see','See it in 3D');b.type='button';b.setAttribute('data-scene',x.scene);a.appendChild(b);}
-  li.appendChild(t);li.appendChild(a);return li;}
+/* small: the light picture for a tile. big: the one for the details */
+function photo(x,big){var im,k=/^sample:/.test(x.image)?x.image.slice(7):'';
+  if(k&&keepLi[k]){im=keepLi[k].cloneNode();im.alt=big?im.alt:'';if(big)im.src=im.src.replace('/500px-','/960px-');return im;}
+  if(!x.image)return null;im=el('img');im.loading='lazy';im.decoding='async';im.width=im.height=400;im.alt=big?x.name:'';im.src=k?SAMPLE[k]||'media/'+(big?'sample/':'thumb/')+k+'.webp':x.image;return im;}
+function svg(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>';}
+var PLUS=svg('M12 5v14M5 12h14'),TICK=svg('M5 12.500l4.500 4.500L19 7.500'),NEXT=svg('M9 5l7 7-7 7');
+function tile(x,kind){
+  var li=el('li','tile'+(x.status==='soldout'?' off':'')),ph=el('div','ph'),im=photo(x),h=el('h4'),o=el('button','',x.name),b,
+    n=kind==='combo'?x.lines.reduce(function(s,l){return s+l.qty;},0):x.variants.length;
+  if(im)ph.appendChild(im);o.type='button';o.setAttribute('data-open',kind+':'+x.id);h.appendChild(o);li.appendChild(ph);li.appendChild(h);
+  if(x.status==='soldout')li.appendChild(el('p','','Out of stock now'));else if(kind==='combo')li.appendChild(el('p','',n+' pieces in the pack'));else if(n>1)li.appendChild(el('p','',n+' types'));
+  if(x.status==='active'){b=el('button','plus');b.type='button';b.setAttribute('data-'+(kind==='combo'?'combo':'add'),x.id);b.setAttribute('data-tile',x.name);li.appendChild(b);}
+  return li;}
 function lineText(l){var it=byId(cat.items,l.item),v=it&&byId(it.variants,l.variant);return l.qty+' × '+(it?it.name:'')+(v?', '+v.name:'');}
 
 /* builds the product list from the shop's own data */
 function build(){
-  goods.innerHTML='';var used=cat.categories.filter(function(c){return cat.items.some(function(i){return i.category===c.id;});});
-  if(filter&&!byId(used,filter))filter='';
-  cat.items.forEach(function(x){if(!filter||x.category===filter)goods.appendChild(card(x,'item'));});
-  var ch=$('#chips');ch.innerHTML='';ch.hidden=cat.items.length<7||used.length<2;
-  [{id:'',name:'All'}].concat(used).forEach(function(c){var b=el('button','',c.name);b.type='button';b.setAttribute('aria-pressed',c.id===filter?'true':'false');b.addEventListener('click',function(){filter=c.id;build();$$('button',ch).forEach(function(x){if(x.textContent===c.name)x.focus();});});ch.appendChild(b);});
-  combolist.innerHTML='';cat.combos.forEach(function(x){combolist.appendChild(card(x,'combo'));});$('#combos').hidden=!cat.combos.length;
+  groups=cat.categories.map(function(c){return {key:c.id,name:c.name,kind:'item',list:cat.items.filter(function(i){return i.category===c.id;})};});
+  groups.push({key:'~other',name:'More crackers',kind:'item',list:cat.items.filter(function(i){return !byId(cat.categories,i.category);})},{key:'~combos',name:'Combo packs',kind:'combo',list:cat.combos});
+  groups=groups.filter(function(g){return g.list.length;});
+  var cs=$('#cats');cs.innerHTML='';cs.hidden=groups.length<3;shelves.innerHTML='';
+  groups.forEach(function(g){var link='#c/'+encodeURIComponent(g.key),li=el('li'),a=el('a'),im=null;
+    g.list.some(function(x){return im=photo(x);});a.href=link;a.appendChild(im||el('span','no'));a.appendChild(d.createTextNode(g.name));li.appendChild(a);cs.appendChild(li);
+    var s=el('section','shelf'),hd=el('div','sh-head'),h=el('h3','',g.name),m=el('a','more',g.list.length>4?g.list.length-4+' more':'See all'),u=el('ul','tiles');
+    m.href=link;m.setAttribute('aria-label',(g.list.length>4?g.list.length-4+' more, ':'')+'see all '+g.name);m.insertAdjacentHTML('beforeend',NEXT);hd.appendChild(h);hd.appendChild(m);s.appendChild(hd);
+    g.list.slice(0,4).forEach(function(x){u.appendChild(tile(x,g.kind));});s.appendChild(u);shelves.appendChild(s);});
   $('#sample').hidden=!cat.items.concat(cat.combos).some(function(x){return /^sample:/.test(x.image);});
   var s=cat.shop||{},ph=(s.phone||'').replace(/[^\d+]/g,''),w=waNumber(s.whatsapp);
   put('phone',s.phone,ph&&'tel:'+ph);put('whatsapp',s.whatsapp,w&&'https://wa.me/'+w);put('address',s.address);put('hours',s.hours);
-  picked=picked.filter(valid);render();
+  picked=picked.filter(valid);render();shown=null;sync();
 }
+/* a category opens as its own screen with the address #c/<category>, so the phone's back button closes it */
+var groups=[],shown=null,inside=false;
+function sync(){var m=/^#c\/(.+)$/.exec(location.hash),g=null,key='';if(m){try{key=decodeURIComponent(m[1]);}catch(e){}g=groups.filter(function(x){return x.key===key;})[0];}
+  if(!g){if(vw.open)vw.close();shown=null;return;}
+  if(shown===g.key)return;shown=g.key;$('#vw-name').textContent=g.name;$('#vw-n').textContent=g.list.length+(g.list.length===1?' item':' items');
+  var u=$('#vw-list'),ch=$('#chips');u.innerHTML='';g.list.forEach(function(x){u.appendChild(tile(x,g.kind));});ch.innerHTML='';ch.hidden=groups.length<2;
+  groups.forEach(function(x){var b=el('button','',x.name);b.type='button';b.setAttribute('aria-pressed',x===g?'true':'false');b.addEventListener('click',function(){history.replaceState(null,'','#c/'+encodeURIComponent(x.key));sync();});ch.appendChild(b);});
+  render();if(!vw.open){if(!vw.showModal){vw.setAttribute('open','');}else vw.showModal();$('#vw-name').focus();}
+  vw.scrollTop=0;var on=$('[aria-pressed="true"]',ch);if(on)ch.scrollLeft=on.offsetLeft-ch.clientWidth/2+on.offsetWidth/2;}
+function leave(){if(inside){inside=false;history.back();}else{history.replaceState(null,'','#products');sync();}}
+window.addEventListener('hashchange',function(){if(!/^#c\//.test(location.hash))inside=false;sync();});
+$('#vw-back').addEventListener('click',leave);vw.addEventListener('cancel',function(e){if(e.target===vw){e.preventDefault();leave();}});
+d.addEventListener('click',function(e){var t=e.target,a=t.closest&&t.closest('a[href^="#c/"]'),o=t.closest&&t.closest('[data-open]');if(a)inside=true;
+  if(o){var k=o.getAttribute('data-open'),i=k.indexOf(':'),c=k.slice(0,i)==='combo',x=byId(c?cat.combos:cat.items,k.slice(i+1));if(x)choose(x,c?'combo':'item');}
+  if(t.closest&&t.closest('[data-scene]')){closePick();if(vw.open){history.replaceState(null,'','#journey');inside=false;sync();}}},true);
 function put(k,v,href){var e=$('#s-'+k);e.textContent='';if(!v){e.textContent='To be added';return;}if(href){var a=el('a','',v);a.href=href;e.appendChild(a);}else{e.textContent=v;e.style.whiteSpace='pre-line';}}
 function waNumber(v){var n=String(v||'').replace(/\D/g,'').replace(/^0+/,'');return n.length===10?'91'+n:n.length>10?n:'';}
 function valid(p){var x=byId(p.kind==='combo'?cat.combos:cat.items,p.id);if(!x||x.status!=='active')return false;if(p.kind==='combo')return true;
   if(x.variants.length){var v=byId(x.variants,p.variant);if(!v||v.status!=='active')return false;p.variantName=v.name;}else if(p.variant)return false;p.name=x.name;return true;}
 
+function mark(b,o,c){var n=b.getAttribute('data-tile');b.setAttribute('aria-pressed',o?'true':'false');b.setAttribute('aria-label',(c?o?'On your list. Add another ':'Choose and add ':o?'On your list. Remove ':'Add to enquiry list: ')+n);b.innerHTML=o?TICK:PLUS;}
 function render(){
   $$('[data-add]').forEach(function(b){var it=byId(cat.items,b.getAttribute('data-add')),o=on('item',b.getAttribute('data-add')),c=it&&hasChoice(it);
+    if(b.hasAttribute('data-tile')){mark(b,o,c);return;}
     if(b.hasAttribute('data-short')){b.setAttribute('aria-pressed',o?'true':'false');return;}
     if(c){b.removeAttribute('aria-pressed');b.textContent=o?'Add another':'Choose and add';}else{b.setAttribute('aria-pressed',o?'true':'false');b.textContent=o?'Added. Remove':'Add to enquiry';}});
-  $$('[data-combo]').forEach(function(b){var o=on('combo',b.getAttribute('data-combo'));b.setAttribute('aria-pressed',o?'true':'false');b.textContent=o?'Added. Remove':'Add to enquiry';});
+  $$('[data-combo]').forEach(function(b){mark(b,on('combo',b.getAttribute('data-combo')));});
   $$('[data-count]').forEach(function(c){c.textContent=count();});
   list.innerHTML='';
   picked.forEach(function(p,i){var li=el('li'),w=el('div','what',p.name),q=el('div','qty'),full=p.name+(p.variantName?', '+p.variantName:'');
@@ -446,28 +490,35 @@ function render(){
 }
 d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-add],[data-combo]');if(!b)return;
   var kind=b.hasAttribute('data-combo')?'combo':'item',id=b.getAttribute('data-'+(kind==='combo'?'combo':'add')),x=byId(kind==='combo'?cat.combos:cat.items,id);if(!x)return;
-  if(kind==='item'&&hasChoice(x)){choose(x);return;}
+  if(kind==='item'&&hasChoice(x)){choose(x,'item');return;}
   if(on(kind,id))picked=picked.filter(function(p){return !(p.kind===kind&&p.id===id);}),changed();
   else add({kind:kind,id:id,name:x.name,variant:'',options:[],labels:kind==='combo'?x.lines.map(lineText):[],qty:1});});
 
 /* choices for one cracker: type, extras, quantity */
-var now2=null,qn=1;
+var now2=null,kind2='item',qn=1;
 function setQ(n){qn=Math.max(1,Math.min(999,n));$('#pk-qty').textContent=qn;}
 function group(title,help,type,nameAttr,opts){var f=el('fieldset'),l=el('legend','',title);if(help)l.appendChild(el('small','',help));f.appendChild(l);
   opts.forEach(function(o){var lb=el('label',o.off?'off':''),i=el('input');i.type=type;i.name=nameAttr;i.value=o.id;i.disabled=!!o.off;lb.appendChild(i);lb.appendChild(el('span','',o.name+(o.off?' (out of stock)':'')));f.appendChild(lb);});return f;}
-function choose(x){now2=x;$('#pk-name').textContent=x.name;var b=$('#pk-body');b.innerHTML='';$('#pk-msg').textContent='';setQ(1);
+function choose(x,kind){now2=x;kind2=kind;$('#pk-name').textContent=x.name;var b=$('#pk-body'),im=photo(x,1),off=x.status!=='active',s;b.innerHTML='';$('#pk-msg').textContent=off?'Out of stock now. Ask us at the shop.':'';setQ(1);
+  $('#pk-q').hidden=$('#pk-add').hidden=off;
+  if(im){im.className='big';im.loading='eager';b.appendChild(im);}if(x.desc)b.appendChild(el('p','',x.desc));
+  if(kind==='combo'){s=el('ul','has');x.lines.forEach(function(l){s.appendChild(el('li','',lineText(l)));});b.appendChild(s);}
+  else if(x.scene!==null&&x.scene!==undefined){s=el('button','see','See it in 3D');s.type='button';s.setAttribute('data-scene',x.scene);b.appendChild(s);}
+  if(off||kind==='combo'){openPick();return;}
   if(x.variants.length)b.appendChild(group('Type','','radio','v',x.variants.map(function(v){return {id:v.id,name:v.name,off:v.status!=='active'};})));
   x.modifiers.forEach(function(gid){var g=byId(cat.modifiers,gid);if(!g)return;var one=g.min===1&&g.max===1;
     var h=one?'Choose one':g.min?'Choose '+g.min+(g.max>g.min?' to '+g.max:''):g.max===1?'Optional, choose one':'Optional, up to '+g.max;
     var f=group(g.name,(g.help?g.help+' ':'')+h,one?'radio':'checkbox','g-'+g.id,g.options);
     if(!one)f.addEventListener('change',function(e){var c=$$('input:checked',f);if(c.length>g.max){if(g.max===1)c.forEach(function(i){i.checked=i===e.target;});else e.target.checked=false;}});
     b.appendChild(f);});
-  if(pk.showModal)pk.showModal();else pk.setAttribute('open','');}
+  openPick();}
+function openPick(){if(pk.open)return;if(pk.showModal)pk.showModal();else pk.setAttribute('open','');pk.scrollTop=0;}
 function closePick(){if(pk.close)pk.close();else pk.removeAttribute('open');}
 $('#pk-less').addEventListener('click',function(){setQ(qn-1);});$('#pk-more').addEventListener('click',function(){setQ(qn+1);});$('#pk-close').addEventListener('click',closePick);
 pk.addEventListener('click',function(e){if(e.target===pk)closePick();});
 $('#pkform').addEventListener('change',function(){$('#pk-msg').textContent='';});
-$('#pkform').addEventListener('submit',function(e){e.preventDefault();var x=now2,msg=$('#pk-msg'),v=null,ops=[],lab=[];
+$('#pkform').addEventListener('submit',function(e){e.preventDefault();var x=now2,msg=$('#pk-msg'),v=null,ops=[],lab=[];if(x.status!=='active')return;
+  if(kind2==='combo'){closePick();add({kind:'combo',id:x.id,name:x.name,variant:'',options:[],labels:x.lines.map(lineText),qty:qn});return;}
   if(x.variants.length){var r=$('input[name="v"]:checked',pk);if(!r){msg.textContent='Please choose a type.';return;}v=byId(x.variants,r.value);}
   for(var i=0;i<x.modifiers.length;i++){var g=byId(cat.modifiers,x.modifiers[i]);if(!g)continue;var c=$$('input[name="g-'+g.id+'"]:checked',pk);
     if(c.length<g.min){msg.textContent='Please choose '+g.name.toLowerCase()+'.';return;}

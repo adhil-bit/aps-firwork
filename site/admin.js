@@ -325,12 +325,14 @@
   }
 
   /* ---------- saving the catalogue ---------- */
-  function commit(mutate) {
+  var saving = Promise.resolve(); /* one save at a time, so two quick taps never clash */
+  function commit(mutate, quiet) { var turn = saving.then(function () { return commitNow(mutate, quiet); }); saving = turn.catch(function () {}); return turn; }
+  function commitNow(mutate, quiet) {
     var next = clone(S.doc);
     mutate(next);
     return api.putCatalogue(next).then(function (r) {
       next.rev = r && typeof r.rev === 'number' ? r.rev : next.rev + 1;
-      S.doc = next; refresh(); return next;
+      S.doc = next; if (!quiet) refresh(); return next;
     }, function (e) {
       if (e.status === 409) conflict();
       throw e;
@@ -459,7 +461,7 @@
       if (!f) return;
       msg.textContent = 'Preparing the photo\u2026';
       var demoMode = S.mode === 'demo';
-      shrink(f, demoMode ? 800 : 1200, demoMode ? 150 * 1024 : 500 * 1024).then(function (b) { return api.uploadImage(b); }).then(function (image) {
+      shrink(f, demoMode ? 800 : 1000, demoMode ? 150 * 1024 : 220 * 1024).then(function (b) { return api.uploadImage(b); }).then(function (image) {
         draft.image = image; msg.textContent = 'Photo ready. Press Save to keep it.'; draw(); ctx.touch();
       }, function (e) { msg.textContent = 'Photo not added. ' + e.message; });
     });
@@ -901,7 +903,23 @@
   /* numbers for the dashboard, worked out here from the last 62 days of enquiries */
   var DAY = 864e5, statRows = null, statErr = '';
   function dayStart(back) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - back); return d.getTime(); }
-  function between(from, to) { return (statRows || []).filter(function (e) { return e.t >= from && e.t < to; }); }
+  /* While the shop has no enquiries, the cards and charts can show made-up numbers. They live only here, never in the database. */
+  var sampleRows = null;
+  function sampleOn() { return !!statRows && !statRows.length && !!homeData && !homeData.error && !Object.keys(homeData.counts).some(function (k) { return homeData.counts[k] > 0; }) && !noSample(); }
+  function noSample(v) { try { if (v !== undefined) localStorage.setItem('popperzin-no-sample', v ? '1' : ''); return localStorage.getItem('popperzin-no-sample') === '1'; } catch (e) { return false; } }
+  function makeSample() {
+    var seed = 7, out = [], d = S.doc, now = Date.now(), days = [4, 6, 3, 7, 5, 8, 9, 5, 4, 6, 2, 5, 7, 6, 3, 5, 4, 2, 6, 5, 3, 4, 5, 2, 3, 4, 6, 3, 2, 4];
+    function rnd(n) { seed = (seed * 16807) % 2147483647; return seed % n; }
+    var pool = d.items.filter(function (i) { return i.status === 'active'; }).map(function (i) { var v = i.variants[0]; return { kind: 'item', id: i.id, price: v && v.price != null ? v.price : i.price }; }).concat(d.combos.filter(function (c) { return c.status === 'active'; }).map(function (c) { return { kind: 'combo', id: c.id, price: c.price }; }));
+    if (!pool.length) return out;
+    for (var day = 0; day < 60; day++) for (var k = 0, n = days[day % 30] - (day > 29 ? 1 : 0); k < n; k++) {
+      var lines = [], c = 1 + rnd(3); while (c--) { var x = pool[rnd(pool.length)]; lines.push({ kind: x.kind, id: x.id, qty: 1 + rnd(4), price: x.price }); }
+      out.push({ t: day ? dayStart(day) + (10 + rnd(10)) * 36e5 : dayStart(0) + Math.floor((now - dayStart(0)) * (k + 1) / (n + 1)), s: day < 1 ? 'new' : ['done', 'done', 'contacted', 'ready', 'done'][rnd(5)], who: 'sample' + rnd(90), lines: lines });
+    }
+    return out;
+  }
+  function rowsNow() { if (!sampleOn()) return statRows || []; return sampleRows || (sampleRows = makeSample()); }
+  function between(from, to) { return rowsNow().filter(function (e) { return e.t >= from && e.t < to; }); }
   function lastDays(n, skip) { return between(dayStart(n - 1 + (skip || 0)), dayStart((skip || 0) - 1)); }
   function worth(rows) { return rows.reduce(function (s, e) { return e.s === 'cancelled' ? s : s + e.lines.reduce(function (a, l) { return a + (typeof l.price === 'number' ? l.price * l.qty : 0); }, 0); }, 0); }
   function people(rows) { var o = {}; rows.forEach(function (e) { o[e.who] = 1; }); return Object.keys(o); }
@@ -979,13 +997,17 @@
 
   var homeSize = null;
   function pageHome(main, reload) {
-    var d = S.doc, callList = h('div'), cards = h('div', { class: 'kpis' }), plot = h('div', { class: 'plot' }), sums = h('div', { class: 'sums' }), tbl = h('details', { class: 'astable' }), ring = h('div');
+    var d = S.doc, callList = h('div'), note = h('div'), cards = h('div', { class: 'kpis' }), plot = h('div', { class: 'plot' }), sums = h('div', { class: 'sums' }), tbl = h('details', { class: 'astable' }), ring = h('div');
     if (!S.ui.span) S.ui.span = 7; if (!S.ui.ring) S.ui.ring = 30;
     function num(f) { return statRows ? f() : '\u2026'; }
     function drawCards() {
-      var c = homeData && !homeData.error ? homeData.counts : null, today = lastDays(1), yest = lastDays(1, 1), week = lastDays(7), prev = lastDays(7, 7), month = lastDays(30);
+      var c = homeData && !homeData.error ? homeData.counts : null, fake = sampleOn(), today = lastDays(1), yest = lastDays(1, 1), week = lastDays(7), prev = lastDays(7, 7), month = lastDays(30);
       var old = homeData && homeData.oldest, ps = people(week), seen = people(between(0, dayStart(6))), back = ps.filter(function (p) { return seen.indexOf(p) > -1; }).length;
       function cnt(s) { return d.items.filter(function (i) { return i.status === s; }).length; }
+      if (fake) { c = {}; rowsNow().forEach(function (e) { c[e.s] = (c[e.s] || 0) + 1; }); }
+      note.textContent = '';
+      if (fake) add(note, h('div', { class: 'sample', role: 'status' }, h('p', null, h('b', null, 'Sample numbers'), ' to show how the dashboard looks. Your own take over with the first enquiry.'), h('button', { type: 'button', class: 'btn', 'data-fk': 'smp', onclick: function () { noSample(true); draw(); } }, 'Hide sample')));
+      else if (statRows && !statRows.length && noSample()) add(note, h('div', { class: 'sample off' }, h('button', { type: 'button', class: 'linkbtn', 'data-fk': 'smp', onclick: function () { noSample(false); draw(); } }, 'Show sample numbers')));
       function cv(k) { return c ? String(c[k] || 0) : '\u2026'; }
       cards.textContent = '';
       add(cards, [
@@ -1024,7 +1046,7 @@
     function fetchHome() {
       function here() { return route() === 'home' && main.contains(cards); }
       api.enquiries({ status: 'new', q: '' }).then(function (r) { var l = r.list || []; homeData = { list: l, counts: r.counts || {}, oldest: l.length && !r.next ? l[l.length - 1].createdAt : null }; setNewCount(homeData.counts); },
-        function (e) { homeData = { error: e.message, list: [], counts: {} }; }).then(function () { if (here()) { drawCalls(); drawCards(); } });
+        function (e) { homeData = { error: e.message, list: [], counts: {} }; }).then(function () { if (here()) draw(); });
       api.stats().then(function (r) { statRows = r.rows || []; statErr = ''; }, function (e) { statErr = e.message; }).then(function () { if (here()) { drawCards(); drawChart(); drawRing(); } });
     }
     var spans = h('div', { class: 'pick2', role: 'group', 'aria-label': 'Time shown' }, [[7, '7 days'], [30, '30 days']].map(function (x) {
@@ -1034,7 +1056,7 @@
     if (!d.shop.phone) todo.push('The shop phone number is not set.');
     if (!d.shop.whatsapp) todo.push('The WhatsApp number is not set.');
     if (!d.shop.address) todo.push('The shop address is not set.');
-    add(main, [h('h1', { class: 'vh' }, 'Dashboard'), cards,
+    add(main, [h('h1', { class: 'vh' }, 'Dashboard'), note, cards,
       h('div', { class: 'dash' },
         h('section', { class: 'card', 'aria-labelledby': 'h-ch' }, h('div', { class: 'card-head' }, h('div', null, h('h2', { id: 'h-ch' }, 'Enquiries a day'), h('p', null, 'Compared with the days before')), spans), plot, sums, tbl),
         h('section', { class: 'card', 'aria-labelledby': 'h-as' }, h('div', { class: 'card-head' }, h('h2', { id: 'h-as' }, 'What people ask for'), ringPick), ring),
@@ -1122,12 +1144,63 @@
       h('div', { class: 'ctl' },
         o.status ? statusSelect(x, x.name, o.listKey + '-st-' + x.id, function (v) { quickSave(function (doc) { var y = byId(doc[o.listKey], x.id); if (y) y.status = v; }, x.name + ': ' + ILAB[v]); }) : null,
         h('span', { class: 'sp' }),
-        h('button', { type: 'button', class: 'ib', 'aria-label': 'Move ' + x.name + ' up', 'data-fk': o.listKey + '-up-' + x.id, disabled: !prev, onclick: function () { moveIn(o.listKey, x.id, prev); } }, icon('up')),
-        h('button', { type: 'button', class: 'ib', 'aria-label': 'Move ' + x.name + ' down', 'data-fk': o.listKey + '-dn-' + x.id, disabled: !next, onclick: function () { moveIn(o.listKey, x.id, next); } }, icon('down')),
+        o.still ? null : h('button', { type: 'button', class: 'ib', 'aria-label': 'Move ' + x.name + ' up', 'data-fk': o.listKey + '-up-' + x.id, disabled: !prev, onclick: function () { moveIn(o.listKey, x.id, prev); } }, icon('up')),
+        o.still ? null : h('button', { type: 'button', class: 'ib', 'aria-label': 'Move ' + x.name + ' down', 'data-fk': o.listKey + '-dn-' + x.id, disabled: !next, onclick: function () { moveIn(o.listKey, x.id, next); } }, icon('down')),
         h('button', { type: 'button', class: 'btn', 'aria-label': 'Edit ' + x.name, 'data-fk': o.listKey + '-ed-' + x.id, onclick: o.onedit }, 'Edit'))));
   }
 
+  /* The order of the website: categories, and the products inside each. Taps are gathered and saved once. */
+  var FRONT = 4, order = null, orderTimer = 0;
+  function orderSave() {
+    clearTimeout(orderTimer); orderTimer = 0; if (!order || !order.dirty) return; var o = order; o.dirty = false;
+    function put(list, ids) { var pos = {}; ids.forEach(function (id, i) { pos[id] = i + 1; }); return list.map(function (x, i) { return [pos[x.id] || 1e6 + i, x]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; }); }
+    o.busy = true; orderState();
+    commit(function (doc) { doc.categories = put(doc.categories, o.categories); doc.items = put(doc.items, o.items); doc.combos = put(doc.combos, o.combos); }, true)
+      .then(function () { o.busy = false; o.text = 'Order saved'; if ($('order-state')) orderState(); else { toast('Order saved'); refresh(); } }, function (e) { o.busy = false; order = null; if (e.status !== 409) toast('Order not saved. ' + e.message, true); refresh(); });
+  }
+  function orderState() { var n = $('order-state'); if (n && order) { n.textContent = order.busy ? 'Saving\u2026' : order.dirty ? 'Changed' : order.text || ''; n.className = 'state' + (!order.busy && !order.dirty && order.text ? ' ok' : ''); } }
+  window.addEventListener('pagehide', orderSave);
+  function drawOrder(box) {
+    var d = S.doc, ids = function (l) { return l.map(function (x) { return x.id; }); };
+    if (!order || (!order.dirty && !order.busy)) order = { categories: ids(d.categories), items: ids(d.items), combos: ids(d.combos), text: order ? order.text : '' };
+    var O = order, y;
+    function touched(fk) { O.dirty = true; O.text = ''; y = window.pageYOffset; drawOrder(box); window.scrollTo(0, y); var f = box.querySelector('[data-fk="' + fk + '"]'); if (f && f.disabled) f = f.closest('.ord-t').querySelector('button:not([disabled]),select'); if (f) f.focus({ preventScroll: true }); clearTimeout(orderTimer); orderTimer = setTimeout(orderSave, 900); }
+    /* puts the members of one group in a new order without touching the others */
+    function place(key, now, next) { var slots = now.map(function (id) { return O[key].indexOf(id); }).sort(function (a, b) { return a - b; }); next.forEach(function (id, i) { O[key][slots[i]] = id; }); }
+    function shift(key, now, i, j, fk) { var n = now.slice(); n.splice(j, 0, n.splice(i, 1)[0]); place(key, now, n); touched(fk); }
+    function tools(key, now, i, name) {
+      var id = now[i], pos = h('select', { 'aria-label': 'Place of ' + name, 'data-fk': 'pos-' + key + id, onchange: function () { shift(key, now, i, Number(pos.value), 'pos-' + key + id); } }, now.map(function (_, k) { return h('option', { value: k, selected: k === i }, String(k + 1)); }));
+      return h('div', { class: 'ord-t' }, pos,
+        h('button', { type: 'button', class: 'ib', 'aria-label': 'Move ' + name + ' up', 'data-fk': 'oup-' + key + id, disabled: i === 0, onclick: function () { shift(key, now, i, i - 1, 'oup-' + key + id); } }, icon('up')),
+        h('button', { type: 'button', class: 'ib', 'aria-label': 'Move ' + name + ' down', 'data-fk': 'odn-' + key + id, disabled: i === now.length - 1, onclick: function () { shift(key, now, i, i + 1, 'odn-' + key + id); } }, icon('down')));
+    }
+    function low(x) { var p = (x.variants || []).map(function (v) { return v.price; }).concat(x.variants && x.variants.length ? [] : [x.price]).filter(function (v) { return typeof v === 'number'; }); return p.length ? Math.min.apply(null, p) : null; }
+    var SORT = { az: function (a, b) { return a.name.localeCompare(b.name, 'en', { numeric: true }); }, lo: function (a, b) { var x = low(a), z = low(b); return (x == null) - (z == null) || x - z; }, hi: function (a, b) { var x = low(a), z = low(b); return (x == null) - (z == null) || z - x; },
+      out: function (a, b) { return (a.status !== 'active') - (b.status !== 'active'); } };
+    function group(o) {
+      var now = O[o.key].filter(function (id) { var x = byId(d[o.key], id); return x && o.has(x); }), seen = 0;
+      if (!now.length && !o.cat) return null;
+      var sort = h('select', { class: 'when2', 'aria-label': 'Sort ' + o.name, 'data-fk': 'srt-' + o.id, onchange: function () { place(o.key, now, now.map(function (id) { return byId(d[o.key], id); }).sort(SORT[sort.value]).map(function (x) { return x.id; })); touched('srt-' + o.id); } },
+        [['', 'Sort\u2026'], ['az', 'Name, A to Z'], ['lo', 'Price, low first'], ['hi', 'Price, high first'], ['out', 'Sold out last']].map(function (x) { return h('option', { value: x[0], disabled: !x[0], selected: !x[0] }, x[1]); }));
+      return h('section', { class: 'card ord' }, h('div', { class: 'ord-h' }, h('h2', null, o.name), now.length > 1 ? sort : null, o.cat != null ? h('div', { class: 'ord-c' }, h('span', null, 'Category place'), tools('categories', O.categories, o.cat, o.name)) : null),
+        now.length ? h('ol', null, now.map(function (id, i) {
+          var x = byId(d[o.key], id), hid = x.status === 'hidden', front = !hid && ++seen <= FRONT;
+          return h('li', { class: hid ? 'dim' : null }, !hid && seen === FRONT + 1 ? h('p', { class: 'cut' }, 'Below here: after \u201CMore\u201D') : null,
+            h('div', { class: 'ord-r' }, thumb(x.image, x.name), h('div', null, h('p', { class: 'ttl' }, x.name), h('p', { class: 'sub' }, hid ? 'Hidden' : (front ? 'On the front' : 'After More') + (x.status === 'soldout' ? ', sold out' : ''))), tools(o.key, now, i, x.name)));
+        })) : h('p', { class: 'empty' }, 'No products, so the website does not show it.'));
+    }
+    box.textContent = '';
+    add(box, O.categories.map(function (id, i) { var c = byId(d.categories, id); return c ? group({ id: id, name: c.name, key: 'items', cat: i, has: function (x) { return x.category === id; } }) : null; })
+      .concat([group({ id: '~other', name: 'No category', key: 'items', has: function (x) { return !byId(d.categories, x.category); } }), group({ id: '~combos', name: 'Combo packs', key: 'combos', has: function () { return true; } })]));
+    orderState();
+  }
+
   function pageProducts(main) {
+    if (S.ui.prodView === 'order') {
+      var ob = h('div', { class: 'ords' });
+      add(main, [pageHead('Products', 'The website shows ' + FRONT + ' from each category, then a More button. Set what comes first.', h('span', { class: 'state', id: 'order-state', role: 'status' })), viewPick('order'), ob]);
+      drawOrder(ob); return;
+    }
     var d = S.doc, listBox = h('div'), chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Filter by category' });
     if (S.ui.prodCat !== 'all' && S.ui.prodCat !== '' && !byId(d.categories, S.ui.prodCat)) S.ui.prodCat = 'all';
     function drawChips() {
@@ -1150,13 +1223,20 @@
       if (!vis.length) { add(listBox, h('p', { class: 'empty' }, q ? 'Nothing matches \u201C' + S.ui.prodQ + '\u201D.' : 'No products in this category.')); return; }
       var ids = vis.map(function (i) { return i.id; });
       add(listBox, h('ul', { class: 'list' }, vis.map(function (it, i) {
-        return listRow({ obj: it, listKey: 'items', visible: ids, i: i, status: true, sub: catName(it.category) + ' \u00B7 ' + itemPriceText(it) + (it.modifiers.length ? ' \u00B7 ' + plural(it.modifiers.length, 'modifier') : ''), onedit: function () { editProduct(it.id); } });
+        return listRow({ obj: it, listKey: 'items', visible: ids, i: i, status: true, still: true, sub: catName(it.category) + ' \u00B7 ' + itemPriceText(it) + (it.modifiers.length ? ' \u00B7 ' + plural(it.modifiers.length, 'modifier') : ''), onedit: function () { editProduct(it.id); } });
       })));
     }
-    add(main, [pageHead('Products', 'What the website shows. The order here is the order there.', h('button', { type: 'button', class: 'btn pri', 'data-fk': 'add-p', onclick: function () { editProduct(null); } }, icon('plus'), 'Add product')),
+    add(main, [pageHead('Products', 'What the website shows.', h('button', { type: 'button', class: 'btn pri', 'data-fk': 'add-p', onclick: function () { editProduct(null); } }, icon('plus'), 'Add product')),
+      viewPick('list'),
       h('div', { class: 'filters' }, chips, h('div', { class: 'search' }, icon('search'), h('input', { type: 'search', value: S.ui.prodQ, placeholder: 'Search products', 'aria-label': 'Search products', maxlength: 80, 'data-fk': 'prod-q', oninput: function (e) { S.ui.prodQ = e.target.value.trim(); drawList(); } }))),
       h('div', { class: 'card' }, listBox)]);
     drawChips(); drawList();
+  }
+
+  function viewPick(cur) {
+    return h('div', { class: 'pick2 wide', role: 'group', 'aria-label': 'View' }, [['list', 'All products'], ['order', 'Website order']].map(function (x) {
+      return h('button', { type: 'button', 'aria-pressed': cur === x[0] ? 'true' : 'false', 'data-fk': 'pv-' + x[0], onclick: function () { if (cur === x[0]) return; orderSave(); S.ui.prodView = x[0]; refresh(); } }, x[1]);
+    }));
   }
 
   function pageCombos(main) {
@@ -1291,6 +1371,7 @@
       });
       return;
     }
+    orderSave();
     refresh(target === 'home');
     $('main').focus({ preventScroll: true });
   });
@@ -1377,7 +1458,7 @@
   function enter(mode) {
     S.mode = mode; api = mode === 'demo' ? demo : server;
     return api.getCatalogue().then(function (doc) {
-      S.doc = normalise(doc); homeData = null; statRows = null; statErr = ''; S.newCount = null; shown = null;
+      S.doc = normalise(doc); homeData = null; statRows = null; sampleRows = null; statErr = ''; S.newCount = null; shown = null;
       $('gate').hidden = true; $('app').hidden = false; $('demo-strip').hidden = mode !== 'demo';
       $('site-link').setAttribute('href', mode === 'demo' ? './?demo=1' : './');
       refresh(true);

@@ -31,6 +31,9 @@ PopperzIn is a firecracker shop in India. This repository holds its website, its
 - **Logo:** the owner's own (30 December 2026): POPPERZ in wide modern letters, IN on a green cart with coloured sparks, a yellow stroke, and "FIREWORK & CELEBRATIONS". In the pages it is the `#logo` symbol: letters as shapes from the owner's PDF, cart picture `site/media/brand/cart.webp`. Letters are dark on white and white on dark; never redraw it. In sentences the name is written PopperzIn.
 - **Fonts:** Poppins for everything, headings in SemiBold. The wide letters belong to the logo only; the owner did not like them for headings (30 December 2026).
 - **Colours:** green `#17803a` on white, `#55cc72` on dark `#0a0f0c`, soft yellow `#fbf6cf` for the enquiry part. All set as variables at the top of `index.html` and `admin.css`.
+- **Shop listing** (30 December 2026, "like Flipkart, Amazon, Meesho"): round category pictures, then one box for each category with 4 small square pictures and a More button. More opens the full category as its own screen, address `#c/<category id>` (`~combos` for combos, `~other` for products without a category), closed by the phone's back button. A tap on a picture shows the details, + adds to the enquiry list. No prices there.
+- The owner sets the order in the dashboard: Products, Website order (categories, products inside each, combos). It is the order of the arrays in the product list document.
+- While there are no enquiries at all, the dashboard shows **sample numbers**, marked as such, made in the browser (`makeSample` in `admin.js`). They are never written to the database.
 - Realistic 3D motion; the opening film stays **under 10 seconds** and must never lag.
 - Dashboard look (30 December 2026, after a picture from the owner): floating rounded bars. On top the logo, the most used pages and the tools (add product, sun and moon switch, search, bell, shop); at the left a **rail of icons**, the active one in a filled circle; on phones the rail is a bar at the bottom. Then number cards, a line chart and a ring chart.
 - The dashboard numbers are real enquiries. Money there is an **estimate from the private shop prices**, never called sales, revenue or orders. Chart colours `--c1` to `--c7` were checked for colour-blind readers; keep their order.
@@ -44,6 +47,7 @@ site/                 what visitors get (Vercel serves this folder)
   admin.html/.css/.js the dashboard (no inline script allowed: strict CSP)
   data/catalogue.json starting products, used until the dashboard saves for the first time
   media/brand/        the cart from the logo
+  media/thumb/        small square versions of the sample pictures, for the listing
   media/film/         9-second film: p = phone, l = wide, -lite = slow phones; first/end pictures
   sw.js, manifest.webmanifest   web app (installable, opens offline)
   download/popperzin.apk        signed Android app
